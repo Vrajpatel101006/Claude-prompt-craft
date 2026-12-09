@@ -2,6 +2,14 @@
 
 Thanks for helping improve Claude Prompt Craft.
 
+## Who can change the repository
+
+The repository is public so anyone can read the guide and use the published skill. Installing or using Prompt Refiner does not require repository access.
+
+Write access is reserved for the repository owner and trusted collaborators explicitly approved by the owner. Outside contributors should fork the repository and submit pull requests; they do not need to be added as collaborators. Do not ask for write access just to propose a change.
+
+Every change to `.claude/skills/prompt-refiner/` requires the repository owner's review and approval before it is merged. The [CODEOWNERS file](.github/CODEOWNERS) assigns `@Vrajpatel101006` to all files and explicitly to `.github/`, `scripts/`, and `.claude/skills/`. GitHub enforces this requirement only when the owner has enabled a branch ruleset requiring pull requests and Code Owner review. Do not treat CODEOWNERS alone as a substitute for that setting.
+
 ## Before changing the skill
 
 1. Read the relevant guidance in `docs/PROMPT_ENGINEERING_GUIDE.md` and `docs/MODEL_SPECIFIC_GUIDANCE.md`.

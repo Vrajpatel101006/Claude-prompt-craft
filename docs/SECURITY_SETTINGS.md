@@ -1,57 +1,104 @@
-# GitHub repository security settings
+# Owner checklist: GitHub repository security settings
 
-Files committed to the repository cannot switch on all GitHub security controls. A repository owner must enable these options in GitHub Settings.
+Only the repository owner should use this checklist to review or change repository settings. Repository files document the intended policy; they do not switch GitHub settings on automatically.
 
-## 1. Enable private vulnerability reporting
+## Intended access policy
 
-1. Open the Claude Prompt Craft repository on GitHub.
-2. Select **Settings → Advanced Security**.
-3. Find **Private vulnerability reporting** and select **Enable**.
-4. Confirm that the repository's **Security → Advisories** page now shows **Report a vulnerability** to visitors.
+- Write access is reserved for the repository owner and collaborators the owner explicitly trusts.
+- Outside contributors do not need collaborator or write access. They should fork the public repository and submit pull requests.
+- Every change to `.claude/skills/prompt-refiner/` requires the owner's review before merge.
+- The repository's [CODEOWNERS file](../.github/CODEOWNERS) assigns `@Vrajpatel101006` across the repository and explicitly to `.github/`, `scripts/`, and `.claude/skills/`.
+- CODEOWNERS does not by itself prevent direct pushes or require reviews. The owner must activate a branch ruleset for GitHub to enforce pull requests and Code Owner approval.
 
-This activates the private disclosure route described in [SECURITY.md](../SECURITY.md). GitHub's official instructions are in [Configuring private vulnerability reporting for a repository](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository).
+## Current state checked on 2026-12-09
 
-## 2. Enable secret protection
+- GitHub reported `main` as `protected: false`.
+- The repository rulesets endpoint returned an empty list. No repository-level branch or tag rulesets were present in that result.
+- The connected GitHub integration could not read the collaborator list, Actions repository settings, secret-scanning settings, Dependabot-alert state, private vulnerability reporting, or legacy tag-protection endpoint. Those settings are **unverified**; do not assume they are enabled.
 
-On the same **Advanced Security** page:
+Recheck these settings in GitHub before relying on the intended policy. This snapshot is not a guarantee that settings remain unchanged.
 
-1. Enable **Secret Protection** if GitHub offers the option.
-2. Enable secret-scanning alerts for the repository.
-3. Enable **Push protection** so GitHub can block supported secrets before they are pushed.
+## 1. Check who has write access
 
-Public repositories receive baseline secret scanning, but the owner should verify that secret-scanning alerts and repository push protection are enabled. See [GitHub's secret-scanning setup](https://docs.github.com/en/code-security/how-tos/secure-your-secrets/detect-secret-leaks/enable-secret-scanning) and [push-protection setup](https://docs.github.com/en/code-security/how-tos/secure-your-secrets/prevent-future-leaks/enable-push-protection).
+1. Open the repository on GitHub.
+2. Select **Settings → Collaborators** (or **Collaborators and teams** if that label is shown).
+3. Review the owner, collaborators, and teams with **Write**, **Maintain**, or **Admin** access.
+4. Keep write-capable access limited to the owner and people the owner explicitly trusts.
+5. Do not give outside contributors write access merely so they can propose a change. Ask them to use a fork and pull request.
 
-## 3. Enable dependency alerts and security updates
+This guide does not add or remove collaborators. The owner should review the actual list in GitHub.
 
-1. In **Settings → Advanced Security**, enable the dependency graph and **Dependabot alerts**.
-2. Enable **Dependabot security updates** so supported vulnerable dependencies can receive pull requests with available fixes.
-3. Keep the repository's [Dependabot configuration](../.github/dependabot.yml), which checks GitHub Actions references weekly. That version-update schedule is separate from vulnerability alerts and security updates.
-
-See [GitHub's repository security settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-security-and-analysis-settings-for-your-repository) and [Dependabot security updates](https://docs.github.com/en/code-security/dependabot/dependabot-security-updates/configuring-dependabot-security-updates).
-
-## 4. Protect the main branch
+## 2. Protect the main branch
 
 1. Open **Settings → Rules → Rulesets**.
-2. Create a branch ruleset with enforcement set to **Active** and target branch `main`.
-3. Require a pull request before changes can merge.
-4. Require the **Static validation and links** status check after it has appeared from a successful workflow run.
-5. Block force pushes and branch deletion.
-6. For a solo-maintainer project, do not require an approving review from another person unless a second reviewer is available. Keep any bypass permission limited to the maintainer and use it only for emergencies.
+2. Create a **New branch ruleset**.
+3. Set enforcement status to **Active** and target the `main` branch.
+4. Enable **Require a pull request before merging**.
+5. Require at least **1 approving review**.
+6. Enable **Require review from Code Owners**. The CODEOWNERS file assigns the owner as reviewer for every path, including the skill.
+7. Under required status checks, select the successful static job from the **Quality checks** workflow. In the current workflow file its job/check name is **Static validation and links**; select the actual check shown by GitHub rather than entering an unobserved name.
+8. Enable **Block force pushes** and **Restrict deletions** (the ruleset's branch-deletion restriction).
+9. Decide whether the ruleset applies to administrators. Including administrators gives the strongest enforcement, but the owner cannot approve their own pull request. If the owner wants to merge their own changes, a trusted second reviewer is needed; alternatively, configure a narrowly scoped owner bypass deliberately and understand that it weakens enforcement.
 
-GitHub documents these rules in [Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets).
+A required Code Owner review makes skill changes wait for the owner when an outside contributor opens the pull request. Keep the owner as the CODEOWNER; do not replace this with a broad contributor team.
 
-## 5. Keep commit email private (optional)
+## 3. Set Actions workflow permissions and fork approvals
 
-To hide your personal email in future commits, enable **Keep my email addresses private** in GitHub account settings and configure your local Git `user.email` to the GitHub-provided `noreply` address.
+1. Open **Settings → Actions → General**.
+2. Under **Workflow permissions**, set the default `GITHUB_TOKEN` permission to **Read repository contents permission**.
+3. Keep the option allowing GitHub Actions to create and approve pull requests disabled unless a specific workflow needs it.
+4. Under **Fork pull request workflows**, require approval for workflows originating from outside contributors' forks (choose the most restrictive approval option available for the repository).
 
-This changes future commits only. Do not rewrite the existing public history just to change an email address unless you have a separate, deliberate history-rewrite plan.
+Individual workflows should continue declaring their own minimal permissions. The release workflow intentionally gives `contents: write` only to its release job.
 
-## Verification
+## 4. Enable secret scanning and push protection
 
-After changing the settings, confirm:
-- A visitor can see the private vulnerability-reporting option.
-- A test push containing a supported dummy secret is blocked (do not test with a real credential).
-- A pull request to `main` requires the static validation check.
-- Force-push and branch deletion are blocked for `main`.
+1. Open **Settings → Advanced Security**.
+2. Check the status of **Secret scanning** and enable secret-scanning alerts if GitHub offers the setting.
+3. Enable **Push protection** for supported secret types.
+4. Review any existing alerts privately and revoke or rotate any real credential that was exposed.
 
-These are account-level configuration steps; adding this file does not enable them automatically.
+Do not test push protection with a real secret. Use GitHub's documented test value or a safe test procedure.
+
+## 5. Enable Dependabot alerts
+
+1. Open **Settings → Advanced Security**.
+2. Enable the **Dependency graph** if it is offered.
+3. Enable **Dependabot alerts**.
+4. Enable **Dependabot security updates** if available.
+
+The existing `.github/dependabot.yml` checks GitHub Actions references weekly. That update schedule is separate from Dependabot vulnerability alerts and security updates.
+
+## 6. Enable private vulnerability reporting
+
+1. Open **Settings → Advanced Security**.
+2. Find **Private vulnerability reporting** and enable it.
+3. Open the repository's **Security → Advisories** page and confirm that **Report a vulnerability** is available to visitors.
+
+See [SECURITY.md](../SECURITY.md) for the reporting policy.
+
+## 7. Restrict creation of release tags
+
+1. Open **Settings → Rules → Rulesets**.
+2. Create a **New tag ruleset**.
+3. Target tag names matching `v*` (the release workflow accepts `vMAJOR.MINOR.PATCH`).
+4. Enable the rule restricting tag creation.
+5. Set bypass access only for the repository owner and any explicitly trusted release maintainer who is authorized to publish releases.
+6. Keep tag update and deletion restrictions enabled if available and appropriate for the project.
+
+The release workflow validates version syntax and runs from `main`, but workflow validation is not a substitute for a tag-creation rule that limits who can create matching tags.
+
+## 8. Verify the final configuration
+
+After the owner changes settings, re-open each page and verify the saved state:
+
+- Only the owner and trusted collaborators have write-capable repository access.
+- A pull request is required to update `main`.
+- At least one approval and Code Owner approval are required.
+- The Quality checks static job must pass before merge.
+- Force pushes and branch deletion are blocked.
+- The Actions default token permission is read-only and fork workflow approvals are required.
+- Secret scanning, push protection, Dependabot alerts, and private vulnerability reporting show enabled.
+- A tag ruleset restricts creation of `v*` tags.
+
+Do not describe any item as enabled until the owner has verified it in GitHub.
