@@ -297,7 +297,7 @@ Before sending a complex prompt, check:
 - Claude Code, [Skills](https://code.claude.com/docs/en/skills)
 - Claude Code, [Best practices](https://code.claude.com/docs/en/best-practices)
 - Claude Help Center, [Claude Code power user tips](https://support.claude.com/en/articles/14554000-claude-code-power-user-tips)
-- Boris's linked talk, [YouTube video](https://www.youtube.com/watch?v=XFYUKBPfUMw), with timestamped transcript mirror at [PandaRecord](https://www.pandarecord.com/t/XFYUKBPfUMw)
+- The source talk, [YouTube video](https://www.youtube.com/watch?v=XFYUKBPfUMw)
 
 
 ## 17. Specialized prompt patterns
