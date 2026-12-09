@@ -13,22 +13,44 @@ on:
         default: "Claude Prompt Craft release"
         type: string
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
-  release:
+  validate:
+    name: Validate release request
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
+      - name: Require release workflow to run from main
+        env:
+          WORKFLOW_REF: ${{ github.ref }}
+        run: |
+          if [ "$WORKFLOW_REF" != "refs/heads/main" ]; then
+            echo "::error::Run the release workflow from the main branch."
+            exit 1
+          fi
 
+      - name: Validate semantic version tag
+        env:
+          TAG_NAME: ${{ inputs.tag_name }}
+        run: |
+          if [[ ! "$TAG_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Tag must match vMAJOR.MINOR.PATCH (for example v1.2.3)."
+            exit 1
+          fi
+
+  release:
+    name: Publish GitHub release
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
       - name: Create GitHub release and tag
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@b4309332981a82ec1c5618f44dd2e27cc8bfbfda # v3.0.0
         with:
           tag_name: ${{ inputs.tag_name }}
+          target_commitish: main
           name: ${{ inputs.release_title }}
           generate_release_notes: true
-          fail_on_unmatched_files: false
