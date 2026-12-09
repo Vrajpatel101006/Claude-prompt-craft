@@ -12,13 +12,18 @@ ROOT = Path(__file__).resolve().parents[1]
 LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")
 REQUIRED = [
     "README.md",
+    "SECURITY.md",
+    ".github/dependabot.yml",
     ".claude/skills/prompt-refiner/SKILL.md",
     "docs/PROMPT_ENGINEERING_GUIDE.md",
     "docs/VIDEO_NOTES.md",
     "docs/MODEL_SPECIFIC_GUIDANCE.md",
     "docs/FAILURE_CASES.md",
+    "docs/SECURITY_SETTINGS.md",
     "tests/prompt_refiner_cases.json",
+    "tests/CLAUDE_CHAT_SMOKE_TESTS.md",
     "scripts/run_prompt_evals.py",
+    "scripts/package_skill.py",
     "install-skill.ps1",
     "install-skill.sh",
     "CHANGELOG.md",
@@ -33,7 +38,7 @@ def check_required_files() -> list[str]:
 def check_internal_markdown_links() -> list[str]:
     errors: list[str] = []
     for markdown in ROOT.rglob("*.md"):
-        if any(part in {".git", ".venv", "node_modules"} for part in markdown.parts):
+        if any(part in {".git", ".venv", "node_modules", "dist"} for part in markdown.parts):
             continue
         content = markdown.read_text(encoding="utf-8")
         for raw_target in LINK_RE.findall(content):
