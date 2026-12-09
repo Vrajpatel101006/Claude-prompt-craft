@@ -77,7 +77,9 @@ jobs:
           PY
 
       - name: Build and validate Claude chat skill package
-        run: python scripts/package_skill.py --output "$RUNNER_TEMP/prompt-refiner.zip"
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: python scripts/package_skill.py --output "$TMPDIR/prompt-refiner.zip"
 
       - name: List and verify exact Claude chat ZIP contents
         env:
