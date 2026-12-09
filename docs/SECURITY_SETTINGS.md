@@ -19,9 +19,17 @@ On the same **Advanced Security** page:
 2. Enable secret-scanning alerts for the repository.
 3. Enable **Push protection** so GitHub can block supported secrets before they are pushed.
 
-Public repositories receive baseline secret scanning, but the owner should verify that alerts and push protection are enabled. See [GitHub's secret-scanning setup](https://docs.github.com/en/code-security/how-tos/secure-your-secrets/detect-secret-leaks/enable-secret-scanning) and [push-protection setup](https://docs.github.com/en/code-security/how-tos/secure-your-secrets/prevent-future-leaks/enable-push-protection).
+Public repositories receive baseline secret scanning, but the owner should verify that secret-scanning alerts and repository push protection are enabled. See [GitHub's secret-scanning setup](https://docs.github.com/en/code-security/how-tos/secure-your-secrets/detect-secret-leaks/enable-secret-scanning) and [push-protection setup](https://docs.github.com/en/code-security/how-tos/secure-your-secrets/prevent-future-leaks/enable-push-protection).
 
-## 3. Protect the main branch
+## 3. Enable dependency alerts and security updates
+
+1. In **Settings → Advanced Security**, enable the dependency graph and **Dependabot alerts**.
+2. Enable **Dependabot security updates** so supported vulnerable dependencies can receive pull requests with available fixes.
+3. Keep the repository's [Dependabot configuration](../.github/dependabot.yml), which checks GitHub Actions references weekly. That version-update schedule is separate from vulnerability alerts and security updates.
+
+See [GitHub's repository security settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-security-and-analysis-settings-for-your-repository) and [Dependabot security updates](https://docs.github.com/en/code-security/dependabot/dependabot-security-updates/configuring-dependabot-security-updates).
+
+## 4. Protect the main branch
 
 1. Open **Settings → Rules → Rulesets**.
 2. Create a branch ruleset with enforcement set to **Active** and target branch `main`.
@@ -32,7 +40,7 @@ Public repositories receive baseline secret scanning, but the owner should verif
 
 GitHub documents these rules in [Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets).
 
-## 4. Keep commit email private (optional)
+## 5. Keep commit email private (optional)
 
 To hide your personal email in future commits, enable **Keep my email addresses private** in GitHub account settings and configure your local Git `user.email` to the GitHub-provided `noreply` address.
 
