@@ -1,0 +1,77 @@
+name: Quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_live_evals:
+        description: Run paid live Prompt Refiner evaluations using Claude Code CLI
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    name: Static validation and links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile Python scripts
+        run: python -m compileall -q scripts
+
+      - name: Validate skill frontmatter and structured eval cases
+        run: python scripts/run_prompt_evals.py --validate-only
+
+      - name: Validate internal Markdown links and project files
+        run: python scripts/validate_repo.py
+
+      - name: Check Markdown links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --max-concurrency 8 './**/*.md'
+          fail: true
+
+  live-evals:
+    name: Live Claude Code evaluations
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_live_evals }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check API key availability
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "Set the ANTHROPIC_API_KEY repository secret to run live evaluations."
+            exit 1
+          fi
+
+      - name: Install Claude Code CLI
+        run: |
+          curl -fsSL https://claude.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          claude --version
+
+      - name: Run live Prompt Refiner evaluations
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/run_prompt_evals.py --live --timeout 240
