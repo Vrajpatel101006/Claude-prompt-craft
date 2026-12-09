@@ -145,7 +145,7 @@ Choose a model explicitly when comparing versions:
 python scripts/run_prompt_evals.py --live --model <model-alias-or-id>
 ```
 
-CI runs static validation and Markdown link checks on pushes and pull requests. Live model evaluations are optional and can be started manually from GitHub Actions with the `ANTHROPIC_API_KEY` secret configured. The CLI installation in that job uses an exact npm package version, and the API key is provided only to the key-check and evaluation steps—not to the installation step. Live evaluations do not run on pull requests.
+CI runs static validation and Markdown link checks on pushes and pull requests. Live model evaluations are optional and can be started manually from GitHub Actions by dispatching the workflow from `main`, with the `ANTHROPIC_API_KEY` secret configured. The workflow refuses live evaluation runs dispatched from other branches. The CLI installation uses an exact npm package version, and the API key is provided only to the key-check and evaluation steps—not to the installation step. Live evaluations do not run on pull requests.
 
 ### Version and test status
 
