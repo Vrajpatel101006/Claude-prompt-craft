@@ -20,8 +20,8 @@ VALID_CHECKS = {"contains_any", "contains_all", "not_contains", "max_words", "re
 
 def load_cases() -> dict[str, Any]:
     data = json.loads(CASES_FILE.read_text(encoding="utf-8"))
-    if data.get("schema_version") != 1 or not isinstance(data.get("cases"), list):
-        raise ValueError("Unsupported or malformed eval schema.")
+    if data.get("schema_version") != 1 or not isinstance(data.get("cases"), list) or not data["cases"]:
+        raise ValueError("Unsupported or empty eval schema.")
     seen: set[str] = set()
     for case in data["cases"]:
         case_id = case.get("id")
@@ -117,6 +117,11 @@ def run_live(args: argparse.Namespace) -> int:
         print("ERROR: Claude Code CLI not found. Install it and make sure 'claude' is on PATH.", file=sys.stderr)
         return 2
     data = load_cases()
+    validate_skill_frontmatter()
+    version = subprocess.run([cli, "--version"], capture_output=True, text=True, timeout=30, check=False)
+    if version.returncode == 0 and version.stdout.strip():
+        print("Claude Code CLI:", version.stdout.strip())
+    print("Model:", args.model or "configured CLI default")
     selected = [case for case in data["cases"] if not args.case or case["id"] in args.case]
     unknown = set(args.case) - {case["id"] for case in data["cases"]}
     if unknown:
