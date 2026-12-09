@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the guide first
+    url: https://github.com/Vrajpatel101006/Claude-prompt-craft#readme
+    about: Check the guide, examples, and FAQ before opening a support issue.
