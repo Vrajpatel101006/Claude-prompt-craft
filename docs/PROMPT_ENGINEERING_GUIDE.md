@@ -298,3 +298,20 @@ Before sending a complex prompt, check:
 - Claude Code, [Best practices](https://code.claude.com/docs/en/best-practices)
 - Claude Help Center, [Claude Code power user tips](https://support.claude.com/en/articles/14554000-claude-code-power-user-tips)
 - Boris's linked talk, [YouTube video](https://www.youtube.com/watch?v=XFYUKBPfUMw), with timestamped transcript mirror at [PandaRecord](https://www.pandarecord.com/t/XFYUKBPfUMw)
+
+
+## 17. Specialized prompt patterns
+
+The core framework has several patterns worth separating into reusable examples:
+
+- **Long-running agent work:** define milestones, per-stage done criteria, checkpoints, dependencies, and an end state. Ask for progress updates when a milestone completes or a blocker appears—not after an arbitrary number of tool calls.
+- **Attached files:** identify the files actually supplied, inspect their content, cite page or section locations where possible, and report unreadable or missing data rather than guessing.
+- **API system prompts:** distinguish stable system instructions from runtime user messages and retrieved context. Include rules for uncertainty, untrusted input, output schema, and evaluation cases.
+
+See [long-running agent example](../examples/09-long-running-agent-task.md), [attached files example](../examples/10-attached-files.md), and [Claude API system prompt example](../examples/11-api-system-prompt.md).
+
+## 18. Model-specific guidance and over-refinement
+
+Prompt behavior changes between model versions. Read [Model-Specific Prompting](MODEL_SPECIFIC_GUIDANCE.md) before copying older prompt recipes into a newer model. Test against the exact model and environment you intend to use.
+
+Refinement can make a prompt worse by adding unnecessary steps, guessing architecture, removing constraints, or turning a read-only question into implementation. See [Failure Cases](FAILURE_CASES.md) for examples and guardrails.
