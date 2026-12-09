@@ -62,19 +62,23 @@ def validate_skill_frontmatter() -> list[str]:
         "name": r"(?m)^name:\s*prompt-refiner\s*$",
         "description": r"(?m)^description:\s*.+$",
         "user-invocable": r"(?m)^user-invocable:\s*true\s*$",
-        "disable-model-invocation": r"(?m)^disable-model-invocation:\s*true\s*$",
     }
     missing = [key for key, pattern in required.items() if not re.search(pattern, frontmatter)]
     if missing:
         raise ValueError("Missing or incorrect skill frontmatter keys: " + ", ".join(missing))
-    return list(required)
+    description = re.search(r"(?m)^description:\s*(.+)$", frontmatter)
+    if not description or "asks you to write" not in description.group(1).lower():
+        raise ValueError("Skill description must narrowly target explicit prompt-writing requests.")
+    if "every substantive user task" in frontmatter.lower():
+        raise ValueError("The default skill description must not trigger on every substantive task.")
+    return list(required) + ["narrow-description"]
 
 
 def validate_only() -> int:
     data = load_cases()
     keys = validate_skill_frontmatter()
     print(f"PASS: {len(data['cases'])} structured eval cases are valid.")
-    print("PASS: skill frontmatter is valid and opt-in by default (" + ", ".join(keys) + ").")
+    print("PASS: skill frontmatter is valid and narrowly scoped; normal tasks are not auto-refined.")
     return 0
 
 
