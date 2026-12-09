@@ -48,6 +48,7 @@ For a task you want both refined and executed, invoke the skill and say **refine
 | [Examples](examples/) | 11 before-and-after examples, including API and long-running tasks. |
 | [Universal prompt template](templates/UNIVERSAL_PROMPT_TEMPLATE.md) | Copyable general-purpose structure. |
 | [Structured evaluations](tests/prompt_refiner_cases.json) | Machine-readable regression cases. |
+| [Suggested GitHub metadata](docs/REPOSITORY_METADATA.md) | Repository description and discovery topics to set in GitHub About. |
 
 ## Install
 
@@ -146,7 +147,7 @@ This project is inspired by [the original video](https://www.youtube.com/watch?v
 
 ## Contributing and releases
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), and [RELEASING.md](RELEASING.md). If the skill handles a prompt badly, use the [Prompt handled badly issue form](https://github.com/Vrajpatel101006/Claude-prompt-craft/issues/new?template=prompt-handled-badly.yml). Reports can become structured regression cases.
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), and [RELEASING.md](RELEASING.md). GitHub Actions provides the tagged-release workflow; see the release guide. If the skill handles a prompt badly, use the [Prompt handled badly issue form](https://github.com/Vrajpatel101006/Claude-prompt-craft/issues/new?template=prompt-handled-badly.yml). Reports can become structured regression cases.
 
 ## License
 
