@@ -1,8 +1,7 @@
 ---
 name: prompt-refiner
-description: Use when the user explicitly asks to improve, rewrite, optimize, or create a prompt for Claude, Claude Code, or another AI system. Also use when the user invokes /prompt-refiner. Do not use for ordinary task requests unless the user has enabled the optional always-on CLAUDE.md preference.
+description: Use when the user asks you to write, improve, optimize, or rewrite a prompt for Claude, Claude Code, or another AI system. Also use when the user invokes /prompt-refiner. Do not reframe ordinary task requests automatically unless the user's CLAUDE.md explicitly enables the optional always-on workflow.
 user-invocable: true
-disable-model-invocation: true
 ---
 
 # Prompt Refiner
