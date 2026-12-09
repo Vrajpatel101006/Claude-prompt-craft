@@ -1,0 +1,42 @@
+name: Prompt handled badly
+description: Report a prompt that Prompt Refiner made worse or handled incorrectly.
+title: "[Prompt quality]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not include secrets, private customer data, or confidential source code. This report may be used to add a regression case to the evaluation suite.
+  - type: textarea
+    id: input
+    attributes:
+      label: Original request
+      description: What did the user originally ask?
+      placeholder: Paste a redacted example.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Refined prompt
+      description: What did Prompt Refiner produce?
+    validations:
+      required: true
+  - type: textarea
+    id: failure
+    attributes:
+      label: What went wrong?
+      description: Did it add assumptions, overcomplicate a tiny task, remove a constraint, miss a safety boundary, or something else?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should a better result have done?
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model and Claude Code version
+      description: Include the model ID and output of claude --version if known.
