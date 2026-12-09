@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Validate repository-local Markdown links and required project files."""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")
+REQUIRED = [
+    "README.md",
+    ".claude/skills/prompt-refiner/SKILL.md",
+    "docs/PROMPT_ENGINEERING_GUIDE.md",
+    "docs/VIDEO_NOTES.md",
+    "docs/MODEL_SPECIFIC_GUIDANCE.md",
+    "docs/FAILURE_CASES.md",
+    "tests/prompt_refiner_cases.json",
+    "scripts/run_prompt_evals.py",
+    "install-skill.ps1",
+    "install-skill.sh",
+    "CHANGELOG.md",
+]
+
+
+def check_required_files() -> list[str]:
+    missing = [item for item in REQUIRED if not (ROOT / item).exists()]
+    return [f"Missing required file: {item}" for item in missing]
+
+
+def check_internal_markdown_links() -> list[str]:
+    errors: list[str] = []
+    for markdown in ROOT.rglob("*.md"):
+        if any(part in {".git", ".venv", "node_modules"} for part in markdown.parts):
+            continue
+        content = markdown.read_text(encoding="utf-8")
+        for raw_target in LINK_RE.findall(content):
+            target = raw_target.strip().strip("<>")
+            if not target or target.startswith("#"):
+                continue
+            parsed = urlsplit(target)
+            if parsed.scheme or parsed.netloc:
+                continue
+            path_text = unquote(parsed.path)
+            if not path_text:
+                continue
+            resolved = (markdown.parent / path_text).resolve()
+            if not resolved.exists():
+                relative = markdown.relative_to(ROOT)
+                errors.append(f"{relative}: broken local link -> {target}")
+    return errors
+
+
+def main() -> int:
+    errors = check_required_files() + check_internal_markdown_links()
+    if errors:
+        for error in errors:
+            print("ERROR:", error)
+        print(f"Validation failed with {len(errors)} error(s).")
+        return 1
+    markdown_files = list(ROOT.rglob("*.md"))
+    print(f"PASS: required files exist and local Markdown links resolve ({len(markdown_files)} Markdown files).")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
