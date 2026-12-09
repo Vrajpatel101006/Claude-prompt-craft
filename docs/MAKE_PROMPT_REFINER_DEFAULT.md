@@ -1,43 +1,39 @@
-# Make Prompt Refiner your default workflow
+# Make Prompt Refiner your default workflow (optional)
 
-The `/prompt-refiner` skill is designed to rewrite substantive task requests automatically when Claude Code decides the skill is relevant. Skill auto-invocation is model-directed, so it is not an unconditional software hook. To make the intended behavior explicit in every Claude Code project, add a short user-level instruction.
+**Default behavior is opt-in.** The skill description is intentionally narrow: Claude Code should use it when you ask to write, improve, optimize, or rewrite a prompt. It should not intercept normal coding, writing, research, or other task requests.
 
-## Windows
-
-Open or create:
-
-```text
-%USERPROFILE%\.claude\CLAUDE.md
-```
-
-Add:
-
-```markdown
-## Default prompt workflow
-
-For every substantive task request, use the installed `prompt-refiner` skill first, even when I do not type `/prompt-refiner`.
-
-By default, return the refined prompt in a copy-ready code block and do not execute the underlying task. Only execute when I explicitly ask you to refine and run, or separately authorize execution. Keep simple requests simple. I can opt out by asking you to skip prompt refinement.
-```
-
-Create the folder first if it does not exist. This is a user-level preference; do not add it to a shared project unless the whole team wants that behavior.
-
-## macOS / Linux
-
-Use:
-
-```text
-~/.claude/CLAUDE.md
-```
-
-Add the same instruction shown above.
-
-## Important limitation
-
-Claude Code skills are selected based on their descriptions and the current task; a skill is not a deterministic input filter. A user-level `CLAUDE.md` instruction makes your preference explicit, but the agent can still require direct invocation if auto-use is unavailable or disabled. You can always invoke it explicitly:
+You can always invoke it directly:
 
 ```text
 /prompt-refiner [your rough request]
 ```
 
-Official reference: [Claude Code skills](https://code.claude.com/docs/en/skills).
+The skill supports two first-class modes:
+
+- **Refine only:** return a ready-to-copy prompt; do not run the task.
+- **Refine and run:** refine the task, then execute it subject to normal permissions and safety requirements.
+
+## Enable always-on refinement (personal preference)
+
+Only use this setup if you really prefer every substantive request to be rewritten before work begins. It may add friction to ordinary conversations, so it is not the default.
+
+Add this to your personal Claude Code instructions file:
+
+- **Windows:** `%USERPROFILE%\.claude\CLAUDE.md`
+- **macOS / Linux:** `~/.claude/CLAUDE.md`
+
+```markdown
+## Optional always-on prompt refinement
+
+For every substantive task request, first apply the Prompt Refiner workflow from the installed prompt-refiner skill, even when I do not type /prompt-refiner.
+
+Return the refined prompt in a copy-ready code block and wait; do not execute the task unless I explicitly say "refine and run" or separately authorize execution. Keep tiny requests tiny. I can opt out by saying "skip prompt refinement".
+```
+
+Create the .claude folder in your home directory if it does not exist. This is a personal preference: do not commit it to a shared project unless the whole team agrees.
+
+## Important limitation
+
+Skill selection is model-directed, not a deterministic input filter. The narrow description avoids normal-task auto-triggering by default. The personal instruction above tells Claude Code to apply the workflow more broadly, but you should still check a few sessions to confirm that your installed Claude Code version follows your preference. For deterministic use, type /prompt-refiner explicitly.
+
+Official references: [Claude Code skills](https://code.claude.com/docs/en/skills) and [Claude Code memory files](https://code.claude.com/docs/en/memory).
