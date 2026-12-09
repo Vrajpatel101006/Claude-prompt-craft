@@ -9,7 +9,7 @@ Files committed to the repository cannot switch on all GitHub security controls.
 3. Find **Private vulnerability reporting** and select **Enable**.
 4. Confirm that the repository's **Security → Advisories** page now shows **Report a vulnerability** to visitors.
 
-This activates the private disclosure route described in [SECURITY.md](../SECURITY.md). GitHub's official instructions are in [Enabling private vulnerability reporting](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/configuring-private-vulnerability-reporting-for-a-repository).
+This activates the private disclosure route described in [SECURITY.md](../SECURITY.md). GitHub's official instructions are in [Configuring private vulnerability reporting for a repository](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository).
 
 ## 2. Enable secret protection
 
