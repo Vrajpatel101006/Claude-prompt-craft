@@ -61,24 +61,29 @@ def validate_skill_frontmatter() -> list[str]:
     required = {
         "name": r"(?m)^name:\s*prompt-refiner\s*$",
         "description": r"(?m)^description:\s*.+$",
+        "compatibility": r"(?m)^compatibility:\s*.+$",
         "user-invocable": r"(?m)^user-invocable:\s*true\s*$",
+        "disable-model-invocation": r"(?m)^disable-model-invocation:\s*true\s*$",
     }
     missing = [key for key, pattern in required.items() if not re.search(pattern, frontmatter)]
     if missing:
         raise ValueError("Missing or incorrect skill frontmatter keys: " + ", ".join(missing))
     description = re.search(r"(?m)^description:\s*(.+)$", frontmatter)
-    if not description or "asks you to write" not in description.group(1).lower():
-        raise ValueError("Skill description must narrowly target explicit prompt-writing requests.")
+    if not description or "user explicitly asks you to" not in description.group(1).lower():
+        raise ValueError("Skill description must require an explicit user request.")
+    if re.search(r"(?m)^allowed-tools\s*:", frontmatter):
+        raise ValueError("Do not add allowed-tools; the skill must not pre-authorize tools.")
     if "every substantive user task" in frontmatter.lower():
         raise ValueError("The default skill description must not trigger on every substantive task.")
-    return list(required) + ["narrow-description"]
+    return list(required) + ["no-allowed-tools"]
 
 
 def validate_only() -> int:
     data = load_cases()
-    keys = validate_skill_frontmatter()
+    validate_skill_frontmatter()
     print(f"PASS: {len(data['cases'])} structured eval cases are valid.")
-    print("PASS: skill frontmatter is valid and narrowly scoped; normal tasks are not auto-refined.")
+    print("PASS: Claude Code invocation is manual-only; skill frontmatter does not pre-authorize tools.")
+    print("PASS: standard compatibility metadata is present for Claude chat packaging.")
     return 0
 
 
