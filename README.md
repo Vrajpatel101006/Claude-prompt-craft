@@ -11,7 +11,8 @@ A practical prompt-engineering guide for Claude and Claude Code, with a reusable
 - [Video study notes](docs/VIDEO_NOTES.md)
 - [Prompt Refiner skill](.claude/skills/prompt-refiner/SKILL.md)
 - [Prompt Refiner framework](.claude/skills/prompt-refiner/references/PROMPT_FRAMEWORK.md)
-- [Examples](examples/)
+- [How to make it your default workflow](docs/MAKE_PROMPT_REFINER_DEFAULT.md)
+- [Eight before-and-after examples](examples/)
 - [Universal prompt template](templates/UNIVERSAL_PROMPT_TEMPLATE.md)
 - [Skill evaluation cases](tests/PROMPT_REFINER_EVALS.md)
 
@@ -42,11 +43,15 @@ Restart or refresh Claude Code if the skill does not appear. See the official [C
 
 ## Use
 
+Invoke it directly:
+
 ```text
 /prompt-refiner Build a login page for my application.
 ```
 
-By default, the skill returns a refined prompt in a copy-ready block. It does not perform the underlying task unless you explicitly ask it to refine and run.
+By default, the skill returns a refined prompt in a copy-ready block; it does not execute the underlying task unless you explicitly ask it to refine and run.
+
+To make prompt refinement your default for substantive requests across projects, follow [Make Prompt Refiner your default workflow](docs/MAKE_PROMPT_REFINER_DEFAULT.md). Skill auto-invocation is model-directed rather than a deterministic input filter, so the guide also provides an explicit user-level `CLAUDE.md` instruction.
 
 ## Design principles
 
