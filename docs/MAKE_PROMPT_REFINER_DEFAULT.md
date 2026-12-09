@@ -1,39 +1,48 @@
-# Make Prompt Refiner your default workflow (optional)
+# Prompt Refiner invocation settings
 
-**Default behavior is opt-in.** The skill description is intentionally narrow: Claude Code should use it when you ask to write, improve, optimize, or rewrite a prompt. It should not intercept normal coding, writing, research, or other task requests.
+**The default is opt-in on both surfaces.** The same skill instructions are distributed differently because Claude chat and Claude Code accept different frontmatter fields.
 
-You can always invoke it directly:
+## Claude Code
+
+The repository's Claude Code skill includes:
+
+```yaml
+user-invocable: true
+disable-model-invocation: true
+```
+
+This means it appears as a user-invocable `/prompt-refiner` skill but is not selected automatically by Claude. Use:
 
 ```text
 /prompt-refiner [your rough request]
 ```
 
-The skill supports two first-class modes:
+Do not remove `disable-model-invocation: true` unless you deliberately want Claude Code to be able to select the skill automatically. If you change it locally, keep the description narrow so ordinary coding, writing, and research requests are not intercepted.
 
-- **Refine only:** return a ready-to-copy prompt; do not run the task.
-- **Refine and run:** refine the task, then execute it subject to normal permissions and safety requirements.
+## Claude chat
 
-## Enable always-on refinement (personal preference)
+Claude chat uploads accept the standard Agent Skills frontmatter, not Claude Code-only invocation controls. The packaging script removes the two Claude Code-only fields when building the ZIP:
 
-Only use this setup if you really prefer every substantive request to be rewritten before work begins. It may add friction to ordinary conversations, so it is not the default.
-
-Add this to your personal Claude Code instructions file:
-
-- **Windows:** `%USERPROFILE%\.claude\CLAUDE.md`
-- **macOS / Linux:** `~/.claude/CLAUDE.md`
-
-```markdown
-## Optional always-on prompt refinement
-
-For every substantive task request, first apply the Prompt Refiner workflow from the installed prompt-refiner skill, even when I do not type /prompt-refiner.
-
-Return the refined prompt in a copy-ready code block and wait; do not execute the task unless I explicitly say "refine and run" or separately authorize execution. Keep tiny requests tiny. I can opt out by saying "skip prompt refinement".
+```bash
+python scripts/package_skill.py
 ```
 
-Create the .claude folder in your home directory if it does not exist. This is a personal preference: do not commit it to a shared project unless the whole team agrees.
+Upload `dist/prompt-refiner.zip` through **Customize → Skills** or the current **Plugins → Add → Upload plugin** flow. Claude chat selects enabled skills based on their descriptions and the current request. This skill's description says to use it only when the user explicitly asks for prompt writing or improvement. To invoke it clearly, say:
 
-## Important limitation
+```text
+Use the Prompt Refiner skill to improve this prompt: [your draft]
+```
 
-Skill selection is model-directed, not a deterministic input filter. The narrow description avoids normal-task auto-triggering by default. The personal instruction above tells Claude Code to apply the workflow more broadly, but you should still check a few sessions to confirm that your installed Claude Code version follows your preference. For deterministic use, type /prompt-refiner explicitly.
+Turn the skill off in Claude settings when you do not want Claude chat to consider it.
 
-Official references: [Claude Code skills](https://code.claude.com/docs/en/skills) and [Claude Code memory files](https://code.claude.com/docs/en/memory).
+## Optional automatic use for prompt-writing requests
+
+The default remains explicit invocation. If you deliberately want Claude Code to auto-select the skill for prompt-writing requests, set `disable-model-invocation: false` in your personal installed copy and retain the narrow description. This is different from automatically refining every task. Do not commit a personal preference to a shared project unless the whole team agrees.
+
+Always-on refinement for every substantive task is not recommended: it can slow ordinary conversations and make already-clear requests worse. For predictable behavior, keep Claude Code manual-only and ask Claude chat to use the skill by name when required.
+
+## Claude account skill sync
+
+Skills enabled in your Claude account can sync into Claude Code v2.1.273 or later when you sign in with the same Claude account. Skills do not sync into Claude Code sessions authenticated with an API key. A local installation remains available for that setup.
+
+Official references: [Use Skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) and [Claude Code skills](https://code.claude.com/docs/en/skills).
