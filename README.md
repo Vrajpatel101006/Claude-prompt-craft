@@ -149,7 +149,7 @@ CI runs static validation and Markdown link checks on pushes and pull requests. 
 
 ### Version and test status
 
-The optional live CI workflow pins Claude Code CLI `2.1.340` and prints the installed version in its logs. The maintainer has not yet recorded a successful live-evaluation run against that version. A passing static CI run does not mean the model evaluations passed. For bug reports, include the exact Claude Code version, model ID, and whether you tested in Claude chat or Claude Code.
+The optional live CI workflow pins Claude Code CLI `2.1.337` (the npm package's `latest` dist-tag when this was reviewed) and prints the installed version in its logs. Version `2.1.340` exists, but npm currently labels it `next` rather than `latest`; the workflow stays on the stable `latest` channel unless the pin is deliberately changed. The maintainer has not yet recorded a successful live-evaluation run against the pinned version. A passing static CI run does not mean the model evaluations passed. For bug reports, include the exact Claude Code version, model ID, and whether you tested in Claude chat or Claude Code.
 
 ## Security and maintenance
 
