@@ -19,12 +19,15 @@ jobs:
   static-checks:
     name: Static validation and links
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
 
@@ -37,8 +40,11 @@ jobs:
       - name: Validate internal Markdown links and project files
         run: python scripts/validate_repo.py
 
+      - name: Build and validate Claude chat skill package
+        run: python scripts/package_skill.py --output "$RUNNER_TEMP/prompt-refiner.zip"
+
       - name: Check Markdown links
-        uses: lycheeverse/lychee-action@v2
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: --no-progress --max-concurrency 8 './**/*.md'
           fail: true
@@ -47,14 +53,27 @@ jobs:
     name: Live Claude Code evaluations
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_live_evals }}
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22"
+
+      - name: Install pinned Claude Code CLI
+        env:
+          CLAUDE_CODE_VERSION: "2.1.340"
+        run: npm install --global --no-audit --no-fund "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
 
       - name: Check API key availability
         env:
@@ -64,12 +83,6 @@ jobs:
             echo "Set the ANTHROPIC_API_KEY repository secret to run live evaluations."
             exit 1
           fi
-
-      - name: Install Claude Code CLI
-        run: |
-          curl -fsSL https://claude.ai/install.sh | bash
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          claude --version
 
       - name: Run live Prompt Refiner evaluations
         env:
