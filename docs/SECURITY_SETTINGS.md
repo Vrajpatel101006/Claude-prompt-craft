@@ -38,9 +38,9 @@ This guide does not add or remove collaborators. The owner should review the act
 6. Enable **Require review from Code Owners**. The CODEOWNERS file assigns the owner as reviewer for every path, including the skill.
 7. Under required status checks, select the successful static job from the **Quality checks** workflow. In the current workflow file its job/check name is **Static validation and links**; select the actual check shown by GitHub rather than entering an unobserved name.
 8. Enable **Block force pushes** and **Restrict deletions** (the ruleset's branch-deletion restriction).
-9. Decide whether the ruleset applies to administrators. Including administrators gives the strongest enforcement, but the owner cannot approve their own pull request. If the owner wants to merge their own changes, a trusted second reviewer is needed; alternatively, configure a narrowly scoped owner bypass deliberately and understand that it weakens enforcement.
+9. Decide whether the ruleset applies to administrators. Including administrators gives the strongest enforcement, but the owner cannot approve their own pull request. For contributor-authored skill changes, require the owner as Code Owner and wait for the owner's approval. For an owner-authored skill change, GitHub cannot record an owner self-approval. The owner must inspect the diff personally and either (a) use a narrowly scoped owner bypass after that review, recording it as an exception without an independent approval, or (b) arrange an independent trusted reviewer and understand that adding that reviewer as a Code Owner lets them satisfy the Code Owner requirement on other PRs too. There is no GitHub setting that makes an author approve their own PR.
 
-A required Code Owner review makes skill changes wait for the owner when an outside contributor opens the pull request. Keep the owner as the CODEOWNER; do not replace this with a broad contributor team.
+A required Code Owner review makes contributor-authored skill changes wait for the owner. Keep the owner as the sole CODEOWNER if the policy is that only the owner may satisfy that review; use an owner-only bypass deliberately for owner-authored changes after personally reviewing the diff.
 
 ## 3. Set Actions workflow permissions and fork approvals
 
@@ -83,7 +83,7 @@ See [SECURITY.md](../SECURITY.md) for the reporting policy.
 2. Create a **New tag ruleset**.
 3. Target tag names matching `v*` (the release workflow accepts `vMAJOR.MINOR.PATCH`).
 4. Enable the rule restricting tag creation.
-5. Set bypass access only for the repository owner and any explicitly trusted release maintainer who is authorized to publish releases.
+5. Restrict bypass access to the repository owner. If GitHub requires the release automation to be listed as a bypass actor for the workflow's `GITHUB_TOKEN` to create the tag, add only the GitHub Actions integration used by this repository's manually dispatched, `main`-only release workflow; verify this behavior before relying on it.
 6. Keep tag update and deletion restrictions enabled if available and appropriate for the project.
 
 The release workflow validates version syntax and runs from `main`, but workflow validation is not a substitute for a tag-creation rule that limits who can create matching tags.

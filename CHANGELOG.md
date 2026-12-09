@@ -15,3 +15,4 @@ All notable changes to Claude Prompt Craft are documented here.
 - The release workflow builds the chat ZIP only after its main-branch and semantic-tag validation job succeeds.
 - Contribution guidance reserves write access for the owner and trusted collaborators, directs outside contributors to forks and pull requests, and requires owner review for all skill changes.
 - Security documentation provides owner-operated steps for branch and tag rules, workflow permissions, secret protection, dependency alerts, and private vulnerability reporting without claiming unverified settings are enabled.
+- Clarify the self-approval limitation for owner-authored pull requests and the controlled exception needed when the owner is the author.

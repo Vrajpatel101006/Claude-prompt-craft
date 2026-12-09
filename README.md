@@ -205,7 +205,7 @@ The repository is public so people can read the guide and download release asset
 
 Write access is reserved for the repository owner and collaborators the owner explicitly trusts. Outside contributors should use forks and pull requests; they do not need collaborator access. Every change to `.claude/skills/prompt-refiner/` requires review and approval by the owner before it is merged. The [CODEOWNERS file](.github/CODEOWNERS) assigns the owner to the entire repository and explicitly to the workflows, scripts, and skill directory.
 
-GitHub enforces required pull-request and Code Owner reviews only after the owner activates the corresponding branch ruleset. The current settings must be checked by the owner using the [security settings guide](docs/SECURITY_SETTINGS.md); the presence of CODEOWNERS alone does not block direct pushes.
+GitHub enforces required pull-request and Code Owner reviews only after the owner activates the corresponding branch ruleset. The current settings must be checked by the owner using the [security settings guide](docs/SECURITY_SETTINGS.md); the presence of CODEOWNERS alone does not block direct pushes. GitHub does not let a pull-request author approve their own PR. For a skill change authored by the owner, the owner must still inspect and accept the diff personally; GitHub cannot record that as a self-approval. Use a deliberately limited owner bypass only after that review, or arrange an independent trusted review and understand how that reviewer is configured as a Code Owner.
 
 ## Security and maintenance
 
