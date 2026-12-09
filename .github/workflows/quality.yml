@@ -26,6 +26,10 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Validate workflow YAML syntax
+        run: |
+          ruby -e 'require "yaml"; Dir.glob(".github/workflows/*.yml").sort.each { |path| YAML.load_file(path); puts "PASS: #{path}" }'
+
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -42,6 +46,29 @@ jobs:
 
       - name: Build and validate Claude chat skill package
         run: python scripts/package_skill.py --output "$RUNNER_TEMP/prompt-refiner.zip"
+
+      - name: List and verify exact Claude chat ZIP contents
+        env:
+          ZIP_PATH: ${{ runner.temp }}/prompt-refiner.zip
+        run: |
+          set -euo pipefail
+          unzip -l "$ZIP_PATH"
+          python - "$ZIP_PATH" <<'PY'
+          import sys
+          import zipfile
+
+          expected = sorted([
+              "prompt-refiner/SKILL.md",
+              "prompt-refiner/references/PROMPT_FRAMEWORK.md",
+          ])
+          with zipfile.ZipFile(sys.argv[1]) as archive:
+              actual = sorted(archive.namelist())
+          for name in actual:
+              print(name)
+          if actual != expected:
+              raise SystemExit(f"Unexpected ZIP contents: {actual!r}")
+          print("PASS: ZIP contains exactly the two expected Markdown files.")
+          PY
 
       - name: Check Markdown links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
