@@ -51,7 +51,7 @@ jobs:
 
   live-evals:
     name: Live Claude Code evaluations
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_live_evals }}
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.run_live_evals }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
