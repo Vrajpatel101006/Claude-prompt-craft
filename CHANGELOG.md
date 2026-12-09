@@ -5,15 +5,15 @@ All notable changes to Claude Prompt Craft are documented here.
 ## [Unreleased]
 
 ### Added
-- Live Claude Code CLI evaluation runner with structured JSON test cases.
-- Static CI validation, Markdown link checks, and manual live-evaluation workflow.
-- macOS/Linux installer and GitHub issue forms.
-- Long-running agent, attached-file, and Claude API system-prompt examples.
-- Model-specific prompting notes and over-refinement failure cases.
-- Manual release workflow for creating version tags and GitHub Releases.
+- Claude chat-compatible Agent Skills ZIP packaging that removes Claude Code-only frontmatter fields.
+- Claude chat activation smoke tests and cross-platform installation instructions.
+- Security policy, repository security-settings guide, and weekly Dependabot checks for GitHub Actions.
+- SHA-pinned GitHub Actions and stricter tagged-release validation.
+- Pinned Claude Code CLI installation for optional live evaluations without piping a remote installer into a shell.
 
 ### Changed
-- Prompt Refiner is now narrowly scoped to explicit prompt-writing and prompt-improvement requests by default.
-- Always-on prompt refinement is an optional personal CLAUDE.md preference.
-- Video notes are condensed into high-level inspirations instead of a timestamp-by-timestamp retelling.
-- Windows installer is idempotent and validates its arguments.
+- Prompt Refiner is explicitly user-invoked in Claude Code by default and does not pre-authorize tools.
+- Claude chat guidance now distinguishes uploaded files and enabled chat tools from Claude Code repository and terminal access.
+- Live evaluation keys are scoped to the check and evaluation steps; pull requests cannot trigger paid live evaluations.
+- Release publishing runs separately from read-only validation and receives write permission only in the release job.
+- Always-on prompt refinement remains an optional personal preference rather than the default.
