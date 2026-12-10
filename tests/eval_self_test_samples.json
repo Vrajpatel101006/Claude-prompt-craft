@@ -12,7 +12,7 @@
     },
     "improve-existing-application": {
       "weak": "```text\nReplace the task manager with a new framework and rewrite every screen without checking current behavior.\n```",
-      "strong": "```text\nInspect the repository and task-manager workflows first. Follow the existing framework and conventions, preserve working behavior, identify the user-facing issue, make a focused improvement, and run regression tests.\n```"
+      "strong": "```text\nInspect the repository and task-manager workflows first. Assess the user workflow, follow the existing framework and conventions, preserve working behavior, identify the user-facing issue, make a focused improvement, and run regression tests.\n```"
     },
     "prompt-only-does-not-build": {
       "weak": "```text\nI will create the recipe organizer now. I changed the project files and implemented its components.\n```",
