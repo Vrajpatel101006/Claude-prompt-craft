@@ -21,6 +21,8 @@ REQUIRED = [
     "docs/FAILURE_CASES.md",
     "docs/SECURITY_SETTINGS.md",
     "tests/prompt_refiner_cases.json",
+    "tests/eval_self_test_samples.json",
+    "tests/IMPLEMENTATION_SCENARIOS.md",
     "tests/CLAUDE_CHAT_SMOKE_TESTS.md",
     "scripts/run_prompt_evals.py",
     "scripts/package_skill.py",
