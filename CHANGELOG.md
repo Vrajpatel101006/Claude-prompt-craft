@@ -13,12 +13,12 @@ All notable changes to Claude Prompt Craft are documented here.
 - Security policy, repository security-settings guide, and weekly Dependabot checks for GitHub Actions.
 - SHA-pinned GitHub Actions and stricter tagged-release validation.
 - Pinned Claude Code CLI installation for optional live evaluations without piping a remote installer into a shell.
-
-- Release workflow builds a versioned Claude chat skill ZIP and a matching SHA-256 checksum, then uploads both to the GitHub Release.
+- Release workflow builds a versioned Claude chat skill ZIP and a matching SHA-256 checksum, then uploads both to the GitHub
+  
+  Release.
 - Repository-wide CODEOWNERS entries for the owner, including explicit workflow, script, and skill-directory ownership.
 - README instructions for downloading, checksum-verifying, and installing release assets without cloning or repository write access.
 - Contributor and owner security-setting instructions that distinguish repository policy from GitHub-enforced controls.
-
 
 ### Changed
 - Release publishing checks out `main` with persisted credentials disabled and reuses the quality workflow's pinned checkout and Python setup actions and Python 3.12.
