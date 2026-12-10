@@ -77,6 +77,11 @@ def validate_skill_frontmatter() -> list[str]:
     for phrase in ("prompt only", "refine and run", "give me the prompt"):
         if phrase not in skill_body:
             raise ValueError(f"SKILL.md must document the mode phrase: {phrase!r}")
+    if "## building new ui" not in skill_body:
+        raise ValueError("SKILL.md must include the Building new UI guidance.")
+    for phrase in ("never invent personal", "320px", "390px", "dead href", "rendered page"):
+        if phrase not in skill_body:
+            raise ValueError(f"SKILL.md is missing required UI guidance: {phrase!r}")
     if "every substantive user task" in frontmatter.lower():
         raise ValueError("The default skill description must not trigger on every substantive task.")
     return list(required) + ["no-allowed-tools"]
@@ -88,6 +93,7 @@ def validate_only() -> int:
     print(f"PASS: {len(data['cases'])} structured eval cases are valid.")
     print("PASS: Claude Code invocation is manual-only; skill frontmatter does not pre-authorize tools; prompt-only and refine-and-run modes are documented.")
     print("PASS: standard compatibility metadata is present for Claude chat packaging.")
+    print("PASS: greenfield UI guidance covers truthful personal content, real links, responsive and rendered-page checks.")
     return 0
 
 
