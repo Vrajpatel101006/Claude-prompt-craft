@@ -41,16 +41,51 @@ jobs:
           fi
 
   release:
-    name: Publish GitHub release
+    name: Build and publish release assets
     needs: validate
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - name: Create GitHub release and tag
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          tag_name: ${{ inputs.tag_name }}
+          ref: main
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Build versioned skill ZIP and SHA-256 checksum
+        env:
+          TAG_NAME: ${{ inputs.tag_name }}
+          ZIP_NAME: prompt-refiner-${{ inputs.tag_name }}.zip
+          CHECKSUM_NAME: prompt-refiner-${{ inputs.tag_name }}.zip.sha256
+          ZIP_PATH: ${{ runner.temp }}/prompt-refiner-${{ inputs.tag_name }}.zip
+          CHECKSUM_PATH: ${{ runner.temp }}/prompt-refiner-${{ inputs.tag_name }}.zip.sha256
+        run: |
+          set -euo pipefail
+          python scripts/package_skill.py --output "$ZIP_PATH"
+          (
+            cd "$RUNNER_TEMP"
+            sha256sum "$ZIP_NAME" > "$CHECKSUM_NAME"
+          )
+          echo "Built $ZIP_NAME and $CHECKSUM_NAME"
+
+      - name: Create GitHub release and upload distributable assets
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        env:
+          TAG_NAME: ${{ inputs.tag_name }}
+          RELEASE_TITLE: ${{ inputs.release_title }}
+          ZIP_PATH: ${{ runner.temp }}/prompt-refiner-${{ inputs.tag_name }}.zip
+          CHECKSUM_PATH: ${{ runner.temp }}/prompt-refiner-${{ inputs.tag_name }}.zip.sha256
+        with:
+          tag_name: ${{ env.TAG_NAME }}
           target_commitish: main
-          name: ${{ inputs.release_title }}
+          name: ${{ env.RELEASE_TITLE }}
           generate_release_notes: true
+          files: |
+            ${{ env.ZIP_PATH }}
+            ${{ env.CHECKSUM_PATH }}

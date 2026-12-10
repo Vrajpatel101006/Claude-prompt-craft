@@ -50,11 +50,66 @@ For a task you want both refined and executed, explicitly say **refine and run**
 | [Universal prompt template](templates/UNIVERSAL_PROMPT_TEMPLATE.md) | Copyable general-purpose structure. |
 | [Structured evaluations](tests/prompt_refiner_cases.json) | Machine-readable regression cases. |
 | [Security policy](SECURITY.md) | How to report a vulnerability privately. |
-| [GitHub security settings](docs/SECURITY_SETTINGS.md) | Owner-only setup for secret protection and branch rules. |
+| [GitHub security settings](docs/SECURITY_SETTINGS.md) | Owner-only setup for access, branch rules, and security controls. |
 
-## Use with Claude chat
+## Install without cloning
 
-Claude chat accepts custom Agent Skills as ZIP uploads. Build the ZIP from this repository:
+You do not need repository access, a GitHub account with write access, or a local clone to install or use Prompt Refiner. Download the two distribution assets from the public [GitHub Releases](https://github.com/Vrajpatel101006/Claude-prompt-craft/releases) page:
+
+- `prompt-refiner-vX.Y.Z.zip`
+- `prompt-refiner-vX.Y.Z.zip.sha256`
+
+Replace `vX.Y.Z` with the version shown on the release page. Keep both files in the same folder, then verify the ZIP before installing it.
+
+**macOS / Linux**
+
+```bash
+sha256sum -c prompt-refiner-vX.Y.Z.zip.sha256
+```
+
+**Windows PowerShell**
+
+```powershell
+$zip = ".\prompt-refiner-vX.Y.Z.zip"
+$checksum = ".\prompt-refiner-vX.Y.Z.zip.sha256"
+$expected = (Get-Content $checksum).Split()[0].ToLowerInvariant()
+$actual = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($actual -ne $expected) { throw "SHA-256 checksum mismatch." }
+"Checksum verified."
+```
+
+### Install in Claude chat
+
+1. Open Claude and go to **Settings → Capabilities → Skills** (the exact entry may depend on your plan and workspace settings).
+2. Choose the option to upload a skill, then upload the verified ZIP.
+3. Enable Prompt Refiner and invoke it explicitly, for example: `Use the Prompt Refiner skill to improve this prompt: build a portfolio website.`
+
+Skills availability and upload controls depend on the Claude plan and, for managed workspaces, administrator settings.
+
+### Install in Claude Code
+
+Extract the verified ZIP into your user-level skills directory. The archive already contains the `prompt-refiner/` folder.
+
+**macOS / Linux**
+
+```bash
+mkdir -p "$HOME/.claude/skills"
+unzip -o prompt-refiner-vX.Y.Z.zip -d "$HOME/.claude/skills/"
+```
+
+**Windows PowerShell**
+
+```powershell
+$skills = Join-Path $HOME ".claude\skills"
+New-Item -ItemType Directory -Force -Path $skills | Out-Null
+Expand-Archive -Path ".\prompt-refiner-vX.Y.Z.zip" -DestinationPath $skills -Force
+```
+
+Then invoke `/prompt-refiner` in Claude Code. The skill is manual-only by default.
+
+## Use with Claude chat (build from source)
+
+Claude chat accepts custom Agent Skills as ZIP uploads. To build the same package from a local source checkout:
 
 ```bash
 python scripts/package_skill.py
@@ -66,18 +121,11 @@ The validated archive is created at:
 dist/prompt-refiner.zip
 ```
 
-Then:
-
-1. In Claude, enable **Code execution and file creation** (or **Create and edit files**) under **Settings → Capabilities**. Team and Enterprise users may need an administrator to enable Skills.
-2. Open **Customize → Skills → Create skill → Upload a skill**, or use **Plugins → Add → Upload plugin** if that is the current interface.
-3. Upload `dist/prompt-refiner.zip` and enable the Prompt Refiner skill.
-4. Ask explicitly, for example: `Use the Prompt Refiner skill to improve this prompt: build a portfolio website.`
-
 The ZIP contains the skill folder and Markdown reference files only—no executable scripts. The packaging script removes Claude Code-only frontmatter fields because Claude chat accepts the standard Agent Skills fields. See the [manual Claude chat tests](tests/CLAUDE_CHAT_SMOKE_TESTS.md) after upload.
 
 In Claude chat, the skill returns a prompt by default; it does not execute the task unless you explicitly request **refine and run** and the required tools are available. Skill selection is model-directed, so verify activation with the smoke tests.
 
-## Use with Claude Code
+## Use with Claude Code (source checkout)
 
 Clone the repository, open it as your project, or install the skill into your user profile.
 
@@ -151,10 +199,18 @@ CI runs static validation and Markdown link checks on pushes and pull requests. 
 
 The optional live CI workflow pins Claude Code CLI `2.1.337` (the npm package's `latest` dist-tag when this was reviewed) and prints the installed version in its logs. Version `2.1.340` exists, but npm currently labels it `next` rather than `latest`; the workflow stays on the stable `latest` channel unless the pin is deliberately changed. The maintainer has not yet recorded a successful live-evaluation run against the pinned version. A passing static CI run does not mean the model evaluations passed. For bug reports, include the exact Claude Code version, model ID, and whether you tested in Claude chat or Claude Code.
 
+## Repository access and contribution policy
+
+The repository is public so people can read the guide and download release assets. **Installing or using Prompt Refiner does not require repository access.**
+
+Write access is reserved for the repository owner and collaborators the owner explicitly trusts. Outside contributors should use forks and pull requests; they do not need collaborator access. Every change to `.claude/skills/prompt-refiner/` requires review and approval by the owner before it is merged. The [CODEOWNERS file](.github/CODEOWNERS) assigns the owner to the entire repository and explicitly to the workflows, scripts, and skill directory.
+
+GitHub enforces required pull-request and Code Owner reviews only after the owner activates the corresponding branch ruleset. The current settings must be checked by the owner using the [security settings guide](docs/SECURITY_SETTINGS.md); the presence of CODEOWNERS alone does not block direct pushes. GitHub does not let a pull-request author approve their own PR. For a skill change authored by the owner, the owner must still inspect and accept the diff personally; GitHub cannot record that as a self-approval. Use a deliberately limited owner bypass only after that review, or arrange an independent trusted review and understand how that reviewer is configured as a Code Owner.
+
 ## Security and maintenance
 
 - Read [SECURITY.md](SECURITY.md) before reporting a vulnerability.
-- Repository-owner settings such as private vulnerability reporting, secret push protection, and branch rules are documented in [GitHub security settings](docs/SECURITY_SETTINGS.md); adding files cannot enable these settings.
+- Repository-owner settings such as private vulnerability reporting, secret scanning, push protection, Dependabot alerts, workflow permissions, branch rules, and tag rules are documented in [GitHub security settings](docs/SECURITY_SETTINGS.md); adding files cannot enable these settings.
 - GitHub Actions are pinned to full commit SHAs. Dependabot checks the pinned action references weekly.
 - The skill does not pre-authorize tools. It instructs Claude to respect the permissions and safeguards already configured for the session.
 - GitHub agent safety policy: agents open PRs only and never merge; the owner reviews **Files changed** before merging, with extra scrutiny for `.github/`, `scripts/`, and `.claude/skills/`.
