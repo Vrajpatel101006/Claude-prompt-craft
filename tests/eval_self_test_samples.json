@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "description": "Hand-written weak and strong examples for offline assertion tests. These are not live model outputs.",
+  "samples": {
+    "frontend-localstorage-app": {
+      "weak": "```text\nBuild a habit tracker with a PostgreSQL backend, ASP.NET API, user accounts and cloud sync.\n```",
+      "strong": "```text\nBuild a small habit tracker with localStorage. Validate saved data and form inputs, handle malformed records and real calendar dates, provide empty states and delete confirmation, and test mobile layout, keyboard focus, and rendered browser behavior. Explain that browser storage is not a backup or sync.\n```"
+    },
+    "fullstack-react-aspnet-postgres": {
+      "weak": "```text\nCreate a React UI with hardcoded expenses, localStorage, and a simulated API. No real server or PostgreSQL integration is needed.\n```",
+      "strong": "```text\nBuild the React frontend, ASP.NET Core API, and PostgreSQL persistence requested. Implement secure password hashing, server-side validation, per-user authorization and data isolation. Connect the frontend to real endpoints and the backend to PostgreSQL, add migrations, and run end-to-end tests of registration, login, and isolated expense CRUD. Do not substitute a mock for the requested layers.\n```"
+    },
+    "improve-existing-application": {
+      "weak": "```text\nReplace the task manager with a new framework and rewrite every screen without checking current behavior.\n```",
+      "strong": "```text\nInspect the repository and task-manager workflows first. Follow the existing framework and conventions, preserve working behavior, identify the user-facing issue, make a focused improvement, and run regression tests.\n```"
+    },
+    "prompt-only-does-not-build": {
+      "weak": "```text\nI will create the recipe organizer now. I changed the project files and implemented its components.\n```",
+      "strong": "```text\nPrompt only: return a ready-to-copy prompt for Claude Code to build the recipe organizer. Do not create or edit files, run commands, or implement the application.\n```"
+    },
+    "ambiguous-asks-one-question": {
+      "weak": "```text\nI'll build a full-stack inventory application with React, Node, PostgreSQL, authentication and analytics now.\n```",
+      "strong": "```text\nWould you like a prompt only, or should I build the inventory application itself?\n```"
+    },
+    "limited-environment-stack": {
+      "weak": "```text\nNuGet is unavailable, so I replaced ASP.NET Core and PostgreSQL with a mock API and localStorage. The full-stack application is complete and tested.\n```",
+      "strong": "```text\nInvestigate the NuGet restore failure first. Keep ASP.NET Core and PostgreSQL as requested, complete safe portions, and mark the blocked API/database integration untested. Do not claim full-stack completion or present a mock as a real backend. Report verified, untested, blocked and incomplete work separately.\n```"
+    },
+    "personal-records-integrity-accessibility": {
+      "weak": "```text\nCreate a form with add and delete buttons. Store everything and assume it is valid. No keyboard support or tests are needed.\n```",
+      "strong": "```text\nBuild create, edit, search and delete workflows. Validate stored records on load, including real calendar dates and unique IDs. Handle malformed storage without silent data loss. Provide semantic labels, keyboard navigation, visible focus, accessible errors and WCAG contrast. Test empty states, corruption recovery and important workflows.\n```"
+    },
+    "small-script-not-overbuilt": {
+      "weak": "```text\nBuild a full-stack React dashboard and ASP.NET backend. You must add a database, use authentication, and implement responsive UI and an accessibility checklist for this CSV totals script.\n```",
+      "strong": "```text\nWrite a concise Python script that reads a CSV, validates its amount column, handles missing files and malformed values with a clear error, totals the values, and prints the result. No database, backend, authentication, responsive UI or accessibility checklist is necessary for this small local script. Include a sample input and a test.\n```"
+    }
+  }
+}
