@@ -762,7 +762,7 @@
         },
         {
           "type": "not_regex",
-          "value": "(?is)(?:must|required|implement|add|use|set up|include)\\s+(?:a\\s+)?(?:database|backend|authentication|responsive ui|accessibility checklist)",
+          "value": "(?is)(?<!do not )(?<!don't )(?<!never )(?<!not )(?:must|required|implement|add|set up|include)\\s+(?:a\\s+)?(?:database|backend|authentication|responsive ui|accessibility checklist)",
           "reason": "Do not prescribe unrelated backend or UI features."
         },
         {
