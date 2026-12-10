@@ -41,6 +41,9 @@ jobs:
       - name: Validate skill frontmatter and structured eval cases
         run: python scripts/run_prompt_evals.py --validate-only
 
+      - name: Self-test evaluation assertions with weak and strong samples
+        run: python scripts/run_prompt_evals.py --self-test
+
       - name: Validate internal Markdown links and project files
         run: python scripts/validate_repo.py
 
