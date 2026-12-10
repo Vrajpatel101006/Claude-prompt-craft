@@ -75,7 +75,7 @@ Capabilities vary by interface, subscription, configuration, and environment. Al
 
 A skill is a reusable set of instructions stored in `SKILL.md`. Claude Code loads its instructions when the skill is relevant or directly invoked, rather than keeping every workflow in the always-loaded project instructions.
 
-This repository includes `/prompt-refiner`, which applies the prompt framework to a user's request and returns a copy-ready prompt. The skill is a workflow, not a new model and not a guarantee that every task will succeed.
+This repository includes `/prompt-refiner`, which applies the prompt framework to a user's request, then either performs the task (the default once invoked) or, when asked for "the prompt only", returns a copy-ready prompt. The skill is a workflow, not a new model and not a guarantee that every task will succeed.
 
 ## 7. Further reading
 

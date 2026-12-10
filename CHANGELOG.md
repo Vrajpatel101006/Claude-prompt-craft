@@ -21,6 +21,7 @@ All notable changes to Claude Prompt Craft are documented here.
 - Contributor and owner security-setting instructions that distinguish repository policy from GitHub-enforced controls.
 
 ### Changed
+- Once invoked, Prompt Refiner now refines the request and performs the task (refine and run). Asking for "the prompt" or "prompt only" returns just the prompt without running anything. Invocation remains opt-in and the skill still does not pre-authorize tools.
 - Release publishing checks out `main` with persisted credentials disabled and reuses the quality workflow's pinned checkout and Python setup actions and Python 3.12.
 - The release workflow builds the chat ZIP only after its main-branch and semantic-tag validation job succeeds.
 - Contribution guidance reserves write access for the owner and trusted collaborators, directs outside contributors to forks and pull requests, and requires owner review for all skill changes.

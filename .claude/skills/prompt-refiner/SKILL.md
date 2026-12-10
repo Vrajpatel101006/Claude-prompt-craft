@@ -8,11 +8,16 @@ disable-model-invocation: true
 
 # Prompt Refiner
 
-Turn a rough request or draft into a useful, copy-ready prompt. Preserve the user's intent. Improve clarity and usefulness, not length for its own sake.
+Turn a rough request or draft into a useful prompt. Preserve the user's intent. Improve clarity and usefulness, not length for its own sake.
 
 ## Default behavior when invoked
 
-Return a refined prompt in a copy-ready code block. Do not execute the underlying task unless the user explicitly asks to **refine and run** or separately authorizes execution after seeing the prompt.
+The skill still runs only when the user invokes it. Once invoked, choose the mode from what the user asked for:
+
+- **Prompt only:** if the user asks for the prompt itself, return only a refined prompt in a copy-ready code block and do **not** perform the task. Treat these as asking for the prompt: "give me the prompt", "give me a prompt for", "just the prompt", "prompt only", "write a prompt", "improve this prompt", "rewrite this prompt", or "don't run it".
+- **Refine and run (default for any other invoked request):** refine the request internally using the workflow below, then carry out the task with the refined prompt in the same reply. Do not show the refined prompt or ask the user to copy it, unless the user asks to see it.
+
+If the request is ambiguous, prefer prompt only: returning a prompt is safer than starting work the user did not want.
 
 ## Core workflow
 
@@ -37,20 +42,20 @@ For the full framework, read `references/PROMPT_FRAMEWORK.md` when useful.
 
 ## Output format
 
-**Refined prompt**
+**Prompt only mode:** output only the refined prompt in a copy-ready code block. Do not add a "What improved" explanation and do not perform the underlying task.
 
 ```text
 [One complete, ready-to-copy prompt]
 ```
 
-**What improved:** [One concise sentence naming the most meaningful improvement.]
+**Refine and run mode:** perform the task and report actual outcomes and checks. End with one short line saying the request was refined first and that the user can ask to see the prompt. Do not print the refined prompt unless asked.
 
 Keep the explanation brief. Do not show private chain-of-thought. Ask for concise conclusions, assumptions, key decisions, or validation evidence instead.
 
 ## Modes
 
-- **Refine only (default):** return the prompt. Do not perform the task.
-- **Refine and run:** formulate the refined prompt, then perform the task using it, subject to ordinary permissions and safety requirements. Report actual outcomes and checks.
+- **Prompt only:** return the prompt. Do not perform the task. Used whenever the user asks for the prompt itself.
+- **Refine and run (default when invoked):** formulate the refined prompt, then perform the task using it, subject to ordinary permissions and safety requirements. Refinement never grants extra permission: destructive, production, financial, irreversible, or externally consequential actions still need explicit user approval, and GitHub work still follows the GitHub agent safety policy below. Report actual outcomes and checks.
 - **Minimal edit:** when the supplied prompt is already strong, preserve it and make only necessary changes. It is acceptable to return it unchanged.
 - **Skip refinement:** if the user explicitly opts out, answer or perform the request directly.
 - **Specific output format:** preserve the requested format unless a higher-priority requirement conflicts.
@@ -91,7 +96,7 @@ These are agent instructions, not technical access controls. They cannot prevent
 - Cite attached-file page or section locations when available, and point out missing or unreadable material.
 - Do not imply that chat can execute terminal commands or make external changes unless the required tool is available and the user has authorized its use.
 - Apply the GitHub agent safety policy whenever a connected GitHub tool or supplied repository data is involved. Do not infer that a connected account grants permission to inspect unrelated personal or private data.
-- For copy-only work, produce a prompt the user can paste into Claude Code or another environment.
+- For prompt-only requests, produce a prompt the user can paste into Claude Code or another environment.
 
 ## Final quality check
 

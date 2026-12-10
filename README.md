@@ -29,9 +29,9 @@ Do not add a refinement step when it makes the task slower or less clear:
 - For a greeting or simple conversation.
 - For a tiny factual request such as `What is 12 × 8?`.
 - When your prompt already has a clear outcome, scope, and verification requirement.
-- When you want Claude to perform the task immediately rather than return a prompt to copy.
+- When you only want the prompt text, say so (see below).
 
-For a task you want both refined and executed, explicitly say **refine and run**.
+Once you invoke the skill, it refines your request and then does the task in the same reply. To get only the prompt and have nothing run, say **"give me the prompt"** (or **"prompt only"**).
 
 ## Contents
 
@@ -123,7 +123,7 @@ dist/prompt-refiner.zip
 
 The ZIP contains the skill folder and Markdown reference files only—no executable scripts. The packaging script removes Claude Code-only frontmatter fields because Claude chat accepts the standard Agent Skills fields. See the [manual Claude chat tests](tests/CLAUDE_CHAT_SMOKE_TESTS.md) after upload.
 
-In Claude chat, the skill returns a prompt by default; it does not execute the task unless you explicitly request **refine and run** and the required tools are available. Skill selection is model-directed, so verify activation with the smoke tests.
+In Claude chat, once you invoke the skill it refines your request and performs the task (as far as the available tools and your authorization allow). Say **"give me the prompt"** or **"prompt only"** to receive just the prompt without running anything. The skill still starts only when you ask for it. Skill selection is model-directed, so verify activation with the smoke tests.
 
 ## Use with Claude Code (source checkout)
 
@@ -161,12 +161,12 @@ The installers copy only the skill folder. They can be rerun safely and print th
 /prompt-refiner Build a login page for my application.
 ```
 
-**Refine only** is the default: Claude returns a copy-ready prompt and does not execute the underlying task.
+**Refine and run** is the default once you invoke the skill: Claude refines your request internally and then does the task.
 
-For execution, say:
+An ordinary invoked request runs by default, for example:
 
 ```text
-/prompt-refiner Refine and run: investigate and fix the failing tests in this repository.
+/prompt-refiner Investigate and fix the failing tests in this repository.
 ```
 
 If you enabled the skill in your Claude account, Claude Code v2.1.273 or later can also sync enabled skills when signed in with the same Claude account. Account-synced skills do not sync when Claude Code is authenticated with an API key; use the local installer in that case. See the [Claude skill setup documentation](https://support.claude.com/en/articles/12512180-use-skills-in-claude).

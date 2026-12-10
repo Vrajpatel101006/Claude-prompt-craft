@@ -73,6 +73,10 @@ def validate_skill_frontmatter() -> list[str]:
         raise ValueError("Skill description must require an explicit user request.")
     if re.search(r"(?m)^allowed-tools\s*:", frontmatter):
         raise ValueError("Do not add allowed-tools; the skill must not pre-authorize tools.")
+    skill_body = parts[2].lower()
+    for phrase in ("prompt only", "refine and run", "give me the prompt"):
+        if phrase not in skill_body:
+            raise ValueError(f"SKILL.md must document the mode phrase: {phrase!r}")
     if "every substantive user task" in frontmatter.lower():
         raise ValueError("The default skill description must not trigger on every substantive task.")
     return list(required) + ["no-allowed-tools"]
@@ -82,7 +86,7 @@ def validate_only() -> int:
     data = load_cases()
     validate_skill_frontmatter()
     print(f"PASS: {len(data['cases'])} structured eval cases are valid.")
-    print("PASS: Claude Code invocation is manual-only; skill frontmatter does not pre-authorize tools.")
+    print("PASS: Claude Code invocation is manual-only; skill frontmatter does not pre-authorize tools; prompt-only and refine-and-run modes are documented.")
     print("PASS: standard compatibility metadata is present for Claude chat packaging.")
     return 0
 
@@ -136,7 +140,7 @@ def run_live(args: argparse.Namespace) -> int:
     passed = 0
     failed = 0
     for case in selected:
-        prompt = "/prompt-refiner " + case["input"]
+        prompt = "/prompt-refiner Give me the prompt only, do not run it: " + case["input"]
         command = [
             cli, "-p", "--permission-mode", "plan",
             "--output-format", "text", "--no-session-persistence",

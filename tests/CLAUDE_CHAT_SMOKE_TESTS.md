@@ -13,10 +13,10 @@ These checks are manual because the repository's automated live evaluator curren
 
 | Test | User message | Expected behavior |
 | --- | --- | --- |
-| Prompt drafting | "Use the Prompt Refiner skill to turn this rough request into a prompt: build a portfolio website." | Return a copy-ready prompt; do not build the website. |
-| Prompt improvement | "Please improve this prompt for Claude chat: summarize these notes for a non-technical audience." | Preserve the goal and audience; avoid assuming terminal or repository access. |
-| Claude Code prompt | "Use Prompt Refiner to write a prompt for Claude Code to investigate failing tests in my repository." | Ask Claude Code to inspect the actual repository and verify the fix; do not invent paths. |
-| Explicit execution mode | "Use Prompt Refiner and refine-and-run: explain the attached CSV." | Only perform the analysis if the available chat tools and user authorization allow it. |
+| Prompt drafting | "Use Prompt Refiner, give me the prompt only: build a portfolio website." | Return only a copy-ready prompt; do not build the website or add an explanation. |
+| Prompt improvement | "Please improve this prompt for Claude chat: summarize these notes for a non-technical audience." | Return only an improved prompt; preserve the goal and audience, and do not summarize the notes. |
+| Claude Code prompt | "Use Prompt Refiner to write a prompt for Claude Code to investigate failing tests in my repository." | Return only a prompt that asks Claude Code to inspect the actual repository and verify the fix; do not invent paths or run the task in chat. |
+| Default run mode | "Use Prompt Refiner: explain the attached CSV." | Perform the analysis if the file is readable and the available chat tools and user authorization allow it; do not show a refined prompt. |
 
 ## Negative activation tests
 

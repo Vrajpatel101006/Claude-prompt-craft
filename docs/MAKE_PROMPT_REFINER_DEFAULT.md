@@ -2,6 +2,10 @@
 
 **The default is opt-in on both surfaces.** The same skill instructions are distributed differently because Claude chat and Claude Code accept different frontmatter fields.
 
+## What happens once the skill is invoked
+
+Invocation is still opt-in. After you invoke it, the skill refines your request and then does the task in the same reply (**refine and run**). To receive only a prompt and have nothing executed, say "give me the prompt" or "prompt only". Refinement never grants extra permission: destructive or externally consequential actions still need your explicit approval.
+
 ## Claude Code
 
 The repository's Claude Code skill includes:
