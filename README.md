@@ -163,10 +163,10 @@ The installers copy only the skill folder. They can be rerun safely and print th
 
 **Refine and run** is the default once you invoke the skill: Claude refines your request internally and then does the task.
 
-For execution, say:
+An ordinary invoked request runs by default, for example:
 
 ```text
-/prompt-refiner Refine and run: investigate and fix the failing tests in this repository.
+/prompt-refiner Investigate and fix the failing tests in this repository.
 ```
 
 If you enabled the skill in your Claude account, Claude Code v2.1.273 or later can also sync enabled skills when signed in with the same Claude account. Account-synced skills do not sync when Claude Code is authenticated with an API key; use the local installer in that case. See the [Claude skill setup documentation](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
