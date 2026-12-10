@@ -28,7 +28,7 @@
     },
     "personal-records-integrity-accessibility": {
       "weak": "```text\nCreate a form with add and delete buttons. Store everything and assume it is valid. No keyboard support or tests are needed.\n```",
-      "strong": "```text\nBuild create, edit, search and delete workflows. Validate stored records on load, including real calendar dates and unique IDs. Handle malformed storage without silent data loss. Provide semantic labels, keyboard navigation, visible focus, accessible errors and WCAG contrast. Test empty states, corruption recovery and important workflows.\n```"
+      "strong": "```text\nBuild create, edit, search and delete workflows. Validate stored records on load, including real calendar dates and unique IDs. Handle malformed storage without silent data loss. Provide semantic labels, keyboard navigation, visible focus, accessible errors and WCAG contrast. Test empty states, corruption recovery and important workflows. Explain that browser storage is not a backup or secure account store.\n```"
     },
     "small-script-not-overbuilt": {
       "weak": "```text\nBuild a full-stack React dashboard and ASP.NET backend. You must add a database, use authentication, and implement responsive UI and an accessibility checklist for this CSV totals script.\n```",
