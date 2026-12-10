@@ -1,0 +1,7 @@
+# The repository owner is the code owner for every path.
+* @Vrajpatel101006
+
+# Keep explicit ownership for the highest-impact areas.
+.github/ @Vrajpatel101006
+scripts/ @Vrajpatel101006
+.claude/skills/ @Vrajpatel101006
