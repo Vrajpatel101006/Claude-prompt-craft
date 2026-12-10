@@ -5,6 +5,8 @@ All notable changes to Claude Prompt Craft are documented here.
 ## [Unreleased]
 
 ### Added
+- Context-aware software-building guidance for user workflows, proportionate frontend/backend/full-stack architecture, data integrity, security, accessibility, and honest verification.
+- Eight new evaluation scenarios, offline weak/strong assertion samples, and a manual real-implementation comparison rubric.
 - A greenfield UI prompt evaluation covering personal-content integrity, distinctive design direction, React project structure, responsive viewports, rendered-page verification, and truthful links.
 
 - GitHub agent safety policy for PR-only workflows, human diff review, least-privilege data access, and owner-controlled repository administration.
@@ -22,6 +24,8 @@ All notable changes to Claude Prompt Craft are documented here.
 - Contributor and owner security-setting instructions that distinguish repository policy from GitHub-enforced controls.
 
 ### Changed
+- Prompt Refiner now distinguishes prompt-only, planning, review, and implementation intent while preserving essential requirements and keeping enhancements optional.
+- Backend persistence is required only when durable data is needed; the small-script eval distinguishes unnecessary feature requirements from negative mentions of those features.
 - Prompt Refiner now gives UI-building tasks explicit design, project-structure, truthful-content, link/functionality, and verification guidance; it asks when prompt-only versus execution intent is unclear and reports only material assumptions.
 - Consolidated duplicate mode descriptions and made the GitHub agent safety policy authoritative in `SKILL.md`.
 - Once invoked, Prompt Refiner now refines the request and performs the task (refine and run). Asking for "the prompt" or "prompt only" returns just the prompt without running anything. Invocation remains opt-in and the skill still does not pre-authorize tools.

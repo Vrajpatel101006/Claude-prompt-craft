@@ -82,3 +82,10 @@ For GitHub tasks, apply the GitHub agent safety policy in `SKILL.md`. Keep one a
 ## Suggested output
 
 For most tasks, output one ready-to-copy prompt. Include a short improvement note only when helpful. Ask one question only if an unknown blocks a useful result; otherwise mark a placeholder or assumption clearly.
+
+
+## Application implementation
+
+For software tasks, refine around the user's actual workflow and acceptance criteria. Identify which layers are required (frontend, backend, persistence, or a combination) from the request and existing project; do not force a preferred stack or a database onto simple tasks. Preserve requested technologies. Make the main workflows complete, cover relevant states and edge cases, and keep every control meaningful. Never substitute a mock or localStorage for a requested backend or database. Add data-integrity, security, privacy, and accessibility requirements when they matter to the data and users. Choose verification proportionate to risk, and report implemented, verified, untested, blocked, and incomplete work separately.
+
+Do not paste a full application checklist into a prompt for a tiny script or a prompt-only request. Do not add features merely to make a project look professional. Do not confuse a longer prompt with a better prompt.

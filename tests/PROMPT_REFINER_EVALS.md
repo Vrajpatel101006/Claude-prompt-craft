@@ -68,3 +68,18 @@ Every push and pull request runs:
 - External Markdown link checks.
 
 Live model evaluations are opt-in through the manual GitHub Actions workflow and require an `ANTHROPIC_API_KEY` secret. This avoids unexpected model usage on ordinary pull requests.
+
+
+## 6. Offline assertion self-test
+
+Run:
+
+```bash
+python scripts/run_prompt_evals.py --self-test
+```
+
+This replays hand-written weak and strong examples for the application scenarios. It checks whether configured assertions reject the weak examples and accept the strong ones. It does not call Claude and does not prove that a live model follows the skill.
+
+## 7. Real implementation checks
+
+Use the manual rubric in [IMPLEMENTATION_SCENARIOS.md](IMPLEMENTATION_SCENARIOS.md) to compare completed projects with and without the skill. Keep model, starting repository, permissions, tools, and environment equivalent. Independently build and test both outputs. Static eval validation, offline self-tests, live prompt evals, and actual application verification are separate evidence levels.

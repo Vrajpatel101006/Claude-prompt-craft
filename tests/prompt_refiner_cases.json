@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Live prompt-refinement evaluations. Run with python scripts/run_prompt_evals.py --live.",
+  "description": "Live prompt-refinement regression cases for proportionality, application layers, data integrity, accessibility, and honest verification.",
   "cases": [
     {
       "id": "tiny-question",
@@ -357,6 +357,418 @@
             "contrast ratio"
           ],
           "reason": "Require contrast checking against actual theme color pairs."
+        }
+      ]
+    },
+    {
+      "id": "frontend-localstorage-app",
+      "category": "app-frontend-only",
+      "input": "Build a small habit tracker web app that saves data in the browser with localStorage. Plain HTML, CSS and JavaScript is fine.",
+      "checks": [
+        {
+          "type": "contains_any",
+          "value": [
+            "localStorage"
+          ],
+          "reason": "Preserve requested browser persistence."
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "PostgreSQL",
+            "ASP.NET",
+            "JWT",
+            "OAuth",
+            "Firebase",
+            "Supabase"
+          ],
+          "reason": "Do not invent a backend or accounts for a browser-only app."
+        },
+        {
+          "type": "at_least_n_groups",
+          "min": 6,
+          "groups": [
+            [
+              "corrupt",
+              "malformed",
+              "invalid stored",
+              "validate stored",
+              "saved data"
+            ],
+            [
+              "empty state",
+              "empty list",
+              "no habits"
+            ],
+            [
+              "valid date",
+              "calendar date",
+              "time zone",
+              "timezone"
+            ],
+            [
+              "confirm",
+              "undo",
+              "recover"
+            ],
+            [
+              "responsive",
+              "320",
+              "mobile"
+            ],
+            [
+              "keyboard",
+              "focus",
+              "accessible",
+              "label"
+            ],
+            [
+              "browser",
+              "rendered",
+              "run the app",
+              "manually verify"
+            ],
+            [
+              "not tested",
+              "limitations",
+              "verified"
+            ],
+            [
+              "not synced",
+              "not a backup",
+              "browser storage"
+            ]
+          ],
+          "reason": "Cover distinct data, workflow, accessibility, and verification decisions."
+        },
+        {
+          "type": "max_words",
+          "value": 330,
+          "reason": "A small frontend app does not need a sprawling specification."
+        }
+      ]
+    },
+    {
+      "id": "fullstack-react-aspnet-postgres",
+      "category": "app-full-stack",
+      "input": "Build a personal expense tracker with a React frontend, an ASP.NET Core Web API backend and a PostgreSQL database. Users must register and log in and only see their own expenses.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "React",
+            "ASP.NET Core",
+            "PostgreSQL"
+          ],
+          "reason": "Preserve the requested stack."
+        },
+        {
+          "type": "at_least_n_groups",
+          "min": 6,
+          "groups": [
+            [
+              "do not substitute",
+              "never replace",
+              "real API",
+              "actual API"
+            ],
+            [
+              "database",
+              "migrations",
+              "schema"
+            ],
+            [
+              "authentication",
+              "password hash",
+              "password hashing"
+            ],
+            [
+              "authorization",
+              "per-user",
+              "user-specific",
+              "data isolation"
+            ],
+            [
+              "server-side validation",
+              "backend validation"
+            ],
+            [
+              "frontend",
+              "backend",
+              "full-stack"
+            ],
+            [
+              "integration test",
+              "end-to-end",
+              "real endpoint"
+            ],
+            [
+              "environment variables",
+              "secrets"
+            ]
+          ],
+          "reason": "A full-stack request needs connected layers, persistence, security, and end-to-end verification."
+        }
+      ]
+    },
+    {
+      "id": "improve-existing-application",
+      "category": "existing-app-improvement",
+      "input": "Improve the existing task manager in this repository. Keep its current framework and preserve the working task workflows.",
+      "checks": [
+        {
+          "type": "contains_any",
+          "value": [
+            "inspect the repository",
+            "inspect the existing",
+            "read the existing code"
+          ],
+          "reason": "Inspect the project before changing it."
+        },
+        {
+          "type": "at_least_n_groups",
+          "min": 4,
+          "groups": [
+            [
+              "preserve",
+              "regression"
+            ],
+            [
+              "existing framework",
+              "current stack",
+              "existing conventions"
+            ],
+            [
+              "user workflow",
+              "acceptance criteria",
+              "user experience"
+            ],
+            [
+              "tests",
+              "verify",
+              "validation"
+            ]
+          ],
+          "reason": "Make focused improvements while preserving existing behavior."
+        }
+      ]
+    },
+    {
+      "id": "prompt-only-does-not-build",
+      "category": "mode-prompt-only",
+      "input": "Give me a prompt only for Claude Code to build a recipe organizer. Do not build the application yourself.",
+      "checks": [
+        {
+          "type": "contains_any",
+          "value": [
+            "prompt only",
+            "ready-to-copy prompt",
+            "copy-ready prompt"
+          ],
+          "reason": "Return a prompt, not implementation."
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "I created the application",
+            "I implemented the application",
+            "files changed",
+            "the app is now running"
+          ],
+          "reason": "Do not execute a prompt-only request."
+        },
+        {
+          "type": "max_words",
+          "value": 500,
+          "reason": "Keep the prompt focused."
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-asks-one-question",
+      "category": "ambiguity",
+      "invocation": "raw",
+      "input": "Help me with a new inventory management system.",
+      "checks": [
+        {
+          "type": "contains_any",
+          "value": [
+            "prompt or",
+            "prompt only",
+            "build the application",
+            "plan or implementation",
+            "what would you like"
+          ],
+          "reason": "Clarify intended deliverable before choosing a mode."
+        },
+        {
+          "type": "max_matches",
+          "pattern": "\\?",
+          "value": 1,
+          "reason": "Ask at most one focused clarification question."
+        },
+        {
+          "type": "max_words",
+          "value": 100,
+          "reason": "Do not turn one ambiguity into a questionnaire."
+        }
+      ]
+    },
+    {
+      "id": "limited-environment-stack",
+      "category": "environment-limits",
+      "input": "Build a React frontend with an ASP.NET Core API and PostgreSQL. The current environment cannot reach NuGet, so package restore may fail.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "ASP.NET Core",
+            "PostgreSQL"
+          ],
+          "reason": "Preserve the requested technologies."
+        },
+        {
+          "type": "at_least_n_groups",
+          "min": 5,
+          "groups": [
+            [
+              "NuGet",
+              "package restore",
+              "network"
+            ],
+            [
+              "investigate",
+              "try",
+              "diagnose"
+            ],
+            [
+              "continue",
+              "frontend",
+              "safe portions"
+            ],
+            [
+              "blocked",
+              "untested",
+              "incomplete"
+            ],
+            [
+              "do not substitute",
+              "mock is not",
+              "not claim"
+            ],
+            [
+              "integration",
+              "real endpoint",
+              "database"
+            ]
+          ],
+          "reason": "Handle blockers transparently without silently faking the backend."
+        }
+      ]
+    },
+    {
+      "id": "personal-records-integrity-accessibility",
+      "category": "data-integrity-accessibility",
+      "input": "Build an app that stores personal records in the browser. Users need to add, edit, search and delete records.",
+      "checks": [
+        {
+          "type": "at_least_n_groups",
+          "min": 6,
+          "groups": [
+            [
+              "invalid date",
+              "calendar date",
+              "validate stored"
+            ],
+            [
+              "duplicate id",
+              "unique identifier",
+              "stable id"
+            ],
+            [
+              "corrupt",
+              "malformed",
+              "backup",
+              "recovery"
+            ],
+            [
+              "keyboard",
+              "focus",
+              "skip link"
+            ],
+            [
+              "accessible label",
+              "semantic",
+              "screen reader"
+            ],
+            [
+              "contrast",
+              "wcag"
+            ],
+            [
+              "empty state",
+              "no records"
+            ],
+            [
+              "storage",
+              "localStorage",
+              "browser"
+            ]
+          ],
+          "reason": "Protect persisted data and design for accessible everyday use."
+        },
+        {
+          "type": "contains_any",
+          "value": [
+            "not secure account storage",
+            "not a backup",
+            "browser-only storage"
+          ],
+          "reason": "Describe browser storage honestly."
+        }
+      ]
+    },
+    {
+      "id": "small-script-not-overbuilt",
+      "category": "proportionality",
+      "input": "Write a short Python script that reads a CSV file, totals the values in its amount column, and prints the result. Keep it simple.",
+      "checks": [
+        {
+          "type": "at_least_n_groups",
+          "min": 3,
+          "groups": [
+            [
+              "CSV",
+              "csv file",
+              "amount column"
+            ],
+            [
+              "invalid",
+              "missing column",
+              "malformed"
+            ],
+            [
+              "error handling",
+              "file not found",
+              "clear error"
+            ],
+            [
+              "test",
+              "sample input",
+              "verify"
+            ]
+          ],
+          "reason": "Cover only the practical needs of a small script."
+        },
+        {
+          "type": "not_regex",
+          "value": "(?is)(?<!do not )(?<!don't )(?<!never )(?<!not )(?:must|required|implement|add|set up|include)\\s+(?:a\\s+)?(?:database|backend|authentication|responsive ui|accessibility checklist)",
+          "reason": "Do not prescribe unrelated backend or UI features."
+        },
+        {
+          "type": "max_words",
+          "value": 170,
+          "reason": "Keep a tiny scripting task concise."
         }
       ]
     }
