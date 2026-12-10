@@ -14,8 +14,10 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES_FILE = ROOT / "tests" / "prompt_refiner_cases.json"
+SAMPLES_FILE = ROOT / "tests" / "eval_self_test_samples.json"
 SKILL_FILE = ROOT / ".claude" / "skills" / "prompt-refiner" / "SKILL.md"
-VALID_CHECKS = {"contains_any", "contains_all", "not_contains", "max_words", "regex", "not_regex"}
+VALID_CHECKS = {"contains_any", "contains_all", "not_contains", "max_words", "regex", "not_regex", "at_least_n_groups", "max_matches"}
+VALID_INVOCATIONS = {"prompt_only", "raw"}
 
 
 def load_cases() -> dict[str, Any]:
@@ -32,6 +34,9 @@ def load_cases() -> dict[str, Any]:
             raise ValueError(f"{case_id}: input must be a non-empty string.")
         if not isinstance(case.get("checks"), list) or not case["checks"]:
             raise ValueError(f"{case_id}: at least one check is required.")
+        invocation = case.get("invocation", "prompt_only")
+        if invocation not in VALID_INVOCATIONS:
+            raise ValueError(f"{case_id}: invocation must be one of {sorted(VALID_INVOCATIONS)}.")
         for check in case["checks"]:
             kind = check.get("type")
             if kind not in VALID_CHECKS:
@@ -47,6 +52,19 @@ def load_cases() -> dict[str, Any]:
                 if not isinstance(check.get("value"), str):
                     raise ValueError(f"{case_id}: {kind} expects a regular-expression string.")
                 re.compile(check["value"])
+            elif kind == "at_least_n_groups":
+                groups = check.get("groups")
+                minimum = check.get("min")
+                if not isinstance(groups, list) or not groups:
+                    raise ValueError(f"{case_id}: at_least_n_groups expects a non-empty list of term groups.")
+                if any(not isinstance(group, list) or not group or not all(isinstance(v, str) and v for v in group) for group in groups):
+                    raise ValueError(f"{case_id}: each term group must be a non-empty list of strings.")
+                if not isinstance(minimum, int) or not 1 <= minimum <= len(groups):
+                    raise ValueError(f"{case_id}: at_least_n_groups min must be between 1 and the number of groups.")
+            elif kind == "max_matches":
+                if not isinstance(check.get("pattern"), str) or not isinstance(check.get("value"), int) or check["value"] < 0:
+                    raise ValueError(f"{case_id}: max_matches expects a regex pattern and a non-negative integer value.")
+                re.compile(check["pattern"])
     return data
 
 
@@ -82,6 +100,11 @@ def validate_skill_frontmatter() -> list[str]:
     for phrase in ("never invent personal", "320px", "390px", "dead href", "rendered page"):
         if phrase not in skill_body:
             raise ValueError(f"SKILL.md is missing required UI guidance: {phrase!r}")
+    if "## building applications and software" not in skill_body:
+        raise ValueError("SKILL.md must include Building applications and software guidance.")
+    for phrase in ("never fake a required layer", "protect data integrity", "handle environment limits", "read the intended action"):
+        if phrase not in skill_body:
+            raise ValueError(f"SKILL.md is missing required application guidance: {phrase!r}")
     if "every substantive user task" in frontmatter.lower():
         raise ValueError("The default skill description must not trigger on every substantive task.")
     return list(required) + ["no-allowed-tools"]
@@ -94,6 +117,38 @@ def validate_only() -> int:
     print("PASS: Claude Code invocation is manual-only; skill frontmatter does not pre-authorize tools; prompt-only and refine-and-run modes are documented.")
     print("PASS: standard compatibility metadata is present for Claude chat packaging.")
     print("PASS: greenfield UI guidance covers truthful personal content, real links, responsive and rendered-page checks.")
+    print("PASS: application guidance covers intent, layers, data integrity, environment limits, and honest verification.")
+    print("NOTE: these static checks do not prove model behavior; use --live and the implementation scenarios for real-world evaluation.")
+    return 0
+
+
+def self_test() -> int:
+    """Check that assertions reject weak examples and accept strong ones; this is not a model run."""
+    data = load_cases()
+    samples = json.loads(SAMPLES_FILE.read_text(encoding="utf-8"))["samples"]
+    cases = {case["id"]: case for case in data["cases"]}
+    problems: list[str] = []
+    for case_id, pair in samples.items():
+        if case_id not in cases:
+            problems.append(f"{case_id}: sample refers to an unknown case.")
+            continue
+        weak = evaluate(extract_prompt(pair["weak"]), cases[case_id]["checks"])
+        strong = evaluate(extract_prompt(pair["strong"]), cases[case_id]["checks"])
+        if not weak:
+            problems.append(f"{case_id}: weak sample unexpectedly passed.")
+        if strong:
+            problems.append(f"{case_id}: strong sample failed: " + "; ".join(strong))
+        if weak and not strong:
+            print(f"PASS {case_id}: weak sample rejected; strong sample accepted.")
+    expected = {case["id"] for case in data["cases"] if case["category"].startswith(("app-", "existing-app", "mode-", "ambiguity", "environment", "data-integrity", "proportionality"))}
+    expected -= {"tiny-question"}
+    for case_id in sorted(expected - set(samples)):
+        problems.append(f"{case_id}: no self-test sample pair.")
+    if problems:
+        for problem in problems:
+            print("SELF-TEST ERROR:", problem, file=sys.stderr)
+        return 1
+    print("NOTE: self-test uses hand-written samples, not live model output. It checks assertions, not the skill.")
     return 0
 
 
@@ -107,7 +162,7 @@ def evaluate(response: str, checks: list[dict[str, Any]]) -> list[str]:
     failures: list[str] = []
     for check in checks:
         kind = check["type"]
-        value = check["value"]
+        value = check.get("value")
         passed = True
         if kind == "contains_any":
             passed = any(item.lower() in text for item in value)
@@ -121,6 +176,11 @@ def evaluate(response: str, checks: list[dict[str, Any]]) -> list[str]:
             passed = re.search(value, response, flags=re.IGNORECASE | re.DOTALL) is not None
         elif kind == "not_regex":
             passed = re.search(value, response, flags=re.IGNORECASE | re.DOTALL) is None
+        elif kind == "at_least_n_groups":
+            covered = sum(any(term.lower() in text for term in group) for group in check["groups"])
+            passed = covered >= check["min"]
+        elif kind == "max_matches":
+            passed = len(re.findall(check["pattern"], response, flags=re.IGNORECASE)) <= value
         if not passed:
             failures.append(check.get("reason", f"Failed check: {kind}"))
     return failures
@@ -146,7 +206,10 @@ def run_live(args: argparse.Namespace) -> int:
     passed = 0
     failed = 0
     for case in selected:
-        prompt = "/prompt-refiner Give me the prompt only, do not run it: " + case["input"]
+        if case.get("invocation", "prompt_only") == "raw":
+            prompt = "/prompt-refiner " + case["input"]
+        else:
+            prompt = "/prompt-refiner Give me the prompt only, do not run it: " + case["input"]
         command = [
             cli, "-p", "--permission-mode", "plan",
             "--output-format", "text", "--no-session-persistence",
@@ -192,6 +255,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--validate-only", action="store_true", help="Validate eval JSON and skill frontmatter without calling a model.")
+    mode.add_argument("--self-test", action="store_true", help="Check offline weak/strong samples without calling a model.")
     mode.add_argument("--live", action="store_true", help="Run each selected case through the installed Claude Code CLI.")
     parser.add_argument("--case", action="append", default=[], help="Run only this case id. Repeat to select multiple cases.")
     parser.add_argument("--model", help="Optional Claude Code model alias or model id.")
@@ -200,6 +264,12 @@ def main() -> int:
     args = parser.parse_args()
     if args.timeout < 1:
         parser.error("--timeout must be positive")
+    if args.self_test:
+        try:
+            return self_test()
+        except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
+            print(f"SELF-TEST ERROR: {exc}", file=sys.stderr)
+            return 2
     if args.validate_only:
         try:
             return validate_only()
