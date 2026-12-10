@@ -348,6 +348,15 @@
             "invented skill levels"
           ],
           "reason": "Do not invent skill ratings or percentages."
+        },
+        {
+          "type": "contains_any",
+          "value": [
+            "4.5:1",
+            "wcag aa",
+            "contrast ratio"
+          ],
+          "reason": "Require contrast checking against actual theme color pairs."
         }
       ]
     }
