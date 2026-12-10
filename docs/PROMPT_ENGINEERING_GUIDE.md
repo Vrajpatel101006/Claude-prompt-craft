@@ -256,7 +256,21 @@ Prompt wording is not a substitute for permission controls. Keep consequential a
 - State the target environment (local, test, staging, production).
 - Ask for a summary of external side effects before approving them.
 
-## 14. General prompts beyond software development
+## 14. GitHub agent safety and human review
+
+When an AI agent works with GitHub, separate repository work from account administration. Use the following policy in Claude Code and in Claude chat when GitHub tools or connectors are available:
+
+1. **Open a PR only; never merge.** The agent may create a branch, commit authorized changes, and open or update a pull request. It must stop there. It must not merge, enable auto-merge, approve its own work, or bypass reviews.
+2. **Inspect Files changed before merging.** The human repository owner reviews the complete diff in GitHub's **Files changed** tab before merging.
+3. **Review sensitive folders carefully.** Pay special attention to `.github/`, `scripts/`, and `.claude/skills/`, because they can change CI/CD behavior, automation, permissions, installers, and agent instructions.
+4. **Keep administration human-controlled.** Never give an agent repository ruleset, branch-protection, repository-settings, Actions-settings, secrets, collaborator-management, visibility, deploy-key, or webhook administration access. The agent must not change these settings.
+5. **Limit data access to the requested repository.** Do not inspect the user's GitHub profile, email, private or unrelated repositories, organization membership, notifications, collaborator lists, or unrelated issues/PRs unless the user explicitly requests it and it is necessary.
+6. **Protect credentials.** Never ask the user to paste tokens or passwords into chat, prompts, issues, or files. Never print or commit credentials discovered in an environment.
+7. **Use least privilege.** Prefer read-only, repository-scoped access. Grant write access only for a specifically authorized task and only to the target repository. Tool availability is not blanket permission.
+
+**Important limitation:** Prompt instructions do not technically sandbox an agent. If a GitHub token, app, connector, or session has permission to read personal data or administer settings, instructions alone cannot revoke that permission. Enforce boundaries with GitHub-side permissions, repository-scoped credentials, and human-owned settings. If a task needs broader access, stop and ask the owner to perform or explicitly authorize that step.
+
+## 15. General prompts beyond software development
 
 The same principles apply outside coding.
 
@@ -276,7 +290,7 @@ Specify the goal, deadline, available resources, constraints, dependencies, and 
 
 Provide the dataset or access path, define columns and units, state the decision the analysis should support, and specify how calculations should be validated. Do not let the prompt imply that correlation proves causation.
 
-## 15. A final quality checklist
+## 16. A final quality checklist
 
 Before sending a complex prompt, check:
 
@@ -290,7 +304,7 @@ Before sending a complex prompt, check:
 - [ ] Is there a meaningful way to verify success?
 - [ ] Is the prompt no longer than the task requires?
 
-## 16. Sources
+## 17. Sources
 
 - Anthropic, [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 - Claude Code, [How Claude Code works](https://code.claude.com/docs/en/how-claude-code-works)
@@ -300,7 +314,7 @@ Before sending a complex prompt, check:
 - The source talk, [YouTube video](https://www.youtube.com/watch?v=XFYUKBPfUMw)
 
 
-## 17. Specialized prompt patterns
+## 18. Specialized prompt patterns
 
 The core framework has several patterns worth separating into reusable examples:
 
@@ -310,7 +324,7 @@ The core framework has several patterns worth separating into reusable examples:
 
 See [long-running agent example](../examples/09-long-running-agent-task.md), [attached files example](../examples/10-attached-files.md), and [Claude API system prompt example](../examples/11-api-system-prompt.md).
 
-## 18. Model-specific guidance and over-refinement
+## 19. Model-specific guidance and over-refinement
 
 Prompt behavior changes between model versions. Read [Model-Specific Prompting](MODEL_SPECIFIC_GUIDANCE.md) before copying older prompt recipes into a newer model. Test against the exact model and environment you intend to use.
 
