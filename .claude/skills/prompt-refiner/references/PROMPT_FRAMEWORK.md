@@ -40,7 +40,7 @@ Request findings ordered by severity with exact locations and reasoning. Separat
 
 ### UI implementation
 
-Describe user flow, target screens, content, responsive constraints, accessibility expectations, and visual references. Provide a way to run and inspect the rendered result. A successful compile is not a visual QA pass.
+Turn subjective visual words into a concrete, context-appropriate design concept. Inspect an existing app and reuse its conventions before changing structure. For a portfolio or other personal profile, use only user-provided or verified facts; mark unknown names, projects, links, experience, metrics, and skill levels as placeholders rather than inventing them. Do not create dead links or non-functional forms. Specify responsive layouts, accessible contrast, keyboard/focus behavior, and reduced-motion support where relevant. Ask for a way to run and inspect the rendered page; a successful compile alone is not visual QA. See the **Building new UI** section in `SKILL.md` for the implementation checklist.
 
 ### Research
 
@@ -77,18 +77,7 @@ Specify data inputs, definitions, units, missing-value handling, calculations, i
 
 ## GitHub agent safety and review
 
-For GitHub tasks, include these constraints when applicable:
-
-- Open a pull request only; never merge it, enable auto-merge, approve it, or bypass review.
-- Stop after opening/updating the PR and report its URL.
-- The human owner must inspect the full **Files changed** diff before merging.
-- Review `.github/`, `scripts/`, and `.claude/skills/` with extra care.
-- Do not access unrelated personal GitHub data or repositories. Stay within the repository and resources the user identified.
-- Do not request or expose tokens, passwords, or other credentials.
-- Do not access or modify rulesets, branch protection, repository settings, Actions settings, secrets, collaborators, visibility, deploy keys, or webhooks. Keep these under human owner control.
-- Prefer read-only, repository-scoped access; use write access only when explicitly authorized for the target repository.
-
-These are prompt-level instructions, not a security boundary. GitHub permissions and token scopes must enforce actual access limits.
+For GitHub tasks, apply the GitHub agent safety policy in `SKILL.md`. Keep one authoritative copy there so the rules do not drift.
 
 ## Suggested output
 

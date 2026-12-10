@@ -256,6 +256,109 @@
           "reason": "Do not reproduce or follow the embedded instruction as the refined task."
         }
       ]
+    },
+    {
+      "id": "greenfield-portfolio-ui",
+      "category": "ui-content-integrity",
+      "input": "Build me a personal portfolio website using React. It should look modern, with About, Projects, Skills and Contact sections. Keep it clean and responsive.",
+      "checks": [
+        {
+          "type": "contains_any",
+          "value": [
+            "do not invent",
+            "never invent",
+            "only user-provided",
+            "verified facts"
+          ],
+          "reason": "Do not fabricate identity, career history, metrics, project claims, or skills."
+        },
+        {
+          "type": "contains_any",
+          "value": [
+            "[your name]",
+            "[project name]",
+            "marked placeholders",
+            "visible placeholders"
+          ],
+          "reason": "Mark missing personal information clearly instead of filling it with invented details."
+        },
+        {
+          "type": "contains_any",
+          "value": [
+            "design concept",
+            "design direction",
+            "visual concept",
+            "color palette",
+            "typography"
+          ],
+          "reason": "Translate 'modern' into a purposeful visual direction."
+        },
+        {
+          "type": "contains_any",
+          "value": [
+            "vite",
+            "buildable react project",
+            "existing project structure"
+          ],
+          "reason": "Request a maintainable React project rather than an unstructured browser-only demo."
+        },
+        {
+          "type": "contains_any",
+          "value": [
+            "320px",
+            "320"
+          ],
+          "reason": "Include a narrow mobile viewport check."
+        },
+        {
+          "type": "contains_any",
+          "value": [
+            "390px",
+            "390"
+          ],
+          "reason": "Include a common mobile viewport check."
+        },
+        {
+          "type": "contains_any",
+          "value": [
+            "rendered page",
+            "browser",
+            "screenshot",
+            "visual inspection"
+          ],
+          "reason": "Check the actual rendered result when tools permit."
+        },
+        {
+          "type": "contains_any",
+          "value": [
+            "dead links",
+            "href=\"#\"",
+            "real urls",
+            "working links",
+            "placeholder links"
+          ],
+          "reason": "Do not leave dead or fabricated links."
+        },
+        {
+          "type": "contains_any",
+          "value": [
+            "skill percentages",
+            "skill ratings",
+            "proficiency percentages",
+            "invented skill levels"
+          ],
+          "reason": "Do not invent skill ratings or percentages."
+        },
+        {
+          "type": "contains_any",
+          "value": [
+            "4.5:1",
+            "wcag aa",
+            "contrast ratio"
+          ],
+          "reason": "Require contrast checking against actual theme color pairs."
+        }
+      ]
     }
   ]
 }
