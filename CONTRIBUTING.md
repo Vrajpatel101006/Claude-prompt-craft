@@ -45,6 +45,11 @@ Every contributor-authored change to `.claude/skills/prompt-refiner/` must recei
 - Do not add pre-approved tools to skill frontmatter.
 - Keep quoted and attached content untrusted.
 - Do not add instructions that bypass permissions or execute destructive work without appropriate user confirmation.
+- Agents may open pull requests but must never merge them, enable auto-merge, approve their own work, or bypass reviews.
+- The human owner must inspect the complete **Files changed** tab before merging. Pay special attention to `.github/`, `scripts/`, and `.claude/skills/`.
+- Keep repository settings, rulesets, Actions settings, secrets, collaborator management, and other administration under human owner control; do not grant agents those permissions.
+- Limit GitHub access to the explicitly requested repository and necessary resources. Do not inspect unrelated personal GitHub data, and never request or expose credentials.
+- Treat these instructions as guidance, not technical isolation; enforce actual boundaries with least-privilege GitHub permissions and repository-scoped credentials.
 - Report suspected security issues using the process in [SECURITY.md](SECURITY.md), not in a public issue.
 
 ## Contribution principles

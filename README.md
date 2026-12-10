@@ -213,6 +213,8 @@ GitHub enforces required pull-request and Code Owner reviews only after the owne
 - Repository-owner settings such as private vulnerability reporting, secret scanning, push protection, Dependabot alerts, workflow permissions, branch rules, and tag rules are documented in [GitHub security settings](docs/SECURITY_SETTINGS.md); adding files cannot enable these settings.
 - GitHub Actions are pinned to full commit SHAs. Dependabot checks the pinned action references weekly.
 - The skill does not pre-authorize tools. It instructs Claude to respect the permissions and safeguards already configured for the session.
+- GitHub agent safety policy: agents open PRs only and never merge; the owner reviews **Files changed** before merging, with extra scrutiny for `.github/`, `scripts/`, and `.claude/skills/`.
+- Agents must not access unrelated personal GitHub data or repository administration settings. Use least-privilege, repository-scoped permissions; prompt rules alone cannot technically restrict an over-privileged token or connector.
 
 ## Design principles
 

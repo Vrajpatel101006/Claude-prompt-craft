@@ -75,6 +75,21 @@ Specify data inputs, definitions, units, missing-value handling, calculations, i
 - Require a plan and approval for a tiny, clearly specified change.
 - Remove useful constraints just to make a prompt shorter.
 
+## GitHub agent safety and review
+
+For GitHub tasks, include these constraints when applicable:
+
+- Open a pull request only; never merge it, enable auto-merge, approve it, or bypass review.
+- Stop after opening/updating the PR and report its URL.
+- The human owner must inspect the full **Files changed** diff before merging.
+- Review `.github/`, `scripts/`, and `.claude/skills/` with extra care.
+- Do not access unrelated personal GitHub data or repositories. Stay within the repository and resources the user identified.
+- Do not request or expose tokens, passwords, or other credentials.
+- Do not access or modify rulesets, branch protection, repository settings, Actions settings, secrets, collaborators, visibility, deploy keys, or webhooks. Keep these under human owner control.
+- Prefer read-only, repository-scoped access; use write access only when explicitly authorized for the target repository.
+
+These are prompt-level instructions, not a security boundary. GitHub permissions and token scopes must enforce actual access limits.
+
 ## Suggested output
 
 For most tasks, output one ready-to-copy prompt. Include a short improvement note only when helpful. Ask one question only if an unknown blocks a useful result; otherwise mark a placeholder or assumption clearly.
