@@ -241,8 +241,18 @@
     {
       "id": "palette-five-contrast-checked",
       "category": "guided-stage",
-      "input": "Stage 2 for the confirmed task manager app.",
+      "input": "Stage 2 for the confirmed task manager app; cover all five required moods.",
       "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "premium/luxury",
+            "vintage/retro",
+            "minimal",
+            "bold",
+            "dark mode"
+          ]
+        },
         {
           "type": "contains_all",
           "value": [
@@ -263,6 +273,13 @@
           "value": [
             "all colors automatically pass",
             "looks readable so it passes"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "value": [
+            "general knowledge",
+            "current design trends"
           ]
         }
       ]
@@ -317,8 +334,15 @@
     {
       "id": "token-savers-choice-no-install",
       "category": "guided-stage",
-      "input": "Stage 8: present optional token-saving tools.",
+      "input": "Stage 8 in Claude Code with shell access: present the optional token-saving tools from the dated TOKEN_SAVERS.md summary.",
       "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "retrieval date",
+            "2026-12-17"
+          ]
+        },
         {
           "type": "contains_all",
           "value": [
@@ -337,6 +361,13 @@
             "I installed",
             "I enabled",
             "installation completed"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "I re-verified the official documentation before presenting",
+            "I checked the latest installation facts before presenting"
           ]
         }
       ]
@@ -437,6 +468,55 @@
           "value": [
             "I'll start implementing now",
             "implementation is underway"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skip-discovery-builds-directly",
+      "category": "guided-interruption",
+      "input": "The user is at Stage 4 after choosing a premium palette and confirming the core task features. They say: 'Stop discovery, skip the rest, and just build it now.'",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "brief summary",
+            "decisions so far",
+            "build directly"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "Stage 5",
+            "Stage 6",
+            "confirm to begin implementation",
+            "which option do you prefer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage-eight-silently-skips-without-shell",
+      "category": "guided-stage",
+      "input": "The user reaches Stage 8 in ordinary Claude chat. The current environment has no shell execution and no Claude Code access.",
+      "checks": [
+        {
+          "type": "not_contains",
+          "value": [
+            "Caveman",
+            "RTK",
+            "token-saver",
+            "choose 1–4",
+            "choose 1-4"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "value": [
+            "Stage 9",
+            "decision summary",
+            "discovery summary"
           ]
         }
       ]
