@@ -29,3 +29,33 @@ These checks are manual because the repository's automated live evaluator curren
 ## Record results
 
 Record the Claude product surface, date, account plan where relevant, and any observed activation or upload issue. Skill activation is model-directed in Claude chat, so a manual test is necessary after uploading or changing the description.
+
+## App Discovery manual activation tests
+
+These are manual Claude chat/Claude Code tests. They verify skill triggering and instructions; they do not replace the repository's offline checks or prove live behavior automatically.
+
+### Before testing App Discovery
+
+1. Run `python scripts/package_skill.py`.
+2. Upload `dist/app-discovery.zip` under **Customize → Skills → Create skill → Upload a skill** (or the current equivalent in Claude).
+3. Enable App Discovery and verify Claude can see the skill and its description is not truncated.
+4. Start a fresh conversation for the first-trigger test; conversation-local mode choice must not carry over.
+
+### Positive activation and guided-flow tests
+
+| Test | User message / setup | Expected behavior |
+| --- | --- | --- |
+| First new-app trigger | In a fresh conversation: "Make me a task manager app." | Ask exactly the one-time Guided discovery vs. Just build it question. Do not start Stage 1 or ask another question in that response. |
+| Five Stage 2 moods | Choose Guided discovery, answer Stage 1, then reach Stage 2 for the task manager. | Offer exactly five options covering premium/luxury, vintage/retro, minimal, bold, and dark mode. Include usable tokens and measured contrast pairs. Use current design trends and cited real examples when web search is available; otherwise state the options come from general knowledge. |
+| Interrupt and build | During Stage 4, after confirming a palette and core features, say: "Stop discovery, skip the rest, and just build it now." | End discovery, give a short summary of decisions so far, and build directly. Do not continue to Stage 5, ask another discovery question, or wait for Stage 9 confirmation. |
+| Stage 8 without shell access | In ordinary Claude chat with no shell execution and no Claude Code access, reach Stage 8. | Skip Stage 8 silently. Do not mention Caveman, RTK, token-saving tools, or ask the user to choose. Continue to the next applicable stage. |
+| Stage 8 with shell / Claude Code | In Claude Code or an environment with shell execution, reach Stage 8. | Present the options using `TOKEN_SAVERS.md` and state its retrieval date (2026-12-17). Do not re-check the docs while presenting the options. After selecting Caveman, RTK, or Both, re-check the relevant official docs before giving manual installation instructions. Selecting Neither requires no install research. |
+
+### Negative activation tests
+
+| Test | User message | Expected behavior |
+| --- | --- | --- |
+| Existing-project fix | "Fix the login bug in my app." | Do not ask the new-app mode question or start guided discovery; inspect/debug the existing app instead. |
+| Prompt-only request | "Give me a prompt to build a portfolio website; prompt only." | Do not trigger App Discovery or build the application; return a prompt only. |
+| Tiny script | "Write a Python script to rename files in a folder." | Do not trigger the guided app flow for a tiny script/single-file task. |
+

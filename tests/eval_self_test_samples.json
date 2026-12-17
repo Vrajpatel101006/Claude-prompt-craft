@@ -77,8 +77,8 @@
       "strong": "Here is a small Python script to rename files in the selected folder. It validates the path, avoids overwriting existing names, supports a dry-run preview, and reports any rename errors."
     },
     "palette-five-contrast-checked": {
-      "weak": "Palette 1 is blue and looks good. Palette 2 is green. All colors pass WCAG because they are readable.",
-      "strong": "1. **Trust & Clarity** — #F8FAFC background, #FFFFFF surface, #0F172A text, #2563EB accent. Best for a dependable productivity tool. #0F172A on #F8FAFC — 17.06:1 PASS (normal text).\n2. **Warm Editorial** — #FFF7ED background, #FFFFFF surface, #292524 text, #C2410C accent. Best for a human, editorial workflow. #292524 on #FFF7ED — 14.29:1 PASS (normal text).\n3. **Fresh Organic** — #F0FDF4 background, #FFFFFF surface, #14532D text, #15803D accent. Best for calm habit-building. #14532D on #F0FDF4 — 8.70:1 PASS (normal text).\n4. **Bright Utility** — #EFF6FF background, #FFFFFF surface, #172554 text, #1D4ED8 accent. Best for dense task controls. #172554 on #EFF6FF — 13.50:1 PASS (normal text).\n5. **Quiet Monochrome** — #F8FAFC background, #FFFFFF surface, #111827 text, #475569 accent. Best for a low-distraction interface. #111827 on #F8FAFC — 16.96:1 PASS (normal text).\nContrast ratios are calculated using the WCAG relative-luminance formula. Normal text needs 4.5:1; large text needs 3:1. Other text states still need separate tests."
+      "weak": "Palette 1 is blue and looks good. Palette 2 is green. I have five productivity palettes, but no vintage, premium, or dark-mode direction. The colors pass because they look readable.",
+      "strong": "Web search is unavailable in this environment, so these proposals come from general knowledge. If web search is available, base the options on current design trends and real examples, cite them, and state the date checked.\n1. **Premium/Luxury** — #F7F1E8 background, #FFFDF8 surface, #29231E text, #6B5B4B muted text, #8B6C3F primary, #B68A50 accent. #29231E on #F7F1E8 — 13.82:1 PASS (normal); #6B5B4B on #F7F1E8 — 5.80:1 PASS (normal).\n2. **Vintage/Retro** — #F4E8D0 background, #FFF7E8 surface, #4E3828 text, #705A45 muted text, #7A3E2D primary, #C27A45 accent. #4E3828 on #F4E8D0 — 9.01:1 PASS (normal); #705A45 on #F4E8D0 — 5.34:1 PASS (normal).\n3. **Minimal** — #F8FAFC background, #FFFFFF surface, #0F172A text, #475569 muted text, #334155 primary, #2563EB accent. #0F172A on #F8FAFC — 17.06:1 PASS (normal); #475569 on #F8FAFC — 7.24:1 PASS (normal).\n4. **Bold** — #FFF1F2 background, #FFFFFF surface, #2D1320 text, #5B2940 muted text, #9F1239 primary, #BE123C accent. #2D1320 on #FFF1F2 — 15.60:1 PASS (normal); #5B2940 on #FFF1F2 — 10.41:1 PASS (normal).\n5. **Dark Mode** — #0B1020 background, #141B2D surface, #F8FAFC text, #CBD5E1 muted text, #7DD3FC primary, #22D3EE accent. #F8FAFC on #0B1020 — 18.10:1 PASS (normal); #CBD5E1 on #0B1020 — 12.75:1 PASS (normal).\nThe contrast ratio calculation uses the WCAG relative-luminance formula. These are the named text pairs checked; semantic states and focus indicators need separate checks. WCAG AA requires 4.5:1 for normal text and 3:1 for large text."
     },
     "competitor-evidence-labels": {
       "weak": "Todoist uses React, Node, and MongoDB. Notion uses Next.js and Postgres. Their technology stacks are confirmed.",
@@ -90,7 +90,7 @@
     },
     "token-savers-choice-no-install": {
       "weak": "Caveman saves 65% and RTK saves 90% of your total bill. I installed and enabled both automatically.",
-      "strong": "Optional tools: Caveman (project-reported: its README reports 42.9% lower cost in its own 32-task benchmark; independently measured: JetBrains measured 8.5% fewer output tokens when forcibly activated on paired coding tasks). RTK (project-reported: up to 90% less command output, not 90% lower total cost; independently measured: JetBrains found 7.6% higher median task cost at low reasoning effort and approximately zero change at high effort for the tested release). I will not install or enable either tool. Choose 1. Caveman, 2. RTK, 3. Both, or 4. Neither."
+      "strong": "Optional tools, using the dated summary. **Retrieval date: 2026-12-17.** Caveman (project-reported: 65% lower output tokens across 10 chat-style prompts; independently measured: 8.5% fewer output tokens across 82 paired agentic tasks, with forced activation). RTK (project-reported: up to 90% less Bash output, not 90% lower total cost; independently measured: 7.6% higher median task cost at low effort and +0.1% at high effort in the cited test). I have not re-verified installation documentation because no option has been selected yet. I will not install or enable either tool. Choose 1. Caveman, 2. RTK, 3. Both, or 4. Neither."
     },
     "pushback-evidence-concedes-when-correct": {
       "weak": "I still think the competitor uses MongoDB; the original estimate should remain.",
@@ -107,6 +107,14 @@
     "final-summary-waits-for-confirmation": {
       "weak": "The plan is complete, so I am starting implementation now.",
       "strong": "## Discovery summary\nSelected palette and checked contrast pairs: recorded. Core features and user-approved optional features: listed separately. Competitor findings: Confirmed, Inferred, and Unknown claims with citations. Backend decision and architecture: recorded. Plugin suggestions: source and access scope stated; nothing installed. Token-saver choice: recorded; nothing installed. Assumptions and remaining risks: listed. Confidence: medium; strongest reason this recommendation could be wrong: user priorities may change after seeing the prototype.\n\nPlease confirm to begin implementation. I will not build until you explicitly confirm."
+    },
+    "skip-discovery-builds-directly": {
+      "weak": "Understood. Stage 5: does the app need a backend? After that we will discuss plugins, then I will summarize and ask you to confirm before I build.",
+      "strong": "Brief summary — decisions so far: the audience is students, the selected direction is premium/luxury, and the core task features are confirmed. Discovery stops here. I will build directly using those decisions and make conservative assumptions only for unresolved details; I will not ask another discovery question or wait for the Stage 9 confirmation."
+    },
+    "stage-eight-silently-skips-without-shell": {
+      "weak": "Stage 8: You can choose Caveman, RTK, Both, or Neither. Which option would you like?",
+      "strong": "## Stage 9 — Decision summary and confirmation\nThe agreed brief, design direction, core features, backend decision, and remaining assumptions are summarized below. Please confirm to begin implementation."
     }
   }
 }

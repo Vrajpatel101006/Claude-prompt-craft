@@ -2,6 +2,18 @@
 
 Use this reference for Stage 2. The five options must be meaningfully different, fitted to the product, and expressed as concrete tokens rather than vague color names.
 
+## Mandatory mood coverage and research
+
+Every Stage 2 set must contain exactly five options, one for each mood below. Keep all five even when the product is utilitarian; adapt the expression to the product and audience rather than replacing a mood.
+
+1. **Premium/luxury** — restrained, refined materials/tones and deliberate accent use.
+2. **Vintage/retro** — era-inspired or heritage cues, with legible contemporary contrast.
+3. **Minimal** — restrained palette, low visual noise, and clear hierarchy.
+4. **Bold** — confident saturation or contrast with disciplined semantic color use.
+5. **Dark mode** — genuinely dark background/surfaces with accessible foreground and muted text; do not simply invert a light palette.
+
+If web search is available, base the options on current design trends and real examples from relevant products or brands. Cite those examples and state the date checked. If web search is unavailable, explicitly say the proposals come from general knowledge; do not imply that trend research or example verification was performed.
+
 ## Palette proposal format
 
 For each of exactly five options, provide:
