@@ -192,7 +192,7 @@ def validate_app_discovery_frontmatter() -> list[str]:
     for phrase in (required_question, option_one, option_two):
         if phrase not in skill_body:
             raise ValueError(f"App Discovery must include the exact mode-choice text: {phrase!r}")
-    for phrase in ("every new conversation starts", "do not carry the selection across conversations", "ask this mode question again"):
+    for phrase in ("every new conversation starts", "do not carry the selection across conversations", "ask the question again"):
         if phrase not in skill_body.lower():
             raise ValueError(f"App Discovery is missing conversation reset behavior: {phrase!r}")
     return list(required) + ["no-disable-model-invocation", "no-allowed-tools", "exact-mode-choice"]
