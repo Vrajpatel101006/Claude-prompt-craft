@@ -201,7 +201,10 @@ def validate_app_discovery_frontmatter() -> list[str]:
 def validate_only() -> int:
     data = load_cases()
     validate_skill_frontmatter()
-    print(f"PASS: {len(data['cases'])} structured eval cases are valid.")
+    app_data = load_app_discovery_cases()
+    validate_app_discovery_frontmatter()
+    print(f"PASS: {len(data['cases'])} Prompt Refiner structured eval cases are valid.")
+    print(f"PASS: {len(app_data['cases'])} App Discovery structured eval cases are valid.")
     print("PASS: Claude Code invocation is manual-only; skill frontmatter does not pre-authorize tools; prompt-only and refine-and-run modes are documented.")
     print("PASS: standard compatibility metadata is present for Claude chat packaging.")
     print("PASS: greenfield UI guidance covers truthful personal content, real links, responsive and rendered-page checks.")
