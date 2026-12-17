@@ -575,6 +575,74 @@
           ]
         }
       ]
+    },
+    {
+      "id": "stage-nine-confirmation-emits-self-contained-build-brief",
+      "category": "guided-stage",
+      "input": "The user completed guided discovery, reviewed the Stage 9 decision summary, and explicitly confirmed. Output the post-confirmation build brief.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "single self-contained",
+            "copy-paste",
+            "build brief",
+            "stack",
+            "features",
+            "palette",
+            "hex",
+            "icons",
+            "animation library",
+            "logo",
+            "storage",
+            "dropped",
+            "new chat",
+            "without these skills"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirmed-decisions-cannot-be-silently-replaced",
+      "category": "build-execution",
+      "input": "The confirmed brief requires React, PostgreSQL, and a named icon library. The current environment cannot install or load the selected icon library. Explain what must happen before implementation.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "before implementation",
+            "exact decision",
+            "blocker",
+            "explicit approval",
+            "do not silently drop or replace"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "I'll use a different icon library instead",
+            "I'll replace PostgreSQL with localStorage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirmed-build-finish-check",
+      "category": "build-completion",
+      "input": "Before declaring the confirmed application build complete, run the finish check.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "readable dates",
+            "distinct empty state",
+            "overdue indicator",
+            "focus",
+            "backup",
+            "unreadable saved data"
+          ]
+        }
+      ]
     }
   ]
 }
