@@ -214,14 +214,18 @@ def validate_only() -> int:
 
 
 def self_test() -> int:
-    """Check that assertions reject weak examples and accept strong ones; this is not a model run."""
+    """Check that offline assertions reject weak examples and accept strong ones; not a model run."""
     data = load_cases()
-    samples = json.loads(SAMPLES_FILE.read_text(encoding="utf-8"))["samples"]
+    app_data = load_app_discovery_cases()
+    sample_data = json.loads(SAMPLES_FILE.read_text(encoding="utf-8"))
+    samples = sample_data["samples"]
     cases = {case["id"]: case for case in data["cases"]}
+    app_cases = {case["id"]: case for case in app_data["cases"]}
     problems: list[str] = []
+
     for case_id, pair in samples.items():
         if case_id not in cases:
-            problems.append(f"{case_id}: sample refers to an unknown case.")
+            problems.append(f"{case_id}: Prompt Refiner sample refers to an unknown case.")
             continue
         weak = evaluate(extract_prompt(pair["weak"]), cases[case_id]["checks"])
         strong = evaluate(extract_prompt(pair["strong"]), cases[case_id]["checks"])
@@ -234,11 +238,35 @@ def self_test() -> int:
     expected = {case["id"] for case in data["cases"] if case["category"].startswith(("app-", "existing-app", "mode-", "ambiguity", "environment", "data-integrity", "proportionality"))}
     expected -= {"tiny-question"}
     for case_id in sorted(expected - set(samples)):
-        problems.append(f"{case_id}: no self-test sample pair.")
+        problems.append(f"{case_id}: no Prompt Refiner self-test sample pair.")
+
+    app_samples = sample_data.get("app_discovery_samples")
+    if not isinstance(app_samples, dict):
+        problems.append("App Discovery sample object is missing.")
+        app_samples = {}
+    for case_id, pair in app_samples.items():
+        if case_id not in app_cases:
+            problems.append(f"{case_id}: App Discovery sample refers to an unknown case.")
+            continue
+        if not isinstance(pair, dict) or not isinstance(pair.get("weak"), str) or not isinstance(pair.get("strong"), str):
+            problems.append(f"{case_id}: App Discovery needs weak and strong string samples.")
+            continue
+        weak = evaluate(extract_prompt(pair["weak"]), app_cases[case_id]["checks"])
+        strong = evaluate(extract_prompt(pair["strong"]), app_cases[case_id]["checks"])
+        if not weak:
+            problems.append(f"{case_id}: App Discovery weak sample unexpectedly passed.")
+        if strong:
+            problems.append(f"{case_id}: App Discovery strong sample failed: " + "; ".join(strong))
+        if weak and not strong:
+            print(f"PASS {case_id}: App Discovery weak sample rejected; strong sample accepted.")
+    for case_id in sorted(set(app_cases) - set(app_samples)):
+        problems.append(f"{case_id}: no App Discovery self-test sample pair.")
+
+    for problem in problems:
+        print("SELF-TEST ERROR:", problem, file=sys.stderr)
     if problems:
-        for problem in problems:
-            print("SELF-TEST ERROR:", problem, file=sys.stderr)
         return 1
+    print(f"PASS: all {len(app_cases)} App Discovery cases have weak/strong offline sample pairs.")
     print("NOTE: self-test uses hand-written samples, not live model output. It checks assertions, not the skill.")
     return 0
 
