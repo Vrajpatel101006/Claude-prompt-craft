@@ -67,17 +67,22 @@ Replace `vX.Y.Z` with the version shown on the release page. Keep both files in 
 
 ```bash
 sha256sum -c prompt-refiner-vX.Y.Z.zip.sha256
+sha256sum -c app-discovery-vX.Y.Z.zip.sha256
 ```
 
 **Windows PowerShell**
 
 ```powershell
-$zip = ".\prompt-refiner-vX.Y.Z.zip"
-$checksum = ".\prompt-refiner-vX.Y.Z.zip.sha256"
-$expected = (Get-Content $checksum).Split()[0].ToLowerInvariant()
-$actual = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
-if ($actual -ne $expected) { throw "SHA-256 checksum mismatch." }
-"Checksum verified."
+$files = @(
+    @{ Zip = ".\prompt-refiner-vX.Y.Z.zip"; Checksum = ".\prompt-refiner-vX.Y.Z.zip.sha256" },
+    @{ Zip = ".\app-discovery-vX.Y.Z.zip"; Checksum = ".\app-discovery-vX.Y.Z.zip.sha256" }
+)
+foreach ($file in $files) {
+    $expected = (Get-Content $file.Checksum).Split()[0].ToLowerInvariant()
+    $actual = (Get-FileHash $file.Zip -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($actual -ne $expected) { throw "SHA-256 checksum mismatch: $($file.Zip)" }
+    "Checksum verified: $($file.Zip)"
+}
 ```
 
 ### Install in Claude chat
