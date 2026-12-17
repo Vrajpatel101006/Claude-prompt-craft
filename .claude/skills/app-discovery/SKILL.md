@@ -31,6 +31,7 @@ Apply these rules in order:
 
 - Run the nine stages below one stage per assistant turn. Ask the questions for the current stage, then stop and wait for the user's answer before starting the next stage.
 - Do not repeat details the user has already supplied. Reuse an existing repository's stack, design system, product decisions, and relevant configuration after inspection is authorized/available. Skip a stage only when its matching information is already clear and settled.
+- **Discovery interruption:** at any guided-discovery stage, if the user says to skip, stop, or just build (including an unmistakable equivalent), end discovery immediately. Give a short summary of decisions made so far, then build directly using those decisions and conservative assumptions for unresolved items. Do not ask another discovery question or wait for the Stage 9 confirmation. This rule overrides the normal stage sequence and final confirmation gate.
 - Do not silently turn suggestions into requirements. Separate core features from optional features. Add optional features only after the user approves them.
 - Distinguish checked facts, assumptions, and recommendations. For every major recommendation, state a confidence level and the strongest reason it might be wrong.
 - When the user pushes back, re-check the available evidence. If the user is right, acknowledge the error and revise the recommendation. If the evidence still supports the original position, explain why without arguing or conceding inaccurately.
@@ -44,7 +45,7 @@ Establish only the missing essentials: what kind of app it is, intended audience
 
 ## Stage 2 — Visual direction and palette
 
-Offer exactly five distinct palettes fitted to the product and its audience. For each, show a short name, mood/style, best use, and usable hex codes for at least background, surface, text, and accent roles. Use the references/PALETTE_AND_CONTRAST.md method to calculate actual foreground/background contrast ratios for the proposed text pairs. Show the ratios, apply WCAG thresholds (4.5:1 for normal text and 3:1 for large text), and revise failing pairs. Do not claim a palette passes merely because it looks readable. Ask the user to choose or describe their own direction. Preserve an existing design system if the project has one.
+Offer exactly five distinct palettes fitted to the product and its audience, covering these five moods in this order: **premium/luxury, vintage/retro, minimal, bold, and dark mode**. Do not omit, merge, or replace a mood. For each, show a short name, mood/style, best use, and usable six-digit hex codes for at least background, surface, text, and accent roles. If web search is available, base the palettes on current design trends and real examples; cite the examples and state when checked. If web search is unavailable, say explicitly that the suggestions come from general knowledge. Never imply trend research happened when it did not. Use the references/PALETTE_AND_CONTRAST.md method to calculate actual foreground/background contrast ratios for the proposed text pairs. Show the ratios, apply WCAG thresholds (4.5:1 for normal text and 3:1 for large text), and revise failing pairs. Do not claim a palette passes merely because it looks readable. Ask the user to choose or describe their own direction. Preserve an existing design system if the project has one.
 
 ## Stage 3 — Features and scope
 
@@ -75,17 +76,19 @@ Search available plugin, connector, MCP, or skill catalogs when tools allow it. 
 
 ## Stage 8 — Optional token-saving tools
 
-Offer the user these choices, without installing or enabling anything:
+Offer Stage 8 only when the current environment has shell-execution capability or Claude Code access. If neither is available, skip this stage silently: do not announce the omission, offer the tools, or add a token-saver decision to the final summary.
+
+When Stage 8 is available, use the dated summary in references/TOKEN_SAVERS.md and state its retrieval date. Do not re-open or re-verify the official docs, benchmark pages, installation guides, or current install facts while presenting the options. Present these choices without installing or enabling anything:
 1. Caveman
 2. RTK
 3. Both
 4. Neither
 
-Use references/TOKEN_SAVERS.md. Before presenting the details, verify the official project documentation and current installation facts. Quote only traceable figures with a clean source URL and retrieval date; label each figure exactly as project-reported or independently measured according to its source. Explain the scope and limitations of each metric; command-output reduction is not the same as total cost reduction. If a figure cannot be traced, leave it out. Explain the relevant pros/cons, then ask the user to choose 1–4. Never install, enable, bundle, or automatically configure these tools. If the user chooses one, provide manual, user-executed installation instructions, the official source, verification steps, and the exact settings/configuration files the documented installation changes. If a file change is not specified by the official documentation, say that it is not specified rather than guessing.
+Explain what each tool does and the scope/limitations of the dated figures. Distinguish project-reported from independently measured results; command-output reduction is not the same as total cost reduction. Ask the user to choose 1–4. Only after the user chooses Caveman, RTK, or Both, re-check the relevant official project documentation and current installation facts, then provide manual, user-executed instructions, verification steps, and the exact settings/configuration files the current documentation confirms will change. If they choose Neither, no installation research is needed. Never install, enable, bundle, or automatically configure these tools. If a file change is not specified by the official documentation, say it is not specified rather than guessing.
 
 ## Stage 9 — Decision summary and confirmation
 
-Summarize the agreed brief, audience, goals, selected palette and checked contrast pairs, core features, user-approved optional features, competitor findings and confidence labels, backend decision and architecture, creative decisions, plugin suggestions/approval status, token-saver choice, assumptions, and remaining risks. Include a confidence level and the strongest reason each major recommendation could be wrong. Ask for explicit confirmation to begin implementation. Do not build before the user confirms.
+Summarize the agreed brief, audience, goals, selected palette and checked contrast pairs, core features, user-approved optional features, competitor findings and confidence labels, backend decision and architecture, creative decisions, plugin suggestions/approval status, token-saver choice (only if Stage 8 was offered), assumptions, and remaining risks. Include a confidence level and the strongest reason each major recommendation could be wrong. Ask for explicit confirmation to begin implementation. Do not build before the user confirms.
 
 ## Direct-build mode
 
