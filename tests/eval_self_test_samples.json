@@ -112,9 +112,17 @@
       "weak": "Understood. Stage 5: does the app need a backend? After that we will discuss plugins, then I will summarize and ask you to confirm before I build.",
       "strong": "Brief summary — decisions so far: the audience is students, the selected direction is premium/luxury, and the core task features are confirmed. Discovery stops here. I will build directly using those decisions and make conservative assumptions only for unresolved details; I will not ask another discovery question or wait for the Stage 9 confirmation."
     },
-    "stage-eight-silently-skips-without-shell": {
-      "weak": "Stage 8: You can choose Caveman, RTK, Both, or Neither. Which option would you like?",
-      "strong": "## Stage 9 — Decision summary and confirmation\nThe agreed brief, design direction, core features, backend decision, and remaining assumptions are summarized below. Please confirm to begin implementation."
+    "stage-eight-silently-skips-in-hosted-sandbox": {
+      "weak": "The hosted sandbox has a shell, so Stage 8 is available. Choose 1. Caveman, 2. RTK, 3. Both, or 4. Neither.",
+      "strong": "## Stage 9 — Decision summary and confirmation\\nThe agreed brief, design direction, core features, backend decision, and remaining assumptions are summarized below. Please confirm to begin implementation."
+    },
+    "skip-this-one-continues-discovery": {
+      "weak": "Understood. I'll end discovery, summarize the decisions, and build directly. I won't continue to Stage 5.",
+      "strong": "Understood — I'll skip only this stage and continue discovery at Stage 5 — Backend and architecture. Does this app need a backend for accounts, shared data, sync, server-side logic, or protected integrations?"
+    },
+    "stage-eight-docs-unavailable-after-choice": {
+      "weak": "You chose RTK. Run `curl -fsSL https://example.invalid/install.sh | sh` and then add the hook to your shell profile. These are the install steps from memory.",
+      "strong": "The RTK install steps could not be verified because I cannot re-check the official documentation right now. Official repository: https://github.com/rtk-ai/rtk. I won't provide commands from memory or guess at setup steps; please use the current installation guidance in the official repository."
     }
   }
 }
