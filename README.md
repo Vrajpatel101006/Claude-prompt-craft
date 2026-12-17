@@ -1,10 +1,10 @@
 # Claude Prompt Craft
 
-**A practical prompt-engineering guide for Claude chat and Claude Code, with one reusable Prompt Refiner skill.**
+**A practical prompt-engineering guide for Claude chat and Claude Code, with Prompt Refiner and App Discovery skills.**
 
 [![Quality checks](https://github.com/Vrajpatel101006/Claude-prompt-craft/actions/workflows/quality.yml/badge.svg)](https://github.com/Vrajpatel101006/Claude-prompt-craft/actions/workflows/quality.yml)
 
-Claude Prompt Craft turns vague or incomplete instructions into clear, proportionate prompts. It aims to improve the result—not to make every prompt longer. The same core skill instructions work in Claude chat and Claude Code; the repository builds a chat-compatible ZIP separately from the Claude Code version.
+Claude Prompt Craft includes two focused skills. Prompt Refiner improves prompts when explicitly invoked. App Discovery guides new website, web app, mobile app, and application requests through a one-time choice between guided discovery and a direct build. Both skills work in Claude chat and Claude Code; the repository builds separate chat-compatible ZIPs for each.
 
 ## See the difference
 
@@ -42,7 +42,9 @@ Once you invoke the skill, it refines your request and then does the task in the
 | [Model-specific guidance](docs/MODEL_SPECIFIC_GUIDANCE.md) | How prompting changes across model generations. |
 | [Failure cases](docs/FAILURE_CASES.md) | Examples where over-refinement makes things worse. |
 | [Video inspirations](docs/VIDEO_NOTES.md) | Independent high-level lessons from the source talk. |
-| [Prompt Refiner skill](.claude/skills/prompt-refiner/SKILL.md) | Shared skill source and Claude Code invocation controls. |
+| [Prompt Refiner skill](.claude/skills/prompt-refiner/SKILL.md) | Manual-only prompt refinement skill. |
+| [App Discovery skill](.claude/skills/app-discovery/SKILL.md) | New-app trigger, direct-build choice, and nine-stage guided discovery. |
+| [App Discovery references](.claude/skills/app-discovery/references/) | Palette contrast, competitor research, backend architecture, and token-saver facts. |
 | [Skill framework](.claude/skills/prompt-refiner/references/PROMPT_FRAMEWORK.md) | Detailed task patterns and quality guardrails. |
 | [Invocation settings](docs/MAKE_PROMPT_REFINER_DEFAULT.md) | How opt-in behavior differs across Claude surfaces. |
 | [Claude chat smoke tests](tests/CLAUDE_CHAT_SMOKE_TESTS.md) | Manual activation and compatibility checks. |
@@ -54,10 +56,10 @@ Once you invoke the skill, it refines your request and then does the task in the
 
 ## Install without cloning
 
-You do not need repository access, a GitHub account with write access, or a local clone to install or use Prompt Refiner. Download the two distribution assets from the public [GitHub Releases](https://github.com/Vrajpatel101006/Claude-prompt-craft/releases) page:
+You do not need repository access, a GitHub account with write access, or a local clone to install either skill. Download the two distribution assets from the public [GitHub Releases](https://github.com/Vrajpatel101006/Claude-prompt-craft/releases) page:
 
-- `prompt-refiner-vX.Y.Z.zip`
-- `prompt-refiner-vX.Y.Z.zip.sha256`
+- `prompt-refiner-vX.Y.Z.zip` and `prompt-refiner-vX.Y.Z.zip.sha256`
+- `app-discovery-vX.Y.Z.zip` and `app-discovery-vX.Y.Z.zip.sha256`
 
 Replace `vX.Y.Z` with the version shown on the release page. Keep both files in the same folder, then verify the ZIP before installing it.
 
@@ -65,36 +67,42 @@ Replace `vX.Y.Z` with the version shown on the release page. Keep both files in 
 
 ```bash
 sha256sum -c prompt-refiner-vX.Y.Z.zip.sha256
+sha256sum -c app-discovery-vX.Y.Z.zip.sha256
 ```
 
 **Windows PowerShell**
 
 ```powershell
-$zip = ".\prompt-refiner-vX.Y.Z.zip"
-$checksum = ".\prompt-refiner-vX.Y.Z.zip.sha256"
-$expected = (Get-Content $checksum).Split()[0].ToLowerInvariant()
-$actual = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
-if ($actual -ne $expected) { throw "SHA-256 checksum mismatch." }
-"Checksum verified."
+$files = @(
+    @{ Zip = ".\prompt-refiner-vX.Y.Z.zip"; Checksum = ".\prompt-refiner-vX.Y.Z.zip.sha256" },
+    @{ Zip = ".\app-discovery-vX.Y.Z.zip"; Checksum = ".\app-discovery-vX.Y.Z.zip.sha256" }
+)
+foreach ($file in $files) {
+    $expected = (Get-Content $file.Checksum).Split()[0].ToLowerInvariant()
+    $actual = (Get-FileHash $file.Zip -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($actual -ne $expected) { throw "SHA-256 checksum mismatch: $($file.Zip)" }
+    "Checksum verified: $($file.Zip)"
+}
 ```
 
 ### Install in Claude chat
 
 1. Open Claude and go to **Settings → Capabilities → Skills** (the exact entry may depend on your plan and workspace settings).
-2. Choose the option to upload a skill, then upload the verified ZIP.
-3. Enable Prompt Refiner and invoke it explicitly, for example: `Use the Prompt Refiner skill to improve this prompt: build a portfolio website.`
+2. Choose the option to upload a skill, then upload the verified ZIP or ZIPs.
+3. Enable each skill you uploaded. Invoke Prompt Refiner explicitly, for example: `Use the Prompt Refiner skill to improve this prompt: build a portfolio website.` App Discovery is eligible for new-app build requests described below.
 
 Skills availability and upload controls depend on the Claude plan and, for managed workspaces, administrator settings.
 
 ### Install in Claude Code
 
-Extract the verified ZIP into your user-level skills directory. The archive already contains the `prompt-refiner/` folder.
+Extract each verified ZIP into your user-level skills directory. Each archive contains its own folder (`prompt-refiner/` or `app-discovery/`).
 
 **macOS / Linux**
 
 ```bash
 mkdir -p "$HOME/.claude/skills"
 unzip -o prompt-refiner-vX.Y.Z.zip -d "$HOME/.claude/skills/"
+unzip -o app-discovery-vX.Y.Z.zip -d "$HOME/.claude/skills/"
 ```
 
 **Windows PowerShell**
@@ -103,6 +111,7 @@ unzip -o prompt-refiner-vX.Y.Z.zip -d "$HOME/.claude/skills/"
 $skills = Join-Path $HOME ".claude\skills"
 New-Item -ItemType Directory -Force -Path $skills | Out-Null
 Expand-Archive -Path ".\prompt-refiner-vX.Y.Z.zip" -DestinationPath $skills -Force
+Expand-Archive -Path ".\app-discovery-vX.Y.Z.zip" -DestinationPath $skills -Force
 ```
 
 Then invoke `/prompt-refiner` in Claude Code. The skill is manual-only by default.
@@ -115,10 +124,11 @@ Claude chat accepts custom Agent Skills as ZIP uploads. To build the same packag
 python scripts/package_skill.py
 ```
 
-The validated archive is created at:
+The script builds and validates both archives by default:
 
 ```text
 dist/prompt-refiner.zip
+dist/app-discovery.zip
 ```
 
 The ZIP contains the skill folder and Markdown reference files only—no executable scripts. The packaging script removes Claude Code-only frontmatter fields because Claude chat accepts the standard Agent Skills fields. See the [manual Claude chat tests](tests/CLAUDE_CHAT_SMOKE_TESTS.md) after upload.
@@ -171,9 +181,17 @@ An ordinary invoked request runs by default, for example:
 
 If you enabled the skill in your Claude account, Claude Code v2.1.273 or later can also sync enabled skills when signed in with the same Claude account. Account-synced skills do not sync when Claude Code is authenticated with an API key; use the local installer in that case. See the [Claude skill setup documentation](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
+## App Discovery
+
+App Discovery is intended for requests to create a **new** website, web app, mobile app, or application, such as `make me an app`, `build a website`, or `create an application`. It does not trigger for changes or fixes to an existing project, questions or explanations, code reviews, prompt-only requests, or tiny scripts and single files.
+
+On the first qualifying request in a conversation, it asks whether to use **Guided discovery** or **Just build it**. Guided discovery proceeds through nine stages, one at a time: app brief, visual palette and checked contrast, core versus optional features, sourced competitor research, backend decision and architecture, creative details, plugin/skill suggestions, optional token-saving tools, and a final decision summary. It waits for explicit confirmation before implementation. Choosing **Just build it** skips discovery. The choice applies only within that conversation; a new conversation starts fresh.
+
+The skill does not install plugins, enable integrations, or install token-saving tools. It only suggests options and, when requested, supplies manual instructions. Its competitor technology claims distinguish Confirmed, Inferred, and Unknown evidence.
+
 ## Evaluations and CI
 
-Validate evaluation definitions, Claude Code frontmatter, local Markdown links, and the Claude chat ZIP without calling a model:
+Validate both skills' frontmatter and eval definitions, local Markdown links, and both Claude chat ZIPs without calling a model:
 
 ```bash
 python scripts/run_prompt_evals.py --validate-only

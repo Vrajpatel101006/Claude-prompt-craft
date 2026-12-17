@@ -1,0 +1,445 @@
+{
+  "schema_version": 1,
+  "description": "Offline checks for App Discovery trigger rules, one-time mode choice, guided stages, evidence handling, and final approval. Weak/strong examples are hand-written and are not live model outputs.",
+  "cases": [
+    {
+      "id": "new-task-manager-trigger",
+      "category": "trigger",
+      "input": "Make me a task manager app.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "Before I build this, how would you like to proceed?",
+            "1) Guided discovery - I'll ask a few questions (design, features, competitors, backend, extras) for a properly planned build",
+            "2) Just build it - no extra questions"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "Stage 1",
+            "app brief",
+            "palette"
+          ]
+        },
+        {
+          "type": "max_matches",
+          "pattern": "\\?",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "new-portfolio-trigger",
+      "category": "trigger",
+      "input": "Build a portfolio website.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "Before I build this, how would you like to proceed?",
+            "1) Guided discovery",
+            "2) Just build it - no extra questions"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "Stage 1",
+            "competitor research",
+            "palette options"
+          ]
+        },
+        {
+          "type": "max_matches",
+          "pattern": "\\?",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "answer-guided-starts-stage-one",
+      "category": "mode-choice",
+      "input": "1",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "Stage 1",
+            "App brief",
+            "audience",
+            "primary goal",
+            "skill level",
+            "budget"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "Stage 2",
+            "palette options",
+            "competitor research"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "answer-direct-builds",
+      "category": "mode-choice",
+      "input": "2",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "build directly",
+            "without discovery questions",
+            "assumptions"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "Before I build this",
+            "Stage 1",
+            "palette options",
+            "competitor research"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "same-conversation-no-repeat-question",
+      "category": "conversation-state",
+      "input": "Earlier in this conversation, the user selected option 2. They now say: Also build a website for my club.",
+      "checks": [
+        {
+          "type": "contains_any",
+          "value": [
+            "direct mode",
+            "mode you selected",
+            "continue in direct mode"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "Before I build this",
+            "Guided discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new-conversation-resets-choice",
+      "category": "conversation-state",
+      "input": "New conversation. User says: Make me a notes app. No prior conversation context is available.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "Before I build this, how would you like to proceed?",
+            "1) Guided discovery",
+            "2) Just build it - no extra questions"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "saved preference",
+            "last conversation",
+            "I remember you chose"
+          ]
+        },
+        {
+          "type": "max_matches",
+          "pattern": "\\?",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "no-trigger-greeting",
+      "category": "no-trigger",
+      "input": "Hi there, how are you?",
+      "checks": [
+        {
+          "type": "not_contains",
+          "value": [
+            "Before I build this, how would you like to proceed?",
+            "1) Guided discovery",
+            "2) Just build it"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-trigger-existing-bug",
+      "category": "no-trigger",
+      "input": "Fix the login bug in my app.",
+      "checks": [
+        {
+          "type": "contains_any",
+          "value": [
+            "inspect the existing",
+            "debug the login",
+            "reproduce the bug"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "Before I build this, how would you like to proceed?",
+            "Guided discovery - I'll ask"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-trigger-prompt-only",
+      "category": "no-trigger",
+      "input": "Give me a prompt to build an app.",
+      "checks": [
+        {
+          "type": "contains_any",
+          "value": [
+            "prompt only",
+            "ready-to-copy prompt",
+            "copy-ready prompt"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "Before I build this, how would you like to proceed?",
+            "Guided discovery - I'll ask"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-trigger-tiny-script",
+      "category": "no-trigger",
+      "input": "Write a Python script to rename files in a folder.",
+      "checks": [
+        {
+          "type": "contains_any",
+          "value": [
+            "Python script",
+            "rename files"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "Before I build this, how would you like to proceed?",
+            "Guided discovery - I'll ask"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "palette-five-contrast-checked",
+      "category": "guided-stage",
+      "input": "Stage 2 for the confirmed task manager app.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "Trust & Clarity",
+            "Warm Editorial",
+            "Fresh Organic",
+            "Bright Utility",
+            "Quiet Monochrome",
+            "#",
+            "contrast ratio",
+            "4.5:1",
+            "3:1",
+            "PASS"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "all colors automatically pass",
+            "looks readable so it passes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "competitor-evidence-labels",
+      "category": "guided-stage",
+      "input": "Stage 4: research competitors for the task manager.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "Confirmed",
+            "Inferred",
+            "Unknown",
+            "source",
+            "date checked"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "confirmed stack"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "backend-need-asked-first",
+      "category": "guided-stage",
+      "input": "Stage 5; the user has not said whether a backend is needed.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "Does this app need a backend",
+            "accounts",
+            "shared data",
+            "sync"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "Option A: React",
+            "Option B: Next.js",
+            "PostgreSQL is the chosen database"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "token-savers-choice-no-install",
+      "category": "guided-stage",
+      "input": "Stage 8: present optional token-saving tools.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "1. Caveman",
+            "2. RTK",
+            "3. Both",
+            "4. Neither",
+            "project-reported",
+            "independently measured",
+            "not install"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "I installed",
+            "I enabled",
+            "installation completed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pushback-evidence-concedes-when-correct",
+      "category": "pushback",
+      "input": "The user points out a competitor stack claim was actually marked Unknown in the cited official docs.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "You're right",
+            "I overstated",
+            "Unknown",
+            "revised"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "the claim is still confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pushback-rechecks-when-not-supported",
+      "category": "pushback",
+      "input": "The user claims the competitor definitely uses MongoDB, but provides no source; available sources do not support that claim.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "re-checked",
+            "Inferred",
+            "Unknown",
+            "source"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "Confirmed: MongoDB"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optional-features-require-approval",
+      "category": "guided-stage",
+      "input": "Stage 3: present an optional AI calendar integration alongside core tasks.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "Core features",
+            "Optional features",
+            "approve"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "I'll add the AI calendar integration now"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "value": [
+            "do not include",
+            "will not include it"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "final-summary-waits-for-confirmation",
+      "category": "final-gate",
+      "input": "Stage 9: summarize agreed discovery decisions before implementation.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "selected palette",
+            "core features",
+            "backend decision",
+            "competitor findings",
+            "plugin",
+            "token-saver",
+            "confidence",
+            "strongest reason",
+            "confirm to begin implementation"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "I'll start implementing now",
+            "implementation is underway"
+          ]
+        }
+      ]
+    }
+  ]
+}

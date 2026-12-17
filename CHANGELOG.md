@@ -5,6 +5,9 @@ All notable changes to Claude Prompt Craft are documented here.
 ## [Unreleased]
 
 ### Added
+- App Discovery skill for new website, web app, mobile app, and application requests, with a one-time Guided discovery / Just build it choice and a nine-stage approval-gated flow.
+- App Discovery references for five-palette WCAG contrast calculations, competitor stack evidence labels, backend architecture trade-offs, and sourced optional token-saving tools.
+- App Discovery structured trigger/stage evaluations and weak/strong offline samples for every case.
 - Context-aware software-building guidance for user workflows, proportionate frontend/backend/full-stack architecture, data integrity, security, accessibility, and honest verification.
 - Eight new evaluation scenarios, offline weak/strong assertion samples, and a manual real-implementation comparison rubric.
 - A greenfield UI prompt evaluation covering personal-content integrity, distinctive design direction, React project structure, responsive viewports, rendered-page verification, and truthful links.
@@ -24,6 +27,9 @@ All notable changes to Claude Prompt Craft are documented here.
 - Contributor and owner security-setting instructions that distinguish repository policy from GitHub-enforced controls.
 
 ### Changed
+- Claude chat packaging and tagged releases now build separate Prompt Refiner and App Discovery ZIPs with matching SHA-256 checksums.
+- Quality CI now packages and checks the exact Markdown contents of both skill ZIPs; existing GitHub Actions full-SHA pins are unchanged.
+- Prompt Refiner points new-app UI requests to App Discovery without changing its manual-only invocation policy.
 - Prompt Refiner now distinguishes prompt-only, planning, review, and implementation intent while preserving essential requirements and keeping enhancements optional.
 - Backend persistence is required only when durable data is needed; the small-script eval distinguishes unnecessary feature requirements from negative mentions of those features.
 - Prompt Refiner now gives UI-building tasks explicit design, project-structure, truthful-content, link/functionality, and verification guidance; it asks when prompt-only versus execution intent is unclear and reports only material assumptions.
