@@ -62,6 +62,8 @@ When a task builds, extends, fixes, or improves software, consider the following
 
 ## Building new UI
 
+For a guided pre-build discovery flow for a new website, web app, mobile app, or application, invoke the opt-in App Discovery skill.
+
 When the task creates a website, application, or screen, apply these rules in proportion to the request:
 
 - **Design with intent:** translate words such as "modern" or "clean" into a subject-appropriate visual concept, layout, typography, spacing, and color palette. Avoid defaulting to the same hero-plus-cards-plus-progress-bars template. Reuse an existing design system when the project has one; do not replace it without a reason.
