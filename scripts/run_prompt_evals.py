@@ -112,6 +112,92 @@ def validate_skill_frontmatter() -> list[str]:
     return list(required) + ["no-allowed-tools"]
 
 
+
+def load_app_discovery_cases() -> dict[str, Any]:
+    data = json.loads(APP_CASES_FILE.read_text(encoding="utf-8"))
+    if data.get("schema_version") != 1 or not isinstance(data.get("cases"), list) or not data["cases"]:
+        raise ValueError("Unsupported or empty App Discovery eval schema.")
+    seen: set[str] = set()
+    for case in data["cases"]:
+        case_id = case.get("id")
+        if not isinstance(case_id, str) or not case_id or case_id in seen:
+            raise ValueError(f"App Discovery: missing or duplicate case id: {case_id!r}")
+        seen.add(case_id)
+        if not isinstance(case.get("input"), str) or not case["input"].strip():
+            raise ValueError(f"App Discovery {case_id}: input must be a non-empty string.")
+        if not isinstance(case.get("checks"), list) or not case["checks"]:
+            raise ValueError(f"App Discovery {case_id}: at least one check is required.")
+        for check in case["checks"]:
+            kind = check.get("type")
+            if kind not in VALID_CHECKS:
+                raise ValueError(f"App Discovery {case_id}: unsupported check type {kind!r}.")
+            if kind in {"contains_any", "contains_all", "not_contains"}:
+                value = check.get("value")
+                if not isinstance(value, list) or not value or not all(isinstance(v, str) for v in value):
+                    raise ValueError(f"App Discovery {case_id}: {kind} expects a non-empty list of strings.")
+            elif kind in {"regex", "not_regex"}:
+                if not isinstance(check.get("value"), str):
+                    raise ValueError(f"App Discovery {case_id}: {kind} expects a regex string.")
+                re.compile(check["value"])
+            elif kind == "max_matches":
+                if not isinstance(check.get("pattern"), str) or not isinstance(check.get("value"), int) or check["value"] < 0:
+                    raise ValueError(f"App Discovery {case_id}: max_matches expects a regex and non-negative limit.")
+                re.compile(check["pattern"])
+            elif kind == "max_words":
+                if not isinstance(check.get("value"), int) or check["value"] <= 0:
+                    raise ValueError(f"App Discovery {case_id}: max_words value must be positive.")
+            elif kind == "at_least_n_groups":
+                groups, minimum = check.get("groups"), check.get("min")
+                if not isinstance(groups, list) or not groups or any(not isinstance(g, list) or not g or not all(isinstance(v, str) and v for v in g) for g in groups):
+                    raise ValueError(f"App Discovery {case_id}: invalid at_least_n_groups terms.")
+                if not isinstance(minimum, int) or not 1 <= minimum <= len(groups):
+                    raise ValueError(f"App Discovery {case_id}: invalid at_least_n_groups minimum.")
+    return data
+
+
+def validate_app_discovery_frontmatter() -> list[str]:
+    source = APP_SKILL_FILE.read_text(encoding="utf-8")
+    if not source.startswith("---\\n"):
+        raise ValueError("App Discovery SKILL.md must start with YAML frontmatter.")
+    parts = source.split("---", 2)
+    if len(parts) < 3:
+        raise ValueError("App Discovery SKILL.md frontmatter is not closed.")
+    frontmatter = parts[1]
+    required = {
+        "name": r"(?m)^name:\\s*app-discovery\\s*$",
+        "description": r"(?m)^description:\\s*.+$",
+        "compatibility": r"(?m)^compatibility:\\s*.+$",
+        "user-invocable": r"(?m)^user-invocable:\\s*true\\s*$",
+    }
+    missing = [key for key, pattern in required.items() if not re.search(pattern, frontmatter)]
+    if missing:
+        raise ValueError("App Discovery missing or incorrect frontmatter keys: " + ", ".join(missing))
+    if re.search(r"(?m)^disable-model-invocation\\s*:", frontmatter):
+        raise ValueError("App Discovery must not disable model invocation.")
+    if re.search(r"(?m)^allowed-tools\\s*:", frontmatter):
+        raise ValueError("Do not add allowed-tools to App Discovery.")
+    description = re.search(r"(?m)^description:\\s*(.+)$", frontmatter)
+    if not description:
+        raise ValueError("App Discovery description is required.")
+    description_text = description.group(1).lower()
+    for phrase in ("new", "website", "web app", "mobile app", "application", "existing project", "code review", "prompt-only", "tiny scripts", "single files"):
+        if phrase not in description_text:
+            raise ValueError(f"App Discovery description is missing trigger/exclusion wording: {phrase!r}")
+    if len(description.group(1)) > 1024:
+        raise ValueError("App Discovery description must not exceed 1024 characters.")
+    skill_body = parts[2]
+    required_question = "Before I build this, how would you like to proceed?"
+    option_one = "1) Guided discovery - I'll ask a few questions (design, features, competitors, backend, extras) for a properly planned build"
+    option_two = "2) Just build it - no extra questions"
+    for phrase in (required_question, option_one, option_two):
+        if phrase not in skill_body:
+            raise ValueError(f"App Discovery must include the exact mode-choice text: {phrase!r}")
+    for phrase in ("every new conversation starts", "do not carry the selection across conversations", "ask this mode question again"):
+        if phrase not in skill_body.lower():
+            raise ValueError(f"App Discovery is missing conversation reset behavior: {phrase!r}")
+    return list(required) + ["no-disable-model-invocation", "no-allowed-tools", "exact-mode-choice"]
+
+
 def validate_only() -> int:
     data = load_cases()
     validate_skill_frontmatter()
