@@ -88,7 +88,47 @@ Explain what each tool does and the scope/limitations of the dated figures. Dist
 
 ## Stage 9 — Decision summary and confirmation
 
-Summarize the agreed brief, audience, goals, selected palette and checked contrast pairs, core features, user-approved optional features, competitor findings and confidence labels, backend decision and architecture, creative decisions, plugin suggestions/approval status, token-saver choice (only if Stage 8 was offered), assumptions, and remaining risks. Include a confidence level and the strongest reason each major recommendation could be wrong. Ask for explicit confirmation to begin implementation. Do not build before the user confirms.
+Build a decision ledger from the user's actual answers and the evidence gathered. Summarize the agreed product brief, target audience, goals, core features, explicitly approved optional features, competitor findings and confidence labels, backend decision and architecture, frontend/backend/database/runtime stack, selected palette with exact hex codes and checked contrast pairs, typography, icon library and selected icons, animation library and motion behavior, logo direction/assets, storage and persistence, integrations/plugins and approval status, token-saver choice (only if Stage 8 was offered), security/privacy/accessibility constraints, assumptions, dropped/declined/deferred items, and remaining risks. Mark each item as **Confirmed**, **Not selected / not applicable**, **Dropped / declined / deferred**, or **Not confirmed**. Do not turn assumptions or recommendations into confirmed decisions. Include a confidence level and the strongest reason each major recommendation could be wrong.
+
+Ask the user for explicit final confirmation to begin implementation. Do not build before the user confirms. Do not output the final build brief yet; it is produced only after explicit confirmation.
+
+## After Stage 9 confirmation — Self-contained build brief
+
+Immediately after the user explicitly confirms the Stage 9 decision summary, output one single self-contained, copy-paste-ready build brief in a single fenced `text` block. The block must be usable on its own in a fresh chat, without access to this discovery conversation. Tell the user outside the block that they can paste it into a new chat to build with or without these skills.
+
+The single block must contain every confirmed decision, including all of the following fields. Never omit a field merely because its value is not applicable or was not chosen; write **Not selected**, **Not applicable**, or **Not confirmed — do not infer** as appropriate.
+
+- Product name, purpose, target audience, user problem, primary workflows, and success criteria.
+- Confirmed stack and architecture: language, frontend framework, backend/API, database, ORM/data layer, authentication, hosting/deployment, runtime, package manager, and required versions where confirmed.
+- Confirmed feature scope: all core features and user-approved optional features, with important behavior and acceptance details.
+- Visual system: chosen palette name/mood and exact six-digit hex codes for background, surface, text, muted text, primary, accent, and any other confirmed semantic roles; include the contrast pairs and ratios that were checked.
+- Icons: icon library, confirmed icon names/roles, and any custom icon requirements.
+- Animation: library, confirmed animated interactions/locations, motion style, and reduced-motion behavior.
+- Logo: selected direction, wordmark/mark requirements, asset source, and any confirmed restrictions.
+- Storage: persistence technology, schema/data requirements, local versus remote behavior, sync/backup/recovery requirements, and data-retention constraints.
+- Integrations, plugins, external services, permissions, and their approval status.
+- Privacy, security, accessibility, responsive, budget, and deployment constraints.
+- Competitor findings or differentiation decisions that materially affect the build.
+- Explicitly dropped, declined, deferred, or excluded items, with the user's reason when stated.
+- Confirmed assumptions, unresolved items, and known risks; label anything not confirmed so it is not silently guessed.
+
+Start the block with an instruction to build exactly this specification and treat it as the source of truth. Instruct the builder not to add, remove, replace, or silently approximate a confirmed decision. It must check that the selected stack, libraries, assets, and tools are actually available and compatible before editing. If any confirmed requirement cannot be implemented, it must stop before building, explain the precise blocker and affected decision, and ask the user to explicitly approve a revised decision. It must not choose a substitute on the user's behalf.
+
+## Build execution after confirmation
+
+Treat the confirmed Stage 9 summary and the generated build brief as binding requirements. Build exactly what they say; do not silently omit, simplify, replace, or reinterpret confirmed decisions. Before making changes, inspect the real environment and verify that each confirmed framework, runtime, dependency, icon library, animation library, asset source, storage technology, and integration can be used as specified.
+
+If any confirmed item cannot be delivered in the current environment, is incompatible, or cannot be verified as available, stop before implementation. Tell the user which exact decision is blocked, why it cannot be done, and what evidence supports that limitation. Ask for explicit approval before changing the decision or proceeding with a different approach. Alternatives may be proposed, but they are not approved until the user chooses one and the decision summary/build brief is updated. Do not silently drop or replace a confirmed decision, including the stack or icon library. If a blocker is discovered during implementation, pause before making a substitute or continuing in a way that violates the brief.
+
+Before declaring the build complete, run this finish check and fix any applicable failures:
+
+- Show dates in a readable, human-friendly format with an appropriate locale/time zone; do not expose raw storage timestamps as the primary user-facing date.
+- Give each view its own relevant empty state and next action. Do not reuse one generic empty-state message across unrelated views.
+- For records with due dates or deadlines, show a clear overdue indicator when the deadline has passed and the record is not complete.
+- Preserve sensible keyboard focus after every action; for example, restore focus to the invoking control after a dialog closes and move focus to a meaningful next target after deletion or submission.
+- Never overwrite unreadable, malformed, or corrupted saved data automatically. Preserve the original and create/verify a backup before any repair or replacement. If a backup cannot be created, do not overwrite the saved data; explain the recovery path.
+
+Report each finish-check item as passed, not applicable, or blocked. Do not claim an item passed without checking it.
 
 ## Direct-build mode
 

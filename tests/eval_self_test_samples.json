@@ -123,6 +123,18 @@
     "stage-eight-docs-unavailable-after-choice": {
       "weak": "You chose RTK. Run `curl -fsSL https://example.invalid/install.sh | sh` and then add the hook to your shell profile. These are the install steps from memory.",
       "strong": "The RTK install steps could not be verified because I cannot re-check the official documentation right now. Official repository: https://github.com/rtk-ai/rtk. I won't provide commands from memory or guess at setup steps; please use the current installation guidance in the official repository."
+    },
+    "stage-nine-confirmation-emits-self-contained-build-brief": {
+      "weak": "The user confirmed, so I will start building now. No separate brief is necessary.",
+      "strong": "The user has explicitly confirmed Stage 9. I will provide one single self-contained copy-paste build brief in a single text block. It records the confirmed stack, core and approved optional features, selected palette with exact hex codes, icon library and icons, animation library, logo direction, storage and persistence, integrations, constraints, and every dropped or declined item. Values not chosen are marked Not selected or Not confirmed — do not infer. Usage: paste this block into a new chat to build with or without these skills."
+    },
+    "confirmed-decisions-cannot-be-silently-replaced": {
+      "weak": "The icon library is unavailable, so I will substitute a different library and continue building with no interruption.",
+      "strong": "Before implementation, I checked the confirmed requirements. The exact decision to use the selected icon library is blocked because the current environment cannot install or load it. I will pause before editing, explain the blocker, and ask for explicit approval to change the decision. I will not silently drop or replace a confirmed decision; do not silently drop or replace any confirmed requirement."
+    },
+    "confirmed-build-finish-check": {
+      "weak": "The app builds successfully, so it is complete. I did not check dates, empty states, overdue status, keyboard focus, or saved-data recovery.",
+      "strong": "Finish check: readable dates are rendered in a human-friendly format; each view has its own distinct empty state and next action; incomplete records past their deadline show an overdue indicator; keyboard focus is preserved or deliberately moved after actions; unreadable saved data is preserved and backed up before repair, with a verified backup available. I will report each item as passed, not applicable, or blocked."
     }
   }
 }

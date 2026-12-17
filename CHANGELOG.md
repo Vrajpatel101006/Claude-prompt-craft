@@ -5,6 +5,9 @@ All notable changes to Claude Prompt Craft are documented here.
 ## [Unreleased]
 
 ### Added
+- App Discovery Stage 9 post-confirmation build brief: one self-contained copy-paste specification covering every confirmed decision and dropped item, reusable in a new chat with or without the skills.
+- App Discovery build fidelity gate and finish check: block on unavailable confirmed decisions rather than silently substituting, and verify readable dates, per-view empty states, overdue indicators, focus retention, and backup-before-overwrite data protection.
+- Prompt Refiner task-specific application-building, UI-building, and GitHub safety references that load only when relevant; validators and Claude chat ZIP manifests updated for the references.
 - App Discovery skill for new website, web app, mobile app, and application requests, with a one-time Guided discovery / Just build it choice, a nine-stage guided flow, an explicit Stage 9 approval gate, and a direct-build path.
 - App Discovery's five required Stage 2 palette moods (premium/luxury, vintage/retro, minimal, bold, and dark mode), with WCAG contrast calculations and trend/example sourcing when web search is available.
 - App Discovery interruption handling: skip only the current stage/question and continue, or explicitly skip the rest/stop/just build to summarize decisions and build directly.
