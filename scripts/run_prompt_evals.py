@@ -18,6 +18,9 @@ SAMPLES_FILE = ROOT / "tests" / "eval_self_test_samples.json"
 SKILL_FILE = ROOT / ".claude" / "skills" / "prompt-refiner" / "SKILL.md"
 APP_CASES_FILE = ROOT / "tests" / "app_discovery_cases.json"
 APP_SKILL_FILE = ROOT / ".claude" / "skills" / "app-discovery" / "SKILL.md"
+APPLICATION_BUILDING_REFERENCE_FILE = ROOT / ".claude" / "skills" / "prompt-refiner" / "references" / "APPLICATION_BUILDING.md"
+UI_BUILDING_REFERENCE_FILE = ROOT / ".claude" / "skills" / "prompt-refiner" / "references" / "UI_BUILDING.md"
+GITHUB_SAFETY_REFERENCE_FILE = ROOT / ".claude" / "skills" / "prompt-refiner" / "references" / "GITHUB_AGENT_SAFETY.md"
 VALID_CHECKS = {"contains_any", "contains_all", "not_contains", "max_words", "regex", "not_regex", "at_least_n_groups", "max_matches"}
 VALID_INVOCATIONS = {"prompt_only", "raw"}
 
@@ -97,16 +100,35 @@ def validate_skill_frontmatter() -> list[str]:
     for phrase in ("prompt only", "refine and run", "give me the prompt"):
         if phrase not in skill_body:
             raise ValueError(f"SKILL.md must document the mode phrase: {phrase!r}")
-    if "## building new ui" not in skill_body:
-        raise ValueError("SKILL.md must include the Building new UI guidance.")
+    reference_loads = {
+        "application-building": ("references/application_building.md", APPLICATION_BUILDING_REFERENCE_FILE),
+        "ui-building": ("references/ui_building.md", UI_BUILDING_REFERENCE_FILE),
+        "github-safety": ("references/github_agent_safety.md", GITHUB_SAFETY_REFERENCE_FILE),
+    }
+    for label, (reference_path, file_path) in reference_loads.items():
+        if reference_path not in skill_body:
+            raise ValueError(f"SKILL.md must conditionally load the {label} reference.")
+        if not file_path.is_file():
+            raise ValueError(f"Missing Prompt Refiner reference: {file_path.relative_to(ROOT)}")
+    application_guidance = APPLICATION_BUILDING_REFERENCE_FILE.read_text(encoding="utf-8").lower()
+    for phrase in ("## building applications and software", "never fake a required layer", "protect data integrity", "handle environment limits", "read the intended action"):
+        if phrase not in application_guidance:
+            raise ValueError(f"Application-building reference is missing required guidance: {phrase!r}")
+    for phrase in ("readable dates", "distinct empty state", "overdue indicator", "focus retention", "never automatically overwrite", "backup"):
+        if phrase not in application_guidance:
+            raise ValueError(f"Application-building reference is missing its finish check: {phrase!r}")
+    ui_guidance = UI_BUILDING_REFERENCE_FILE.read_text(encoding="utf-8").lower()
+    if "## building new ui" not in ui_guidance:
+        raise ValueError("UI-building reference must retain the Building new UI section.")
     for phrase in ("never invent personal", "320px", "390px", "dead href", "rendered page"):
-        if phrase not in skill_body:
-            raise ValueError(f"SKILL.md is missing required UI guidance: {phrase!r}")
-    if "## building applications and software" not in skill_body:
-        raise ValueError("SKILL.md must include Building applications and software guidance.")
-    for phrase in ("never fake a required layer", "protect data integrity", "handle environment limits", "read the intended action"):
-        if phrase not in skill_body:
-            raise ValueError(f"SKILL.md is missing required application guidance: {phrase!r}")
+        if phrase not in ui_guidance:
+            raise ValueError(f"UI-building reference is missing required guidance: {phrase!r}")
+    github_guidance = GITHUB_SAFETY_REFERENCE_FILE.read_text(encoding="utf-8").lower()
+    if "## github agent safety policy" not in github_guidance:
+        raise ValueError("GitHub safety reference must retain its policy section.")
+    for phrase in ("never merge", "files changed", "repository administration", "least privilege", "never request or expose credentials"):
+        if phrase not in github_guidance:
+            raise ValueError(f"GitHub safety reference is missing required policy: {phrase!r}")
     if "every substantive user task" in frontmatter.lower():
         raise ValueError("The default skill description must not trigger on every substantive task.")
     return list(required) + ["no-allowed-tools"]
@@ -207,7 +229,9 @@ def validate_only() -> int:
     print(f"PASS: {len(app_data['cases'])} App Discovery structured eval cases are valid.")
     print("PASS: Claude Code invocation is manual-only; skill frontmatter does not pre-authorize tools; prompt-only and refine-and-run modes are documented.")
     print("PASS: standard compatibility metadata is present for Claude chat packaging.")
-    print("PASS: greenfield UI guidance covers truthful personal content, real links, responsive and rendered-page checks.")
+    print("PASS: task-specific application, UI, and GitHub guidance is stored in on-demand reference files.")
+    print("PASS: application finish checks cover readable dates, per-view empty states, overdue indicators, focus retention, and backup-before-repair.")
+    print("PASS: UI guidance covers truthful personal content, real links, responsive and rendered-page checks.")
     print("PASS: application guidance covers intent, layers, data integrity, environment limits, and honest verification.")
     print("NOTE: these static checks do not prove model behavior; use --live and the implementation scenarios for real-world evaluation.")
     return 0
