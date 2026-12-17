@@ -97,7 +97,7 @@ def validate_skill_frontmatter() -> list[str]:
     if re.search(r"(?m)^allowed-tools\s*:", frontmatter):
         raise ValueError("Do not add allowed-tools; the skill must not pre-authorize tools.")
     skill_body = parts[2].lower()
-    for phrase in ("prompt only", "refine and run", "give me the prompt"):
+    for phrase in ("prompt only", "refine and run", "give me the prompt", "read the intended action"):
         if phrase not in skill_body:
             raise ValueError(f"SKILL.md must document the mode phrase: {phrase!r}")
     reference_loads = {
@@ -111,7 +111,7 @@ def validate_skill_frontmatter() -> list[str]:
         if not file_path.is_file():
             raise ValueError(f"Missing Prompt Refiner reference: {file_path.relative_to(ROOT)}")
     application_guidance = APPLICATION_BUILDING_REFERENCE_FILE.read_text(encoding="utf-8").lower()
-    for phrase in ("## building applications and software", "never fake a required layer", "protect data integrity", "handle environment limits", "read the intended action"):
+    for phrase in ("## building applications and software", "never fake a required layer", "protect data integrity", "handle environment limits"):
         if phrase not in application_guidance:
             raise ValueError(f"Application-building reference is missing required guidance: {phrase!r}")
     for phrase in ("readable dates", "distinct empty state", "overdue indicator", "focus retention", "never automatically overwrite", "backup"):
