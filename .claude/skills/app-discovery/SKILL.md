@@ -1,0 +1,92 @@
+---
+name: app-discovery
+description: Use this skill when the user requests creating a NEW website, web app, mobile app, or application (for example, "make me an app", "build a website", or "create an application"). Do not use it for changes or fixes to an existing project, questions or explanations, code review, prompt-only requests (Prompt Refiner handles those), or tiny scripts and single files.
+compatibility: Works in Claude chat with an uploaded Agent Skill and in Claude Code when the skill is installed. Web research and connected-app discovery are conditional on tools actually being available.
+user-invocable: true
+---
+
+# App Discovery
+
+Run a guided product-discovery flow only when the user is asking to create a new website, web app, mobile app, or application. The user may choose to skip discovery and build directly. Do not use this skill for existing-project changes/fixes, questions, explanations, code reviews, prompt-only work, or tiny scripts/single files.
+
+## Trigger and one-time mode choice
+
+Apply these rules in order:
+
+1. Do not display the mode-choice question unless the current conversation contains a new-app build request. A qualifying request asks to create a new website, web app, mobile app, or application. Typical wording includes "make me an app", "build a website", and "create an application".
+2. Skip the mode-choice question when the user already says they want no questions, says to just build, or supplies the complete build brief and explicitly says to start. Build directly.
+3. On the first qualifying request in a conversation, ask exactly this one question and do nothing else in that response:
+
+   > Before I build this, how would you like to proceed?
+   > 1) Guided discovery - I'll ask a few questions (design, features, competitors, backend, extras) for a properly planned build
+   > 2) Just build it - no extra questions
+
+   Do not start Stage 1, inspect/build the application, research competitors, or ask another discovery question in that same response.
+4. Remember the user's selection in the current conversation as guided or direct. Do not ask this mode question again in the same conversation. For later qualifying build requests, continue with the remembered mode: guided requests start/resume the appropriate discovery stage; direct requests proceed to implementation without discovery.
+5. Every new conversation starts with no selected mode. Ask the question again on its first qualifying build request even if memory, previous conversations, saved preferences, or known project details suggest a preference. Do not carry the selection across conversations.
+6. If the answer is unclear, repeat the same question once. If the second answer is still unclear, choose direct and build without discovery.
+7. Do not trigger on a greeting, general message, question/explanation, code review, existing-project change/fix, prompt-only request, or tiny script/single-file task. Prompt-only requests belong to Prompt Refiner when explicitly requested.
+
+## Guided discovery rules
+
+- Run the nine stages below one stage per assistant turn. Ask the questions for the current stage, then stop and wait for the user's answer before starting the next stage.
+- Do not repeat details the user has already supplied. Reuse an existing repository's stack, design system, product decisions, and relevant configuration after inspection is authorized/available. Skip a stage only when its matching information is already clear and settled.
+- Do not silently turn suggestions into requirements. Separate core features from optional features. Add optional features only after the user approves them.
+- Distinguish checked facts, assumptions, and recommendations. For every major recommendation, state a confidence level and the strongest reason it might be wrong.
+- When the user pushes back, re-check the available evidence. If the user is right, acknowledge the error and revise the recommendation. If the evidence still supports the original position, explain why without arguing or conceding inaccurately.
+- Search the web for competitor and current product/technology claims when browsing is available. Cite sources and state when checked. Do not imply research happened when the tool was unavailable.
+- Do not invent integrations, features, competitor stacks, user budgets, customer research, service limits, prices, or test results.
+- No implementation, scaffolding, file edits, or build work begins during discovery. Stage 9 requires an explicit final confirmation.
+
+## Stage 1 — App brief
+
+Establish only the missing essentials: what kind of app it is, intended audience, primary goal/job-to-be-done, user's technical skill level, and budget or cost constraints. Ask a concise, grouped question. Do not re-ask facts already known or turn minor unknowns into blockers. Wait for the answer.
+
+## Stage 2 — Visual direction and palette
+
+Offer exactly five distinct palettes fitted to the product and its audience. For each, show a short name, mood/style, best use, and usable hex codes for at least background, surface, text, and accent roles. Use the references/PALETTE_AND_CONTRAST.md method to calculate actual foreground/background contrast ratios for the proposed text pairs. Show the ratios, apply WCAG thresholds (4.5:1 for normal text and 3:1 for large text), and revise failing pairs. Do not claim a palette passes merely because it looks readable. Ask the user to choose or describe their own direction. Preserve an existing design system if the project has one.
+
+## Stage 3 — Features and scope
+
+Separate essential/core features from optional enhancements. Explain the user value of each optional idea, but do not include or implement optional features until the user approves them. Ask the user to confirm or edit the core list and explicitly approve any optional items they want.
+
+## Stage 4 — Competitor research
+
+When web search is available, research genuinely comparable products. Summarize each competitor's positioning, relevant features, strengths, weaknesses, and a defensible opportunity for differentiation. Research technology layers only when a source supports them. Label every stack/layer claim as:
+- Confirmed — directly supported by a reliable source such as official docs, an engineering post, source repository, or public technical disclosure; cite it.
+- Inferred — a reasoned signal-based guess, with the signal and uncertainty stated.
+- Unknown — not publicly verified or no reliable evidence found.
+
+Do not present a guess as a confirmed stack. If there are no meaningful competitors or usable sources, say so and skip competitor claims rather than inventing them. If browsing is unavailable, say research was not performed and leave stacks Unknown.
+
+## Stage 5 — Backend and architecture
+
+First ask whether the product actually needs a backend; do not jump straight to stack choices. Explain the implications of frontend-only/local persistence versus server-side services briefly. If the user says no backend, accept that and do not invent one.
+
+If a backend is required, present 2–3 viable architecture options. For each option, cover frontend, backend/API, database or storage, hosting/deployment, authentication/authorization when relevant, data flow, scalability, ongoing cost, and maintenance burden. Distinguish a backend from a database and from browser storage. Compare trade-offs, recommend one that fits the confirmed requirements, skill level, and budget, and ask the user which option they prefer. State confidence and the strongest reason the recommendation could be wrong. Never fake a backend with hardcoded data, localStorage, mock APIs, or simulated services.
+
+## Stage 6 — Creative and implementation details
+
+Ask about only the remaining relevant choices: animation locations/style and a suitable library (including reduced-motion behavior), imagery source (AI-generated, licensed stock, user-supplied/custom) and licensing constraints, logo/icon direction, and any other product-specific requirements. Do not introduce animation, paid image services, or branding work without a reason and user approval.
+
+## Stage 7 — Plugins, integrations, and skills
+
+Search available plugin, connector, MCP, or skill catalogs when tools allow it. Suggest only options that materially support an approved requirement. For each suggestion, state what it does, its source, what data or permissions it can access, and why it is relevant. Mark unverified suggestions when no live catalog/source is available. Suggestions are not authorization: never install, enable, connect, grant permissions, or configure an integration without the user's explicit approval.
+
+## Stage 8 — Optional token-saving tools
+
+Offer the user these choices, without installing or enabling anything:
+1. Caveman
+2. RTK
+3. Both
+4. Neither
+
+Use references/TOKEN_SAVERS.md. Before presenting the details, verify the official project documentation and current installation facts. Quote only traceable figures with a clean source URL and retrieval date; label each figure exactly as project-reported or independently measured according to its source. Explain the scope and limitations of each metric; command-output reduction is not the same as total cost reduction. If a figure cannot be traced, leave it out. Explain the relevant pros/cons, then ask the user to choose 1–4. Never install, enable, bundle, or automatically configure these tools. If the user chooses one, provide manual, user-executed installation instructions, the official source, verification steps, and the exact settings/configuration files the documented installation changes. If a file change is not specified by the official documentation, say that it is not specified rather than guessing.
+
+## Stage 9 — Decision summary and confirmation
+
+Summarize the agreed brief, audience, goals, selected palette and checked contrast pairs, core features, user-approved optional features, competitor findings and confidence labels, backend decision and architecture, creative decisions, plugin suggestions/approval status, token-saver choice, assumptions, and remaining risks. Include a confidence level and the strongest reason each major recommendation could be wrong. Ask for explicit confirmation to begin implementation. Do not build before the user confirms.
+
+## Direct-build mode
+
+When the user chooses option 2, or direct mode was already selected in the conversation, skip all nine discovery stages and build the requested application. Do not ask discovery questions. Use conservative, clearly stated assumptions only where necessary, inspect an available existing repository before changing it, and perform appropriate implementation checks. Direct mode does not authorize installing optional plugins or token savers, changing account settings, or performing unrelated actions.
