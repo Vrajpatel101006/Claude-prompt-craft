@@ -98,6 +98,9 @@ jobs:
               sys.argv[1]: sorted([
                   "prompt-refiner/SKILL.md",
                   "prompt-refiner/references/PROMPT_FRAMEWORK.md",
+                  "prompt-refiner/references/APPLICATION_BUILDING.md",
+                  "prompt-refiner/references/UI_BUILDING.md",
+                  "prompt-refiner/references/GITHUB_AGENT_SAFETY.md",
               ]),
               sys.argv[2]: sorted([
                   "app-discovery/SKILL.md",
