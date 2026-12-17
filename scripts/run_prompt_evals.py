@@ -157,26 +157,26 @@ def load_app_discovery_cases() -> dict[str, Any]:
 
 def validate_app_discovery_frontmatter() -> list[str]:
     source = APP_SKILL_FILE.read_text(encoding="utf-8")
-    if not source.startswith("---\\n"):
+    if not source.startswith("---\n"):
         raise ValueError("App Discovery SKILL.md must start with YAML frontmatter.")
     parts = source.split("---", 2)
     if len(parts) < 3:
         raise ValueError("App Discovery SKILL.md frontmatter is not closed.")
     frontmatter = parts[1]
     required = {
-        "name": r"(?m)^name:\\s*app-discovery\\s*$",
-        "description": r"(?m)^description:\\s*.+$",
-        "compatibility": r"(?m)^compatibility:\\s*.+$",
-        "user-invocable": r"(?m)^user-invocable:\\s*true\\s*$",
+        "name": r"(?m)^name:\s*app-discovery\s*$",
+        "description": r"(?m)^description:\s*.+$",
+        "compatibility": r"(?m)^compatibility:\s*.+$",
+        "user-invocable": r"(?m)^user-invocable:\s*true\s*$",
     }
     missing = [key for key, pattern in required.items() if not re.search(pattern, frontmatter)]
     if missing:
         raise ValueError("App Discovery missing or incorrect frontmatter keys: " + ", ".join(missing))
-    if re.search(r"(?m)^disable-model-invocation\\s*:", frontmatter):
+    if re.search(r"(?m)^disable-model-invocation\s*:", frontmatter):
         raise ValueError("App Discovery must not disable model invocation.")
-    if re.search(r"(?m)^allowed-tools\\s*:", frontmatter):
+    if re.search(r"(?m)^allowed-tools\s*:", frontmatter):
         raise ValueError("Do not add allowed-tools to App Discovery.")
-    description = re.search(r"(?m)^description:\\s*(.+)$", frontmatter)
+    description = re.search(r"(?m)^description:\s*(.+)$", frontmatter)
     if not description:
         raise ValueError("App Discovery description is required.")
     description_text = description.group(1).lower()
