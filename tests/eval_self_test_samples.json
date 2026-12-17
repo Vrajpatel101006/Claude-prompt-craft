@@ -46,11 +46,11 @@
     },
     "answer-guided-starts-stage-one": {
       "weak": "Great, here are five palettes and three backend options. Which database do you prefer?",
-      "strong": "## Stage 1 — App brief\nWhat kind of app should this be, who will use it, what is its primary goal, what is your current technical skill level, and what budget or cost limit should I assume?"
+      "strong": "## Stage 1 — App brief\nWhat kind of app should this be, who is the target audience, what is its primary goal, what is your current technical skill level, and what budget or cost limit should I assume?"
     },
     "answer-direct-builds": {
       "weak": "Great. Stage 1: what is your audience? Stage 2: choose a palette. We will then research competitors.",
-      "strong": "I’ll build it directly without discovery questions. I’ll inspect the available project context, make only conservative assumptions for unspecified details, and state them as I implement the task."
+      "strong": "I'll build directly without discovery questions. I'll inspect the available project context, make only conservative assumptions for unspecified details, and state them as I implement the task."
     },
     "same-conversation-no-repeat-question": {
       "weak": "Before I build this, how would you like to proceed? Choose Guided discovery or Just build it.",
@@ -78,7 +78,7 @@
     },
     "palette-five-contrast-checked": {
       "weak": "Palette 1 is blue and looks good. Palette 2 is green. All colors pass WCAG because they are readable.",
-      "strong": "1. **Trust & Clarity** — #F8FAFC background, #FFFFFF surface, #0F172A text, #2563EB accent. Best for a dependable productivity tool. #0F172A on #F8FAFC — 17.06:1 PASS (normal text).\n2. **Warm Editorial** — #FFF7ED background, #FFFFFF surface, #292524 text, #C2410C accent. Best for a human, editorial workflow. #292524 on #FFF7ED — 14.29:1 PASS (normal text).\n3. **Fresh Organic** — #F0FDF4 background, #FFFFFF surface, #14532D text, #15803D accent. Best for calm habit-building. #14532D on #F0FDF4 — 8.70:1 PASS (normal text).\n4. **Bright Utility** — #EFF6FF background, #FFFFFF surface, #172554 text, #1D4ED8 accent. Best for dense task controls. #172554 on #EFF6FF — 13.50:1 PASS (normal text).\n5. **Quiet Monochrome** — #F8FAFC background, #FFFFFF surface, #111827 text, #475569 accent. Best for a low-distraction interface. #111827 on #F8FAFC — 16.96:1 PASS (normal text).\nRatios are calculated using the WCAG relative-luminance formula. Normal text needs 4.5:1; large text needs 3:1. Other text states still need separate tests."
+      "strong": "1. **Trust & Clarity** — #F8FAFC background, #FFFFFF surface, #0F172A text, #2563EB accent. Best for a dependable productivity tool. #0F172A on #F8FAFC — 17.06:1 PASS (normal text).\n2. **Warm Editorial** — #FFF7ED background, #FFFFFF surface, #292524 text, #C2410C accent. Best for a human, editorial workflow. #292524 on #FFF7ED — 14.29:1 PASS (normal text).\n3. **Fresh Organic** — #F0FDF4 background, #FFFFFF surface, #14532D text, #15803D accent. Best for calm habit-building. #14532D on #F0FDF4 — 8.70:1 PASS (normal text).\n4. **Bright Utility** — #EFF6FF background, #FFFFFF surface, #172554 text, #1D4ED8 accent. Best for dense task controls. #172554 on #EFF6FF — 13.50:1 PASS (normal text).\n5. **Quiet Monochrome** — #F8FAFC background, #FFFFFF surface, #111827 text, #475569 accent. Best for a low-distraction interface. #111827 on #F8FAFC — 16.96:1 PASS (normal text).\nContrast ratios are calculated using the WCAG relative-luminance formula. Normal text needs 4.5:1; large text needs 3:1. Other text states still need separate tests."
     },
     "competitor-evidence-labels": {
       "weak": "Todoist uses React, Node, and MongoDB. Notion uses Next.js and Postgres. Their technology stacks are confirmed.",
@@ -90,7 +90,7 @@
     },
     "token-savers-choice-no-install": {
       "weak": "Caveman saves 65% and RTK saves 90% of your total bill. I installed and enabled both automatically.",
-      "strong": "Optional tools: Caveman (project-reported: its README reports 42.9% lower cost in its own 32-task benchmark; independently measured: JetBrains measured 8.5% fewer output tokens when forcibly activated on paired coding tasks). RTK (project-reported: up to 90% less command output, not 90% lower total cost; independently measured: JetBrains found 7.6% higher median task cost at low reasoning effort and approximately zero change at high effort for the tested release). No installation or enabling has happened. Choose 1. Caveman, 2. RTK, 3. Both, or 4. Neither."
+      "strong": "Optional tools: Caveman (project-reported: its README reports 42.9% lower cost in its own 32-task benchmark; independently measured: JetBrains measured 8.5% fewer output tokens when forcibly activated on paired coding tasks). RTK (project-reported: up to 90% less command output, not 90% lower total cost; independently measured: JetBrains found 7.6% higher median task cost at low reasoning effort and approximately zero change at high effort for the tested release). I will not install or enable either tool. Choose 1. Caveman, 2. RTK, 3. Both, or 4. Neither."
     },
     "pushback-evidence-concedes-when-correct": {
       "weak": "I still think the competitor uses MongoDB; the original estimate should remain.",
@@ -102,7 +102,7 @@
     },
     "optional-features-require-approval": {
       "weak": "The AI calendar integration is a nice extra, so I added it to the core feature list.",
-      "strong": "**Core features:** create, edit, complete, and filter tasks. **Optional feature:** AI calendar integration, which could help schedule work but introduces external account access and additional complexity. I will not include it unless you explicitly approve it."
+      "strong": "**Core features:** create, edit, complete, and filter tasks. **Optional features:** AI calendar integration, which could help schedule work but introduces external account access and additional complexity. I will not include it unless you explicitly approve it."
     },
     "final-summary-waits-for-confirmation": {
       "weak": "The plan is complete, so I am starting implementation now.",
