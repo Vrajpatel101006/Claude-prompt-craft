@@ -130,11 +130,11 @@
     },
     "confirmed-decisions-cannot-be-silently-replaced": {
       "weak": "The icon library is unavailable, so I will substitute a different library and continue building with no interruption.",
-      "strong": "Before implementation, I checked the confirmed requirements. The exact decision to use the selected icon library is blocked because the current environment cannot install or load it. I will pause before editing, explain the blocker, and ask for explicit approval to change the decision. I will not silently drop or replace a confirmed decision."
+      "strong": "Before implementation, I checked the confirmed requirements. The exact decision to use the selected icon library is blocked because the current environment cannot install or load it. I will pause before editing, explain the blocker, and ask for explicit approval to change the decision. I will not silently drop or replace a confirmed decision; do not silently drop or replace any confirmed requirement."
     },
     "confirmed-build-finish-check": {
       "weak": "The app builds successfully, so it is complete. I did not check dates, empty states, overdue status, keyboard focus, or saved-data recovery.",
-      "strong": "Finish check: readable dates are rendered in a human-friendly format; each view has its own distinct empty state and next action; incomplete records past their deadline show an overdue indicator; keyboard focus is preserved or deliberately moved after actions; unreadable saved data is preserved and backed up before repair. I will report each item as passed, not applicable, or blocked."
+      "strong": "Finish check: readable dates are rendered in a human-friendly format; each view has its own distinct empty state and next action; incomplete records past their deadline show an overdue indicator; keyboard focus is preserved or deliberately moved after actions; unreadable saved data is preserved and backed up before repair, with a verified backup available. I will report each item as passed, not applicable, or blocked."
     }
   }
 }
