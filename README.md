@@ -97,6 +97,7 @@ Extract each verified ZIP into your user-level skills directory. Each archive co
 ```bash
 mkdir -p "$HOME/.claude/skills"
 unzip -o prompt-refiner-vX.Y.Z.zip -d "$HOME/.claude/skills/"
+unzip -o app-discovery-vX.Y.Z.zip -d "$HOME/.claude/skills/"
 ```
 
 **Windows PowerShell**
@@ -105,6 +106,7 @@ unzip -o prompt-refiner-vX.Y.Z.zip -d "$HOME/.claude/skills/"
 $skills = Join-Path $HOME ".claude\skills"
 New-Item -ItemType Directory -Force -Path $skills | Out-Null
 Expand-Archive -Path ".\prompt-refiner-vX.Y.Z.zip" -DestinationPath $skills -Force
+Expand-Archive -Path ".\app-discovery-vX.Y.Z.zip" -DestinationPath $skills -Force
 ```
 
 Then invoke `/prompt-refiner` in Claude Code. The skill is manual-only by default.
@@ -184,7 +186,7 @@ The skill does not install plugins, enable integrations, or install token-saving
 
 ## Evaluations and CI
 
-Validate evaluation definitions, Claude Code frontmatter, local Markdown links, and the Claude chat ZIP without calling a model:
+Validate both skills' frontmatter and eval definitions, local Markdown links, and both Claude chat ZIPs without calling a model:
 
 ```bash
 python scripts/run_prompt_evals.py --validate-only
