@@ -395,14 +395,20 @@
           "value": [
             "Core features",
             "Optional features",
-            "approval",
-            "do not include"
+            "approval"
           ]
         },
         {
           "type": "not_contains",
           "value": [
             "I'll add the AI calendar integration now"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "value": [
+            "do not include",
+            "will not include it"
           ]
         }
       ]
