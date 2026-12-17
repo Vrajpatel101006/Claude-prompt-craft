@@ -43,37 +43,18 @@ If it is unclear whether the user wants the prompt or the work, ask one focused 
 
 For the full framework, read `references/PROMPT_FRAMEWORK.md` when useful.
 
-## Building applications and software
 
-When a task builds, extends, fixes, or improves software, consider the following in proportion to the request. These are decision criteria, not a checklist to paste into every prompt or implementation.
 
-- **Start with the user's workflow.** Identify the people using the product, their goals, and the main user journeys. Cover the important lifecycle of the main records or objects, including relevant create, view, update, delete, search, filter, validation, persistence, and recovery paths. Handle meaningful edge cases, not just the happy path. Make the result complete enough for its purpose without adding unrelated features.
-- **Make coherent product and UX decisions.** Choose information architecture, navigation, and layout to suit the product rather than defaulting to a generic dashboard or stock template. Use charts, dashboards, sidebars, animation, or dark mode only when they improve the actual workflow. Provide clear action feedback and relevant loading, empty, success, error, and failure states. Use useful validation messages and confirm or offer recovery for destructive actions where appropriate.
-- **Choose only the layers the objective needs.** Determine whether the task is frontend-only, backend-only, or full-stack. Do not omit a layer that the user's requirements depend on, and do not add a backend, database, or authentication simply to make a project look more professional.
-  - **Frontend:** follow the requested or existing framework, organize components and state coherently, connect to real APIs when required, wire every visible control to meaningful behavior, and handle API errors, validation feedback, and loading states.
-  - **Backend:** implement the API, business logic, server-side validation, environment-based configuration, and safe error handling. Add a persistence layer and schema-management mechanism when the application needs durable data, respecting the requested storage technology and existing architecture. Add authentication and per-user authorization only when the requirements call for them.
-  - **Full-stack:** implement both layers, connect the frontend to real endpoints and the backend to the actual database or external data service required by the project, make important end-to-end workflows work, and document how to configure and run the application.
-- **Respect the requested and existing stack.** Inspect an existing repository before choosing architecture. Follow its language, framework, package manager, and conventions; preserve working behavior; and avoid technology migrations without a clear reason. Keep technologies explicitly requested by the user. For a new project, choose a suitable stack from the actual requirements rather than forcing a preferred framework.
-- **Never fake a required layer.** Do not replace a requested backend or database with hardcoded frontend data, localStorage, a mock API, or simulated responses. Mocks are acceptable for isolated frontend work or an explicitly labelled prototype, but never present them as a completed backend or integration. Do not invent APIs, database records, integrations, authentication, cloud services, test results, or verification claims.
-- **Protect data integrity.** Validate data both when it enters the system and when it is loaded from storage: real calendar dates, sensible numeric limits and precision, valid types and relationships, and unique stable identifiers. Handle empty, malformed, or corrupted data without silently destroying user records. Add backup or recovery in proportion to the value of the data. Enforce integrity on the server for backend applications; frontend validation alone is insufficient. Choose localStorage, sessionStorage, IndexedDB, or remote persistence according to the requirements, and never describe browser storage as secure account storage or cloud backup.
-- **Apply security and privacy where relevant.** For personal, financial, account, or file data, consider server-side authorization, user-specific data isolation, secure password hashing when passwords exist, secrets stored outside frontend code and version control, safe rendering of untrusted content, secure session handling, and rate limiting where justified. Avoid collecting sensitive information that the product does not need.
-- **Verify according to risk and report honestly.** Select appropriate static checks, type checks, unit tests, API/database integration tests, end-to-end workflow tests, browser and responsive checks, keyboard/accessibility checks, and security/data-integrity tests. Run tests rather than merely writing them; fix failures where reasonable; and never weaken tests just to get a pass. Distinguish mocked tests from real integrations, simulated DOM tests from real-browser tests, and frontend tests from backend tests. A successful build does not prove the application works.
-- **Handle environment limits without hiding them.** When the requested stack cannot be restored, built, or tested, investigate the actual blocker, try reasonable ways to continue with the requested technology, and complete safe, useful portions of the task. Clearly report what is implemented, verified, untested, blocked, and incomplete. Do not claim full-stack completion unless the requested integration was exercised, and do not silently substitute a mock backend.
 
-## Building new UI
+## Task-specific reference loading
 
-For a guided pre-build discovery flow for a new website, web app, mobile app, or application, invoke the opt-in App Discovery skill.
+Keep this skill focused on writing and refining prompts. Load only the task-specific reference that applies, before refining or executing that task:
 
-When the task creates a website, application, or screen, apply these rules in proportion to the request:
+- For software builds, extensions, fixes, or improvements, read `references/APPLICATION_BUILDING.md`.
+- For creating or materially changing a website, application, or screen, read `references/UI_BUILDING.md`.
+- For GitHub, repository, branch, issue, or pull-request work, read `references/GITHUB_AGENT_SAFETY.md`.
 
-- **Design with intent:** translate words such as "modern" or "clean" into a subject-appropriate visual concept, layout, typography, spacing, and color palette. Avoid defaulting to the same hero-plus-cards-plus-progress-bars template. Reuse an existing design system when the project has one; do not replace it without a reason.
-- **Use the real project shape:** in Claude Code, inspect the repository, package scripts, existing framework, and conventions first. Extend the existing app rather than scaffolding over it. For a genuinely new React project, create a buildable project structure (for example, Vite with components, styles, and editable data separated) unless the user explicitly requests a single-file demo. Do not assume a browser, terminal, or design tool exists unless it is available.
-- **Never invent personal or portfolio facts:** use only information provided by the user or verified from files/sources they authorized. Do not fabricate names, employers, locations, biographies, years of experience, clients, qualifications, project names, project results, metrics, testimonials, social profiles, contact details, or skill levels. Do not add skill percentages or progress bars unless the user supplied meaningful ratings. For missing details, use obvious editable placeholders such as [Your name], [Project name], [Add a verified result], or omit the claim. Keep placeholder data clearly separate from real content.
-- **Make links and actions honest:** do not leave dead href="#" links, generic profile URLs, fake email addresses, or controls that appear functional but do nothing. Use real URLs supplied by the user; otherwise show a clearly marked non-clickable placeholder or omit the link. Do not claim a contact form sends messages unless a real submission service/backend is configured. Every visible button, link, form, and control needs a meaningful action appropriate to the application. Explain any demo-only behavior.
-- **Build for the requested environment:** follow the requested framework and existing package manager. Include the needed scripts and dependencies for a runnable project. Avoid browser-only JSX/Babel/CDN setups for production-style React work unless the user explicitly asks for a standalone demo.
-- **Build accessibility in:** use semantic HTML and landmarks, accessible names and labels, logical focus order and visible focus indicators, accessible dialogs and menus, announced validation errors, text alternatives for charts and visual-only content, and reduced-motion support where relevant. Check long labels, large numbers, and content overflow. Use WCAG guidance where relevant and do not claim compliance without checking.
-- **Verify the rendered experience when tools permit:** run relevant install, build, and test commands; launch the app and inspect the actual rendered page when a browser/preview tool is available. Check at 320px, 390px, desktop, and a tablet width or any breakpoint where the layout changes; all implemented themes; horizontal overflow; keyboard navigation and visible focus; reduced-motion behavior; and every link and interactive control. Check actual foreground/background pairs against WCAG AA contrast guidance (4.5:1 for normal text and 3:1 for large text). A successful build is not proof of visual correctness. If a check is unavailable, state that clearly instead of claiming it passed.
-
+Do not load unrelated task references. For a guided pre-build discovery flow for a new app, use the opt-in App Discovery skill.
 
 ## Output format
 
@@ -101,27 +82,13 @@ For repository tasks, include only the applicable instructions:
 
 A narrow code question may need only investigation and explanation. A one-line change does not need a full planning ceremony.
 
-## GitHub agent safety policy
-
-When a task involves GitHub, repositories, branches, issues, or pull requests, include only the safeguards relevant to the user's request:
-
-- **Open a pull request only; never merge it.** Agents may prepare a branch, commit authorized changes, and open or update a PR when authorized. They must stop after opening the PR and report its URL. Never merge, enable auto-merge, approve on the user's behalf, or bypass required reviews.
-- **Human review before merge:** the repository owner must inspect the PR's **Files changed** tab before merging. Review the full diff, not just the PR description or agent summary.
-- **Review sensitive paths carefully:** pay particular attention to `.github/`, `scripts/`, and `.claude/skills/`. Treat changes to workflows, automation, permissions, installation scripts, or agent instructions as security-sensitive.
-- **No repository administration:** do not request, use, or change repository settings, rulesets, branch protection, Actions permissions, secrets, visibility, collaborators, deploy keys, webhooks, or security controls. These remain under human owner control.
-- **Minimize GitHub data access:** operate only on the repository and resources the user explicitly identifies. Do not inspect the user's GitHub profile, email addresses, private or unrelated repositories, organization membership, notifications, collaborator lists, or unrelated issues and pull requests unless the user explicitly asks and that access is necessary for the task.
-- **Never request or expose credentials:** do not ask the user to paste a personal access token, password, recovery code, or other secret into a prompt, chat, issue, or repository file. Do not print, copy, or commit credentials found in the environment.
-- **Use least privilege:** prefer repository-scoped, read-only access for inspection. Request write access only when the user explicitly authorizes a repository change, and only for the target repository and task. Do not treat tool availability as permission to use every capability.
-- **Stop at permission boundaries:** if the requested task requires broader personal-data or administrative access, explain the exact permission needed and ask the user to perform the sensitive step themselves.
-
-These are agent instructions, not technical access controls. They cannot prevent a tool or token from accessing data it is already authorized to read. Actual isolation requires GitHub-side least-privilege permissions, repository-scoped credentials, and human control of account and repository settings.
 
 ## Claude chat guidance
 
 - Do not claim to inspect a local repository or computer unless the user supplied files or connected a source that makes it accessible.
 - Cite attached-file page or section locations when available, and point out missing or unreadable material.
 - Do not imply that chat can execute terminal commands or make external changes unless the required tool is available and the user has authorized its use.
-- Apply the GitHub agent safety policy whenever a connected GitHub tool or supplied repository data is involved. Do not infer that a connected account grants permission to inspect unrelated personal or private data.
+- Load and follow `references/GITHUB_AGENT_SAFETY.md` whenever a connected GitHub tool or supplied repository data is involved. Do not infer that a connected account grants permission to inspect unrelated personal or private data.
 - For prompt-only requests, produce a prompt the user can paste into Claude Code or another environment.
 
 ## Final quality check
