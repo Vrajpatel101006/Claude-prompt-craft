@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS = {
     "prompt-refiner": {
         "directory": ROOT / ".claude" / "skills" / "prompt-refiner",
-        "required": {"SKILL.md", "references/PROMPT_FRAMEWORK.md"},
+        "required": {\n            "SKILL.md",\n            "references/PROMPT_FRAMEWORK.md",\n            "references/APPLICATION_BUILDING.md",\n            "references/UI_BUILDING.md",\n            "references/GITHUB_AGENT_SAFETY.md",\n        },
     },
     "app-discovery": {
         "directory": ROOT / ".claude" / "skills" / "app-discovery",
