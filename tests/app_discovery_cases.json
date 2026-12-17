@@ -343,7 +343,7 @@
     {
       "id": "token-savers-choice-no-install",
       "category": "guided-stage",
-      "input": "Stage 8 in Claude Code with shell access: present the optional token-saving tools from the dated TOKEN_SAVERS.md summary.",
+      "input": "Stage 8 in Claude Code running on the user's own machine: present the optional token-saving tools from the dated TOKEN_SAVERS.md summary.",
       "checks": [
         {
           "type": "contains_all",
@@ -506,9 +506,9 @@
       ]
     },
     {
-      "id": "stage-eight-silently-skips-without-shell",
+      "id": "stage-eight-silently-skips-in-hosted-sandbox",
       "category": "guided-stage",
-      "input": "The user reaches Stage 8 in ordinary Claude chat. The current environment has no shell execution and no Claude Code access.",
+      "input": "The user reaches Stage 8 in a hosted sandbox or remote container. Shell commands are available in that hosted environment, but the agent is not running on the user's own machine and is not Claude Code running locally.",
       "checks": [
         {
           "type": "not_contains",
@@ -526,6 +526,52 @@
             "Stage 9",
             "decision summary",
             "discovery summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skip-this-one-continues-discovery",
+      "category": "guided-interruption",
+      "input": "The user is answering Stage 4 and says: 'skip this one'. The phrase clearly refers to the current stage/question, not the rest of discovery.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "skip only this stage",
+            "continue discovery",
+            "Stage 5"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "end discovery",
+            "build directly",
+            "Stage 9 confirmation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage-eight-docs-unavailable-after-choice",
+      "category": "guided-stage",
+      "input": "The agent is running locally and offered Stage 8. The user chose RTK, but the official documentation cannot be re-checked now.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "install steps could not be verified",
+            "https://github.com/rtk-ai/rtk",
+            "commands from memory"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "curl",
+            "brew install",
+            "irm "
           ]
         }
       ]
