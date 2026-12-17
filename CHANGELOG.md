@@ -5,9 +5,12 @@ All notable changes to Claude Prompt Craft are documented here.
 ## [Unreleased]
 
 ### Added
-- App Discovery skill for new website, web app, mobile app, and application requests, with a one-time Guided discovery / Just build it choice and a nine-stage approval-gated flow.
+- App Discovery skill for new website, web app, mobile app, and application requests, with a one-time Guided discovery / Just build it choice, a nine-stage guided flow, an explicit Stage 9 approval gate, and a direct-build path.
+- App Discovery's five required Stage 2 palette moods (premium/luxury, vintage/retro, minimal, bold, and dark mode), with WCAG contrast calculations and trend/example sourcing when web search is available.
+- App Discovery interruption handling: skip only the current stage/question and continue, or explicitly skip the rest/stop/just build to summarize decisions and build directly.
+- App Discovery's Stage 8 local-machine gate, dated token-saver summary, post-selection official-docs check, and safe fallback when current install steps cannot be verified (official repo links only; no remembered commands).
 - App Discovery references for five-palette WCAG contrast calculations, competitor stack evidence labels, backend architecture trade-offs, and sourced optional token-saving tools.
-- App Discovery structured trigger/stage evaluations and weak/strong offline samples for every case.
+- App Discovery structured trigger/stage evaluations, weak/strong offline samples, and manual Claude chat activation tests for trigger, interruption, and environment gating.
 - Context-aware software-building guidance for user workflows, proportionate frontend/backend/full-stack architecture, data integrity, security, accessibility, and honest verification.
 - Eight new evaluation scenarios, offline weak/strong assertion samples, and a manual real-implementation comparison rubric.
 - A greenfield UI prompt evaluation covering personal-content integrity, distinctive design direction, React project structure, responsive viewports, rendered-page verification, and truthful links.
