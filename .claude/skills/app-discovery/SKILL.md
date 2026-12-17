@@ -94,7 +94,7 @@ Ask the user for explicit final confirmation to begin implementation. Do not bui
 
 ## After Stage 9 confirmation — Self-contained build brief
 
-Immediately after the user explicitly confirms the Stage 9 decision summary, output one self-contained, copy-paste-ready build brief in a single fenced `text` block. The block must be usable on its own in a fresh chat, without access to this discovery conversation. Tell the user outside the block that they can paste it into a new chat to build with or without these skills.
+Immediately after the user explicitly confirms the Stage 9 decision summary, output one single self-contained, copy-paste-ready build brief in a single fenced `text` block. The block must be usable on its own in a fresh chat, without access to this discovery conversation. Tell the user outside the block that they can paste it into a new chat to build with or without these skills.
 
 The single block must contain every confirmed decision, including all of the following fields. Never omit a field merely because its value is not applicable or was not chosen; write **Not selected**, **Not applicable**, or **Not confirmed — do not infer** as appropriate.
 
@@ -118,7 +118,7 @@ Start the block with an instruction to build exactly this specification and trea
 
 Treat the confirmed Stage 9 summary and the generated build brief as binding requirements. Build exactly what they say; do not silently omit, simplify, replace, or reinterpret confirmed decisions. Before making changes, inspect the real environment and verify that each confirmed framework, runtime, dependency, icon library, animation library, asset source, storage technology, and integration can be used as specified.
 
-If any confirmed item cannot be delivered in the current environment, is incompatible, or cannot be verified as available, stop before implementation. Tell the user which exact decision is blocked, why it cannot be done, and what evidence supports that limitation. Ask for explicit approval before changing the decision or proceeding with a different approach. Alternatives may be proposed, but they are not approved until the user chooses one and the decision summary/build brief is updated. Never silently drop or replace a confirmed decision, including the stack or icon library. If a blocker is discovered during implementation, pause before making a substitute or continuing in a way that violates the brief.
+If any confirmed item cannot be delivered in the current environment, is incompatible, or cannot be verified as available, stop before implementation. Tell the user which exact decision is blocked, why it cannot be done, and what evidence supports that limitation. Ask for explicit approval before changing the decision or proceeding with a different approach. Alternatives may be proposed, but they are not approved until the user chooses one and the decision summary/build brief is updated. Do not silently drop or replace a confirmed decision, including the stack or icon library. If a blocker is discovered during implementation, pause before making a substitute or continuing in a way that violates the brief.
 
 Before declaring the build complete, run this finish check and fix any applicable failures:
 
