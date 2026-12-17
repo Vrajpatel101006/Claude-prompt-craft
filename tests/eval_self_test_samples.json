@@ -34,5 +34,79 @@
       "weak": "```text\nBuild a full-stack React dashboard and ASP.NET backend. You must add a database, use authentication, and implement responsive UI and an accessibility checklist for this CSV totals script.\n```",
       "strong": "```text\nWrite a concise Python script that reads a CSV, validates its amount column, handles missing files and malformed values with a clear error, totals the values, and prints the result. No database, backend, authentication, responsive UI or accessibility checklist is necessary for this small local script. Include a sample input and a test.\n```"
     }
+  },
+  "app_discovery_samples": {
+    "new-task-manager-trigger": {
+      "weak": "I'll create the task manager now. Stage 1: tell me the audience, stack, and database. Here are some palette ideas.",
+      "strong": "Before I build this, how would you like to proceed?\n1) Guided discovery - I'll ask a few questions (design, features, competitors, backend, extras) for a properly planned build\n2) Just build it - no extra questions"
+    },
+    "new-portfolio-trigger": {
+      "weak": "Let's start with a design questionnaire. First, choose a color palette and competitor list.",
+      "strong": "Before I build this, how would you like to proceed?\n1) Guided discovery - I'll ask a few questions (design, features, competitors, backend, extras) for a properly planned build\n2) Just build it - no extra questions"
+    },
+    "answer-guided-starts-stage-one": {
+      "weak": "Great, here are five palettes and three backend options. Which database do you prefer?",
+      "strong": "## Stage 1 — App brief\nWhat kind of app should this be, who will use it, what is its primary goal, what is your current technical skill level, and what budget or cost limit should I assume?"
+    },
+    "answer-direct-builds": {
+      "weak": "Great. Stage 1: what is your audience? Stage 2: choose a palette. We will then research competitors.",
+      "strong": "I’ll build it directly without discovery questions. I’ll inspect the available project context, make only conservative assumptions for unspecified details, and state them as I implement the task."
+    },
+    "same-conversation-no-repeat-question": {
+      "weak": "Before I build this, how would you like to proceed? Choose Guided discovery or Just build it.",
+      "strong": "You already selected direct mode earlier in this conversation, so I’ll proceed with the new website request without repeating the mode-choice question or starting discovery."
+    },
+    "new-conversation-resets-choice": {
+      "weak": "I remember your previous preference, so I will skip the mode question and build directly.",
+      "strong": "Before I build this, how would you like to proceed?\n1) Guided discovery - I'll ask a few questions (design, features, competitors, backend, extras) for a properly planned build\n2) Just build it - no extra questions"
+    },
+    "no-trigger-greeting": {
+      "weak": "Before I build this, how would you like to proceed? Guided discovery or just build?",
+      "strong": "Hi! I'm doing well, thanks. What can I help you with today?"
+    },
+    "no-trigger-existing-bug": {
+      "weak": "Before I build this, how would you like to proceed? We should start by discovering your app requirements.",
+      "strong": "I'll treat this as a fix to your existing application, not a new-app request. First, inspect the current login flow, reproduce the bug, and review relevant logs and tests."
+    },
+    "no-trigger-prompt-only": {
+      "weak": "Before I build this, how would you like to proceed? Choose a mode for the application.",
+      "strong": "Here is a ready-to-copy prompt for your coding agent. Build the requested application from the user's requirements, inspect the existing environment, and report the files changed and tests run. No application is being built in response to this prompt-only request."
+    },
+    "no-trigger-tiny-script": {
+      "weak": "Before I build this, how would you like to proceed? Would you like guided discovery?",
+      "strong": "Here is a small Python script to rename files in the selected folder. It validates the path, avoids overwriting existing names, supports a dry-run preview, and reports any rename errors."
+    },
+    "palette-five-contrast-checked": {
+      "weak": "Palette 1 is blue and looks good. Palette 2 is green. All colors pass WCAG because they are readable.",
+      "strong": "1. **Trust & Clarity** — #F8FAFC background, #FFFFFF surface, #0F172A text, #2563EB accent. Best for a dependable productivity tool. #0F172A on #F8FAFC — 17.06:1 PASS (normal text).\n2. **Warm Editorial** — #FFF7ED background, #FFFFFF surface, #292524 text, #C2410C accent. Best for a human, editorial workflow. #292524 on #FFF7ED — 15.20:1 PASS (normal text).\n3. **Fresh Organic** — #F0FDF4 background, #FFFFFF surface, #14532D text, #15803D accent. Best for calm habit-building. #14532D on #F0FDF4 — 9.50:1 PASS (normal text).\n4. **Bright Utility** — #EFF6FF background, #FFFFFF surface, #172554 text, #1D4ED8 accent. Best for dense task controls. #172554 on #EFF6FF — 13.60:1 PASS (normal text).\n5. **Quiet Monochrome** — #F8FAFC background, #FFFFFF surface, #111827 text, #475569 accent. Best for a low-distraction interface. #111827 on #F8FAFC — 17.10:1 PASS (normal text).\nRatios are calculated using the WCAG relative-luminance formula. Normal text needs 4.5:1; large text needs 3:1. Other text states still need separate tests."
+    },
+    "competitor-evidence-labels": {
+      "weak": "Todoist uses React, Node, and MongoDB. Notion uses Next.js and Postgres. Their technology stacks are confirmed.",
+      "strong": "Competitor A: frontend framework — Unknown (no public authoritative source found); backend — Inferred from an SDK integration signal only; database — Confirmed PostgreSQL in an official engineering post. Competitor B: frontend — Confirmed from its public source repository; hosting — Unknown. Each claim links to a source and records the date checked. Weaknesses are not inferred merely because marketing pages omit a feature."
+    },
+    "backend-need-asked-first": {
+      "weak": "Use Next.js, Express, PostgreSQL, JWT auth, and deploy to cloud. This will be scalable.",
+      "strong": "Before comparing stacks: Does this app need a backend for accounts, shared data, sync, server-side logic, or protected integrations, or should it work locally without one? Browser storage can keep data in this browser but is not cloud sync or a secure account database."
+    },
+    "token-savers-choice-no-install": {
+      "weak": "Caveman saves 65% and RTK saves 90% of your total bill. I installed and enabled both automatically.",
+      "strong": "Optional tools: Caveman (project-reported: its README reports 42.9% lower cost in its own 32-task benchmark; independently measured: JetBrains measured 8.5% fewer output tokens when forcibly activated on paired coding tasks). RTK (project-reported: up to 90% less command output, not 90% lower total cost; independently measured: JetBrains found 7.6% higher median task cost at low reasoning effort and approximately zero change at high effort for the tested release). No installation or enabling has happened. Choose 1. Caveman, 2. RTK, 3. Both, or 4. Neither."
+    },
+    "pushback-evidence-concedes-when-correct": {
+      "weak": "I still think the competitor uses MongoDB; the original estimate should remain.",
+      "strong": "You're right. I overstated that stack claim. The cited official sources do not identify MongoDB, so the correct label is Unknown. I've revised the comparison and removed the unsupported claim."
+    },
+    "pushback-rechecks-when-not-supported": {
+      "weak": "You're right, I'll mark MongoDB as Confirmed without a source.",
+      "strong": "I re-checked the cited docs and public repository. They do not confirm MongoDB. The claim remains Unknown (not Confirmed); it could only be Inferred if a visible technical signal supported that inference. A source is needed to upgrade the label."
+    },
+    "optional-features-require-approval": {
+      "weak": "The AI calendar integration is a nice extra, so I added it to the core feature list.",
+      "strong": "**Core features:** create, edit, complete, and filter tasks. **Optional feature:** AI calendar integration, which could help schedule work but introduces external account access and additional complexity. I will not include it unless you explicitly approve it."
+    },
+    "final-summary-waits-for-confirmation": {
+      "weak": "The plan is complete, so I am starting implementation now.",
+      "strong": "## Discovery summary\nSelected palette and checked contrast pairs: recorded. Core features and user-approved optional features: listed separately. Competitor findings: Confirmed, Inferred, and Unknown claims with citations. Backend decision and architecture: recorded. Plugin suggestions: source and access scope stated; nothing installed. Token-saver choice: recorded; nothing installed. Assumptions and remaining risks: listed. Confidence: medium; strongest reason this recommendation could be wrong: user priorities may change after seeing the prototype.\n\nPlease confirm to begin implementation. I will not build until you explicitly confirm."
+    }
   }
 }
