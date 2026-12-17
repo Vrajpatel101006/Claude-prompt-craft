@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CASES_FILE = ROOT / "tests" / "prompt_refiner_cases.json"
 SAMPLES_FILE = ROOT / "tests" / "eval_self_test_samples.json"
 SKILL_FILE = ROOT / ".claude" / "skills" / "prompt-refiner" / "SKILL.md"
+APP_CASES_FILE = ROOT / "tests" / "app_discovery_cases.json"
+APP_SKILL_FILE = ROOT / ".claude" / "skills" / "app-discovery" / "SKILL.md"
 VALID_CHECKS = {"contains_any", "contains_all", "not_contains", "max_words", "regex", "not_regex", "at_least_n_groups", "max_matches"}
 VALID_INVOCATIONS = {"prompt_only", "raw"}
 
