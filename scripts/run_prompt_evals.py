@@ -241,10 +241,16 @@ def validate_app_discovery_frontmatter() -> list[str]:
             raise ValueError(f"Message 2 is missing a required proposal section: {phrase!r}.")
     if message_two.count("[Recommended]") != 1:
         raise ValueError("Message 2 must mark exactly one recommended palette.")
+    if source.count("Token savers (optional):") != 1:
+        raise ValueError("The token-saver block must appear exactly once, in Message 1.")
+    if re.search(r"(?im)^## Stage\\s+\\d+", source):
+        raise ValueError("App Discovery must not retain a staged multi-turn flow.")
     if message_two.count("{palette name}") < 2 or 'Reply "more"' not in message_two:
         raise ValueError("Message 2 must present three palettes and offer the remaining moods via 'more'.")
     if "{up to five}" not in message_two:
         raise ValueError("Message 2 must limit optional extras to five.")
+    if "Alternative:" not in message_two or "two concise lines" not in source:
+        raise ValueError("Message 2 must provide a recommended backend option and one alternative, two concise lines each.")
     if "Confirmed/Inferred/Unknown" not in message_two or "at most five lines" not in message_two:
         raise ValueError("Message 2 competitor research must use five lines or fewer and evidence labels.")
 
