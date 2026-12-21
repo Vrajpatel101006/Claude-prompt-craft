@@ -231,8 +231,18 @@ def main() -> int:
         print(f"| {label} | {before_total:,} | {after_total:,} | {change:.1%} |")
         print(f"  Before breakdown: {before}")
         print(f"  After breakdown:  {after}")
-    print(f"PASS: path (b) guided/no-research reduction is {reduction:.1%} (required: at least 50%)." if reduction >= 0.5 else f"FAIL: path (b) reduction is {reduction:.1%}; at least 50% is required.")
-    if reduction < 0.5:
+    failed_paths: list[str] = []
+    for index, (label, before, after) in enumerate(results):
+        if index >= 4:
+            continue  # Path (e) is informational, not part of the 50% gate.
+        before_total = sum(before.values())
+        after_total = sum(after.values())
+        reduction = 0.0 if not before_total else 1 - after_total / before_total
+        verdict = "PASS" if reduction >= 0.5 else "FAIL"
+        print(f"{verdict}: {label} reduction is {reduction:.1%} (required: at least 50%).")
+        if reduction < 0.5:
+            failed_paths.append(label)
+    if failed_paths:
         return 1
     print("PASS: App Discovery word limits, both descriptions, message templates, and all reference caps are within limits.")
     return 0
