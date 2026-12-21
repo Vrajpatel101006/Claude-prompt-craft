@@ -38,7 +38,7 @@
   "app_discovery_samples": {
     "message-one-fixed-template": {
       "weak": "Before I build this, tell me everything about your product, design, database, competitors, and features.",
-      "strong": "Reply 'build' to skip planning, or answer these quickly. 1) App type/platform: web app (Recommended). 2) Audience: university students. 3) Goal: track assignments. 4) Skill level + budget: beginner, low budget. 5) Use: personal."
+      "strong": "Reply 'build' to skip planning, or answer these quickly. 1) App type/platform: web app (Recommended). 2) Audience: university students. 3) Goal: track assignments. 4) Skill level + budget: beginner, low budget. 5) Use: real users/customers or personal; personal."
     },
     "message-two-fixed-proposal": {
       "weak": "I suggest a nice interface. What backend, palette, features, logo, and competitors do you want? Here are several pages of options.",
@@ -50,7 +50,7 @@
     },
     "ok-path-two-messages": {
       "weak": "After the user says ok, send a third confirmation summary before building.",
-      "strong": "The normal path uses two assistant messages: Message 1 asks the brief and Message 2 gives the proposal. The user's ok accepts it; build immediately, with no third confirmation."
+      "strong": "The normal path uses two assistant messages: Message 1 asks the brief and Message 2 gives the proposal. The user's ok accepts it; build immediately, without a separate confirmation response."
     },
     "numbered-edit-builds-without-confirmation": {
       "weak": "A numbered edit requires another confirmation list ending in ok?.",
@@ -62,7 +62,7 @@
     },
     "second-edit-confirmation-capped": {
       "weak": "Continue showing confirmation lists for every edit, with no limit.",
-      "strong": "If the user edits again after the first free-text confirmation, show the revised list once more. Confirmation lists are capped at two in total; after the second, apply only clear edits and never guess about ambiguity. ok?"
+      "strong": "If the user edits again after the first free-text confirmation, show the revised list once more. There are at most two confirmation lists in total; after the second, apply only clear edits and never guess about ambiguity. ok?"
     },
     "skip-this-versus-stop": {
       "weak": "'Skip this' ends discovery and builds immediately.",
@@ -70,7 +70,7 @@
     },
     "competitor-research-is-conditional": {
       "weak": "Always research competitors and claim their technology stacks even for personal projects.",
-      "strong": "Research competitors only when the app is for real users/customers or the user asks. Label claims Confirmed, Inferred, or Unknown; otherwise omit the research."
+      "strong": "Research competitors only when the app is for real users/customers or when requested. Label claims Confirmed, Inferred, or Unknown; otherwise omit the research."
     },
     "backend-reference-is-lazy": {
       "weak": "Read the backend reference before every app proposal, regardless of need.",
