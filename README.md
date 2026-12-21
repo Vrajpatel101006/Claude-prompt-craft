@@ -44,7 +44,7 @@ Once you invoke the skill, it refines your request and then does the task in the
 | [Video inspirations](docs/VIDEO_NOTES.md) | Independent high-level lessons from the source talk. |
 | [Prompt Refiner skill](.claude/skills/prompt-refiner/SKILL.md) | Manual-only prompt refinement skill. |
 | [App Discovery skill](.claude/skills/app-discovery/SKILL.md) | Compact two-message new-app discovery, direct build, conditional research, and build-quality checks. |
-| [App Discovery references](.claude/skills/app-discovery/references/) | Palette contrast, competitor research, backend architecture, and token-saver facts. |
+| [App Discovery references](.claude/skills/app-discovery/references/) | Palette contrast, competitor research, and backend architecture resources. |
 | [Skill framework](.claude/skills/prompt-refiner/references/PROMPT_FRAMEWORK.md) | Detailed task patterns and quality guardrails. |
 | [Invocation settings](docs/MAKE_PROMPT_REFINER_DEFAULT.md) | How opt-in behavior differs across Claude surfaces. |
 | [Claude chat smoke tests](tests/CLAUDE_CHAT_SMOKE_TESTS.md) | Manual activation and compatibility checks. |
