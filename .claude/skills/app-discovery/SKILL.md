@@ -47,6 +47,36 @@ Reply "ok" to build, or edit by number.
 ## Replies and limits
 
 - "build" skips; "ok" accepts and builds.
+- Numbered edits apply directly; start build reply "Building with: ..."; no confirmation.
+- Free-text/ambiguous edits: at most eight lines ending "ok?". Show one revised list after another edit; never show more than two edit-confirmation lists. After the second, apply clear edits only; stop rather than guess. "ok" builds.
+- "skip this" skips only that item; "skip the rest", "stop", or "just build it" ends planning and builds without a summary.
+- Normal "ok" and numbered-edit paths use at most two assistant messages; free-text edits may use three; "info" is excluded. No restating, extra questions, or filler; use compact lines, one-line reasons, and web only when needed.
+- On pushback, re-check evidence, correct errors, state uncertainty; do not dig in or concede inaccurately.
+
+## Build contract
+
+- Honor confirmed decisions; no silent omission or replacement.
+- Explain blockers before building; get approval before any change.
+- Use readable localized dates; distinct empty states and next actions per view.
+- Flag overdue incomplete records; preserve focus after actions.
+- Never overwrite unreadable data without preserving the original and verifying a backup.
+- Respect reduced motion; label every input visibly and programmatically.
+- State local/remote/synced/backup storage accurately.
+- Final report: at most three lines; distinguish implemented from verified.Fill once; max 250 words; no extra text. Offer three fitted palettes (name/mood/use, 3–4 hex); mark one recommended. Read palette ref only when proposing; silently check chosen contrast and report PASS/FAIL. "more" reveals remaining moods. Core: one line; up to five numbered optional extras with one-line reasons. Decide backend need first; read backend ref only if needed; recommend one option plus alternative, two lines each. Include animation, icons, imagery, logo. Research only for real customers or on request; read competitor ref only then; table max five lines labelled Confirmed/Inferred/Unknown. Plugin: one line only if search finds a match. Read each reference once; never re-read SKILL.md or a reference already read.
+
+<!-- MESSAGE_2_TEMPLATE_START -->
+**Look** — 1) [Recommended] {palette name}: {mood}; best for {use}; BG {#HEX}, surface {#HEX}, text {#HEX}, accent {#HEX}; contrast {PASS/FAIL}. 2) {palette name}: {mood}; best for {use}; {four hex codes}. 3) {palette name}: {mood}; best for {use}; {four hex codes}. Reply "more" for other moods.
+**Core:** {features in one line}.
+**Optional:** 1) {extra — reason} 2) {extra — reason} {up to five}.
+**Backend:** {needed/not needed and why}. Recommended: {option — two concise lines}. Alternative: {option — two concise lines}.
+**Creative:** {animation level}; {icon set}; {image source}; {logo direction}.
+**Competitors:** {omit unless needed; otherwise a table of at most five lines with Confirmed/Inferred/Unknown labels}.
+Reply "ok" to build, or edit by number.
+<!-- MESSAGE_2_TEMPLATE_END -->
+
+## Replies and limits
+
+- "build" skips; "ok" accepts and builds.
 - Numbered edits apply directly; start the build reply "Building with: ..."; no confirmation.
 - Free-text/ambiguous edits: list at most eight lines ending "ok?". Show one revised list after another edit; never show more than two edit-confirmation lists. After the second, apply clear edits only; stop rather than guess. "ok" builds.
 - "skip this" skips only that item; "skip the rest", "stop", or "just build it" ends planning and builds without a summary.
