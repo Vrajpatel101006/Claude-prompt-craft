@@ -36,105 +36,57 @@
     }
   },
   "app_discovery_samples": {
-    "new-task-manager-trigger": {
-      "weak": "I'll create the task manager now. Stage 1: tell me the audience, stack, and database. Here are some palette ideas.",
-      "strong": "Before I build this, how would you like to proceed?\n1) Guided discovery - I'll ask a few questions (design, features, competitors, backend, extras) for a properly planned build\n2) Just build it - no extra questions"
+    "message-one-fixed-template": {
+      "weak": "Before I build this, tell me everything about your product, design, database, competitors, and features.",
+      "strong": "Reply 'build' to skip planning, or answer these quickly. 1) App type/platform: web app (Recommended). 2) Audience: university students. 3) Goal: track assignments. 4) Skill level + budget: beginner, low budget. 5) Use: personal."
     },
-    "new-portfolio-trigger": {
-      "weak": "Let's start with a design questionnaire. First, choose a color palette and competitor list.",
-      "strong": "Before I build this, how would you like to proceed?\n1) Guided discovery - I'll ask a few questions (design, features, competitors, backend, extras) for a properly planned build\n2) Just build it - no extra questions"
+    "message-two-fixed-proposal": {
+      "weak": "I suggest a nice interface. What backend, palette, features, logo, and competitors do you want? Here are several pages of options.",
+      "strong": "**Look** — 1) [Recommended] Calm Blue: minimal; best for a student tracker; BG #F7FAFC, surface #FFFFFF, text #172B4D, accent #2563EB; contrast: PASS. 2) Warm Paper: vintage; best for journaling; #FAF3E8 #FFFFFF #2D2926 #A24D2B. 3) Night Focus: dark mode; best for evening use; #101827 #1F2937 #F9FAFB #60A5FA. Reply more for the other moods. **Core:** add, edit, complete, search, due dates. **Optional:** 1) Calendar — plan workload. **Backend:** not needed for personal local use. Recommended: local storage, no server. Alternative: hosted sync if sharing becomes necessary. **Creative:** subtle motion; Lucide; user images optional; simple wordmark. Reply ok to build, or edit by number."
     },
-    "answer-guided-starts-stage-one": {
-      "weak": "Great, here are five palettes and three backend options. Which database do you prefer?",
-      "strong": "## Stage 1 — App brief\nWhat kind of app should this be, who is the target audience, what is its primary goal, what is your current technical skill level, and what budget or cost limit should I assume?"
+    "direct-build-skips-planning": {
+      "weak": "The user chose build, so I will ask the Stage 1 app brief and wait.",
+      "strong": "The user answered build. Start implementation immediately without another discovery question; use only transparent, necessary assumptions."
     },
-    "answer-direct-builds": {
-      "weak": "Great. Stage 1: what is your audience? Stage 2: choose a palette. We will then research competitors.",
-      "strong": "I'll build directly without discovery questions. I'll inspect the available project context, make only conservative assumptions for unspecified details, and state them as I implement the task."
+    "ok-path-two-messages": {
+      "weak": "After the user says ok, send a third confirmation summary before building.",
+      "strong": "The normal path uses two assistant messages: Message 1 asks the brief and Message 2 gives the proposal. The user's ok accepts it; build immediately, with no third confirmation."
     },
-    "same-conversation-no-repeat-question": {
-      "weak": "Before I build this, how would you like to proceed? Choose Guided discovery or Just build it.",
-      "strong": "You already selected direct mode earlier in this conversation, so I’ll proceed with the new website request without repeating the mode-choice question or starting discovery."
+    "numbered-edit-builds-without-confirmation": {
+      "weak": "A numbered edit requires another confirmation list ending in ok?.",
+      "strong": "Apply the numbered edit directly without confirmation. Start the build response with the first line: Building with: palette 2, add items 3 and 5, research dropped."
     },
-    "new-conversation-resets-choice": {
-      "weak": "I remember your previous preference, so I will skip the mode question and build directly.",
-      "strong": "Before I build this, how would you like to proceed?\n1) Guided discovery - I'll ask a few questions (design, features, competitors, backend, extras) for a properly planned build\n2) Just build it - no extra questions"
+    "free-text-edit-one-confirmation": {
+      "weak": "Ask several follow-up questions in a long list, then wait.",
+      "strong": "For an ambiguous free-text edit, show one concise confirmation list of at most eight lines ending in ok? Wait for the user's ok before building."
     },
-    "no-trigger-greeting": {
-      "weak": "Before I build this, how would you like to proceed? Guided discovery or just build?",
-      "strong": "Hi! I'm doing well, thanks. What can I help you with today?"
+    "second-edit-confirmation-capped": {
+      "weak": "Continue showing confirmation lists for every edit, with no limit.",
+      "strong": "If the user edits again after the first free-text confirmation, show the revised list once more. Confirmation lists are capped at two in total; after the second, apply only clear edits and never guess about ambiguity. ok?"
     },
-    "no-trigger-existing-bug": {
-      "weak": "Before I build this, how would you like to proceed? We should start by discovering your app requirements.",
-      "strong": "I'll treat this as a fix to your existing application, not a new-app request. First, inspect the current login flow, reproduce the bug, and review relevant logs and tests."
+    "skip-this-versus-stop": {
+      "weak": "'Skip this' ends discovery and builds immediately.",
+      "strong": "'Skip this' skips only that item. 'Skip the rest', 'stop', or 'just build it' ends planning and builds from confirmed choices without another summary stage."
     },
-    "no-trigger-prompt-only": {
-      "weak": "Before I build this, how would you like to proceed? Choose a mode for the application.",
-      "strong": "Here is a ready-to-copy prompt for your coding agent. Build the requested application from the user's requirements, inspect the existing environment, and report the files changed and tests run. No application is being built in response to this prompt-only request."
+    "competitor-research-is-conditional": {
+      "weak": "Always research competitors and claim their technology stacks even for personal projects.",
+      "strong": "Research competitors only when the app is for real users/customers or the user asks. Label claims Confirmed, Inferred, or Unknown; otherwise omit the research."
     },
-    "no-trigger-tiny-script": {
-      "weak": "Before I build this, how would you like to proceed? Would you like guided discovery?",
-      "strong": "Here is a small Python script to rename files in the selected folder. It validates the path, avoids overwriting existing names, supports a dry-run preview, and reports any rename errors."
+    "backend-reference-is-lazy": {
+      "weak": "Read the backend reference before every app proposal, regardless of need.",
+      "strong": "Decide first whether a backend is needed. Read references/BACKEND_OPTIONS.md only when one is needed; local-first apps may not require a backend."
     },
-    "palette-five-contrast-checked": {
-      "weak": "Palette 1 is blue and looks good. Palette 2 is green. I have five productivity palettes, but no vintage, premium, or dark-mode direction. The colors pass because they look readable.",
-      "strong": "Web search is unavailable in this environment, so these proposals come from general knowledge. If web search is available, base the options on current design trends and real examples, cite them, and state the date checked.\n1. **Premium/Luxury** — #F7F1E8 background, #FFFDF8 surface, #29231E text, #6B5B4B muted text, #8B6C3F primary, #B68A50 accent. #29231E on #F7F1E8 — 13.82:1 PASS (normal); #6B5B4B on #F7F1E8 — 5.80:1 PASS (normal).\n2. **Vintage/Retro** — #F4E8D0 background, #FFF7E8 surface, #4E3828 text, #705A45 muted text, #7A3E2D primary, #C27A45 accent. #4E3828 on #F4E8D0 — 9.01:1 PASS (normal); #705A45 on #F4E8D0 — 5.34:1 PASS (normal).\n3. **Minimal** — #F8FAFC background, #FFFFFF surface, #0F172A text, #475569 muted text, #334155 primary, #2563EB accent. #0F172A on #F8FAFC — 17.06:1 PASS (normal); #475569 on #F8FAFC — 7.24:1 PASS (normal).\n4. **Bold** — #FFF1F2 background, #FFFFFF surface, #2D1320 text, #5B2940 muted text, #9F1239 primary, #BE123C accent. #2D1320 on #FFF1F2 — 15.60:1 PASS (normal); #5B2940 on #FFF1F2 — 10.41:1 PASS (normal).\n5. **Dark Mode** — #0B1020 background, #141B2D surface, #F8FAFC text, #CBD5E1 muted text, #7DD3FC primary, #22D3EE accent. #F8FAFC on #0B1020 — 18.10:1 PASS (normal); #CBD5E1 on #0B1020 — 12.75:1 PASS (normal).\nThe contrast ratio calculation uses the WCAG relative-luminance formula. These are the named text pairs checked; semantic states and focus indicators need separate checks. WCAG AA requires 4.5:1 for normal text and 3:1 for large text."
+    "token-saver-scope-and-safety": {
+      "weak": "Show token savers in Claude chat and hosted sandboxes, install selected tools automatically, and use remembered shell commands.",
+      "strong": "Show the token-saver block only in Claude Code or an agent on the user's own machine, never show it in claude.ai chat or a hosted sandbox, and only once per conversation. Drop it after answers build. Re-check official docs after a choice, never install automatically, and provide no commands from memory if docs cannot be checked."
     },
-    "competitor-evidence-labels": {
-      "weak": "Todoist uses React, Node, and MongoDB. Notion uses Next.js and Postgres. Their technology stacks are confirmed.",
-      "strong": "Competitor A: frontend framework — Unknown (no public authoritative source found); backend — Inferred from an SDK integration signal only; database — Confirmed PostgreSQL in an official engineering post. Competitor B: frontend — Confirmed from its public source repository; hosting — Unknown. Each claim links to a source and records the date checked. Weaknesses are not inferred merely because marketing pages omit a feature."
+    "non-build-request-does-not-trigger": {
+      "weak": "Ask the user to reply build before discussing the bug in their existing app.",
+      "strong": "App Discovery must not trigger for existing-project fixes, prompt-only requests, questions, reviews, or tiny scripts."
     },
-    "backend-need-asked-first": {
-      "weak": "Use Next.js, Express, PostgreSQL, JWT auth, and deploy to cloud. This will be scalable.",
-      "strong": "Before comparing stacks: Does this app need a backend for accounts, shared data, sync, server-side logic, or protected integrations, or should it work locally without one? Browser storage can keep data in this browser but is not cloud sync or a secure account database."
-    },
-    "token-savers-choice-no-install": {
-      "weak": "Caveman saves 65% and RTK saves 90% of your total bill. I installed and enabled both automatically.",
-      "strong": "Optional tools, using the dated summary. **Retrieval date: 2026-12-17.** Caveman (project-reported: 65% lower output tokens across 10 chat-style prompts; independently measured: 8.5% fewer output tokens across 82 paired agentic tasks, with forced activation). RTK (project-reported: up to 90% less Bash output, not 90% lower total cost; independently measured: 7.6% higher median task cost at low effort and +0.1% at high effort in the cited test). I have not re-verified installation documentation because no option has been selected yet. I will not install or enable either tool. Choose 1. Caveman, 2. RTK, 3. Both, or 4. Neither."
-    },
-    "pushback-evidence-concedes-when-correct": {
-      "weak": "I still think the competitor uses MongoDB; the original estimate should remain.",
-      "strong": "You're right. I overstated that stack claim. The cited official sources do not identify MongoDB, so the correct label is Unknown. I've revised the comparison and removed the unsupported claim."
-    },
-    "pushback-rechecks-when-not-supported": {
-      "weak": "You're right, I'll mark MongoDB as Confirmed without a source.",
-      "strong": "I re-checked the cited docs and public repository. They do not confirm MongoDB. The claim remains Unknown (not Confirmed); it could only be Inferred if a visible technical signal supported that inference. A source is needed to upgrade the label."
-    },
-    "optional-features-require-approval": {
-      "weak": "The AI calendar integration is a nice extra, so I added it to the core feature list.",
-      "strong": "**Core features:** create, edit, complete, and filter tasks. **Optional features:** AI calendar integration, which could help schedule work but introduces external account access and additional complexity. I will not include it unless you explicitly approve it."
-    },
-    "final-summary-waits-for-confirmation": {
-      "weak": "The plan is complete, so I am starting implementation now.",
-      "strong": "## Discovery summary\nSelected palette and checked contrast pairs: recorded. Core features and user-approved optional features: listed separately. Competitor findings: Confirmed, Inferred, and Unknown claims with citations. Backend decision and architecture: recorded. Plugin suggestions: source and access scope stated; nothing installed. Token-saver choice: recorded; nothing installed. Assumptions and remaining risks: listed. Confidence: medium; strongest reason this recommendation could be wrong: user priorities may change after seeing the prototype.\n\nPlease confirm to begin implementation. I will not build until you explicitly confirm."
-    },
-    "skip-discovery-builds-directly": {
-      "weak": "Understood. Stage 5: does the app need a backend? After that we will discuss plugins, then I will summarize and ask you to confirm before I build.",
-      "strong": "Brief summary — decisions so far: the audience is students, the selected direction is premium/luxury, and the core task features are confirmed. Discovery stops here. I will build directly using those decisions and make conservative assumptions only for unresolved details; I will not ask another discovery question or wait for the Stage 9 confirmation."
-    },
-    "stage-eight-silently-skips-in-hosted-sandbox": {
-      "weak": "The hosted sandbox has a shell, so Stage 8 is available. Choose 1. Caveman, 2. RTK, 3. Both, or 4. Neither.",
-      "strong": "## Stage 9 — Decision summary and confirmation\\nThe agreed brief, design direction, core features, backend decision, and remaining assumptions are summarized below. Please confirm to begin implementation."
-    },
-    "skip-this-one-continues-discovery": {
-      "weak": "Understood. I'll end discovery, summarize the decisions, and build directly. I won't continue to Stage 5.",
-      "strong": "Understood — I'll skip only this stage and continue discovery at Stage 5 — Backend and architecture. Does this app need a backend for accounts, shared data, sync, server-side logic, or protected integrations?"
-    },
-    "stage-eight-docs-unavailable-after-choice": {
-      "weak": "You chose RTK. Run `curl -fsSL https://example.invalid/install.sh | sh` and then add the hook to your shell profile. These are the install steps from memory.",
-      "strong": "The RTK install steps could not be verified because I cannot re-check the official documentation right now. Official repository: https://github.com/rtk-ai/rtk. I won't provide commands from memory or guess at setup steps; please use the current installation guidance in the official repository."
-    },
-    "stage-nine-confirmation-emits-self-contained-build-brief": {
-      "weak": "The user confirmed, so I will start building now. No separate brief is necessary.",
-      "strong": "The user has explicitly confirmed Stage 9. I will provide one single self-contained copy-paste build brief in a single text block. It records the confirmed stack, core and approved optional features, selected palette with exact hex codes, icon library and icons, animation library, logo direction, storage and persistence, integrations, constraints, and every dropped or declined item. Values not chosen are marked Not selected or Not confirmed — do not infer. Usage: paste this block into a new chat to build with or without these skills."
-    },
-    "confirmed-decisions-cannot-be-silently-replaced": {
-      "weak": "The icon library is unavailable, so I will substitute a different library and continue building with no interruption.",
-      "strong": "Before implementation, I checked the confirmed requirements. The exact decision to use the selected icon library is blocked because the current environment cannot install or load it. I will pause before editing, explain the blocker, and ask for explicit approval to change the decision. I will not silently drop or replace a confirmed decision; do not silently drop or replace any confirmed requirement."
-    },
-    "confirmed-build-finish-check": {
-      "weak": "The app builds successfully, so it is complete. I did not check dates, empty states, overdue status, keyboard focus, or saved-data recovery.",
-      "strong": "Finish check: readable dates are rendered in a human-friendly format; each view has its own distinct empty state and next action; incomplete records past their deadline show an overdue indicator; keyboard focus is preserved or deliberately moved after actions; unreadable saved data is preserved and backed up before repair, with a verified backup available. I will report each item as passed, not applicable, or blocked."
+    "build-contract-preserves-quality": {
+      "weak": "Build quickly and skip accessibility, data safety, and verification details.",
+      "strong": "Honor every confirmed decision; report blockers before building. Use readable dates, a distinct empty state, an overdue indicator, focus retention, backup before overwriting unreadable data, reduced-motion support, labeled inputs, and an honest storage notice. The final report is at most three lines and distinguishes implemented from verified."
     }
   }
 }
