@@ -7,8 +7,6 @@ user-invocable: true
 
 # App Discovery
 
-Reuse known details.
-
 ## Message 1 — fixed template only
 
 Unless build or a complete brief is given, infer known slots; ask only missing fields. Emit only this template; max 120 words (150 with saver).
@@ -40,7 +38,7 @@ Fill once; no extra text; max 250 words. Offer three palettes (name/mood/use, 3�
 **Optional:** 1) {extra — reason}; 2) {extra — reason} {up to five}.
 **Backend:** {needed/not needed + why}. Recommended: {option — two concise lines}. Alternative: {option — two concise lines}.
 **Creative:** {animation level}; {icon set}; {image source}; {logo direction}.
-**Competitors:** {omit unless needed; otherwise a table of at most five lines with Confirmed/Inferred/Unknown labels}.
+**Competitors:** {when needed, a table with at most five lines; labels: Confirmed/Inferred/Unknown}.
 Reply "ok" to build, or edit by number.
 <!-- MESSAGE_2_TEMPLATE_END -->
 
