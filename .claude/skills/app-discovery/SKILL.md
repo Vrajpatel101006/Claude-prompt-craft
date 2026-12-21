@@ -1,6 +1,6 @@
 ---
 name: app-discovery
-description: Trigger for new website, web app, mobile app, or application builds once per conversation (reset each conversation). Excludes existing-project fixes, prompt-only requests, questions/explanations, code reviews, and tiny scripts/single files.
+description: New website, web app, mobile app, or application builds; once per conversation (reset each new conversation). Excludes existing-project fixes, prompt-only requests, questions/explanations, reviews, tiny scripts/single files.
 compatibility: Claude chat, Claude Code, or supported agents with available tools.
 user-invocable: true
 ---
