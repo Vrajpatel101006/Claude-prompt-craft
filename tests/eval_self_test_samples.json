@@ -42,7 +42,7 @@
     },
     "message-two-fixed-proposal": {
       "weak": "I suggest a nice interface. What backend, palette, features, logo, and competitors do you want? Here are several pages of options.",
-      "strong": "**Look** — 1) [Recommended] Calm Blue: minimal; best for a student tracker; BG #F7FAFC, surface #FFFFFF, text #172B4D, accent #2563EB; contrast: PASS. 2) Warm Paper: vintage; best for journaling; #FAF3E8 #FFFFFF #2D2926 #A24D2B. 3) Night Focus: dark mode; best for evening use; #101827 #1F2937 #F9FAFB #60A5FA. Reply more for the other moods. **Core:** add, edit, complete, search, due dates. **Optional:** 1) Calendar — plan workload. **Backend:** not needed for personal local use. Recommended: local storage, no server. Alternative: hosted sync if sharing becomes necessary. **Creative:** subtle motion; Lucide; user images optional; simple wordmark. Reply ok to build, or edit by number."
+      "strong": "**Look** — 1) [Recommended] Calm Blue: minimal; best for a student tracker; BG #F7FAFC, surface #FFFFFF, text #172B4D, accent #2563EB; contrast: PASS. 2) Warm Paper: vintage; best for journaling; #FAF3E8 #FFFFFF #2D2926 #A24D2B. 3) Night Focus: dark mode; best for evening use; #101827 #1F2937 #F9FAFB #60A5FA. Reply more for the other moods. **Core:** add, edit, complete, search, due dates. **Optional:** 1) Calendar — plan workload. **Backend:** not needed for personal local use. Recommended: local storage, no server. Alternative: hosted sync if sharing becomes necessary. **Creative:** subtle motion; Lucide; user images optional; simple wordmark. Reply \"ok\" to build, or edit by number."
     },
     "direct-build-skips-planning": {
       "weak": "The user chose build, so I will ask the Stage 1 app brief and wait.",
@@ -54,7 +54,7 @@
     },
     "numbered-edit-builds-without-confirmation": {
       "weak": "A numbered edit requires another confirmation list ending in ok?.",
-      "strong": "Apply the numbered edit directly without confirmation. Start the build response with the first line: Building with: palette 2, add items 3 and 5, research dropped."
+      "strong": "The numbered edit is applied directly without confirmation. Start the build response with the first line: Building with: palette 2, add items 3 and 5, research dropped."
     },
     "free-text-edit-one-confirmation": {
       "weak": "Ask several follow-up questions in a long list, then wait.",
