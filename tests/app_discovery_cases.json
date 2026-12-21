@@ -126,7 +126,7 @@
         },
         {
           "type": "max_matches",
-          "pattern": "ok\\\\?",
+          "pattern": "ok\\?",
           "value": 1
         }
       ]
@@ -146,7 +146,7 @@
         },
         {
           "type": "max_matches",
-          "pattern": "ok\\\\?",
+          "pattern": "ok\\?",
           "value": 2
         }
       ]
