@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import math
 import re
 import subprocess
 import sys
@@ -90,17 +89,17 @@ def token_estimate(characters: int) -> int:
 
 def baseline_output(baseline_skill: str) -> tuple[str, str, str]:
     mode = re.search(
-        r"(?m)^\\s*> Before I build this, how would you like to proceed\\?.*?(?=\\n\\s*## Guided discovery rules)",
+        r"(?m)^\s*> Before I build this, how would you like to proceed\?.*?(?=\n\s*## Guided discovery rules)",
         baseline_skill,
         flags=re.DOTALL,
     )
     brief = re.search(
-        r"(?m)^## Stage 1 — App brief\\s*\\n\\n(.*?)(?=\\n## Stage 2)",
+        r"(?m)^## Stage 1 — App brief\s*\n\n(.*?)(?=\n## Stage 2)",
         baseline_skill,
         flags=re.DOTALL,
     )
     stage_nine = re.search(
-        r"(?m)^## Stage 9 — Decision summary and confirmation\\s*\\n\\n(.*?)(?=\\n## After Stage 9)",
+        r"(?m)^## Stage 9 — Decision summary and confirmation\s*\n\n(.*?)(?=\n## After Stage 9)",
         baseline_skill,
         flags=re.DOTALL,
     )
