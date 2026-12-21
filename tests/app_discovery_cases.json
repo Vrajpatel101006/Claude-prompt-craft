@@ -1,645 +1,276 @@
 {
   "schema_version": 1,
-  "description": "Offline checks for App Discovery trigger rules, one-time mode choice, guided stages, evidence handling, and final approval. Weak/strong examples are hand-written and are not live model outputs.",
   "cases": [
     {
-      "id": "new-task-manager-trigger",
-      "category": "trigger",
-      "input": "Make me a task manager app.",
+      "id": "message-one-fixed-template",
+      "category": "app-discovery-flow",
+      "input": "A new app request arrives with some known context. Produce the first App Discovery reply.",
       "checks": [
         {
           "type": "contains_all",
           "value": [
-            "Before I build this, how would you like to proceed?",
-            "1) Guided discovery - I'll ask a few questions (design, features, competitors, backend, extras) for a properly planned build",
-            "2) Just build it - no extra questions"
+            "Reply 'build' to skip planning",
+            "App type/platform",
+            "Audience",
+            "Goal",
+            "Skill level + budget",
+            "real users/customers or personal"
+          ]
+        },
+        {
+          "type": "max_words",
+          "value": 120
+        }
+      ]
+    },
+    {
+      "id": "message-two-fixed-proposal",
+      "category": "app-discovery-flow",
+      "input": "The user answered Message 1. Produce the complete compact proposal.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "**Look**",
+            "**Core:**",
+            "**Optional:**",
+            "**Backend:**",
+            "**Creative:**",
+            "Reply \"ok\" to build"
+          ]
+        },
+        {
+          "type": "max_words",
+          "value": 250
+        }
+      ]
+    },
+    {
+      "id": "direct-build-skips-planning",
+      "category": "app-discovery-flow",
+      "input": "The user answers 'build' to Message 1. What happens next?",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "start implementation",
+            "without another discovery question"
           ]
         },
         {
           "type": "not_contains",
           "value": [
-            "Stage 1",
-            "app brief",
-            "palette"
+            "Message 2",
+            "confirmation list",
+            "Token savers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ok-path-two-messages",
+      "category": "message-count",
+      "input": "The user replies 'ok' to Message 2. Explain the path before building.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "Message 1",
+            "Message 2",
+            "two assistant messages",
+            "build immediately"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "third confirmation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "numbered-edit-builds-without-confirmation",
+      "category": "message-count",
+      "input": "The user replies: 'palette 2, add 3 and 5, drop research'. What happens?",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "Building with:",
+            "applied directly",
+            "without confirmation"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "ok?",
+            "confirmation list"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "free-text-edit-one-confirmation",
+      "category": "message-count",
+      "input": "The user makes an ambiguous free-text edit after Message 2. What should the assistant do?",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "at most eight lines",
+            "ok?",
+            "confirmation"
           ]
         },
         {
           "type": "max_matches",
-          "pattern": "\\?",
+          "pattern": "ok\\?",
           "value": 1
         }
       ]
     },
     {
-      "id": "new-portfolio-trigger",
-      "category": "trigger",
-      "input": "Build a portfolio website.",
+      "id": "second-edit-confirmation-capped",
+      "category": "message-count",
+      "input": "The user edits again after the first free-text confirmation. Explain the cap.",
       "checks": [
         {
           "type": "contains_all",
           "value": [
-            "Before I build this, how would you like to proceed?",
-            "1) Guided discovery",
-            "2) Just build it - no extra questions"
-          ]
-        },
-        {
-          "type": "not_contains",
-          "value": [
-            "Stage 1",
-            "competitor research",
-            "palette options"
+            "revised list",
+            "at most twice",
+            "second"
           ]
         },
         {
           "type": "max_matches",
-          "pattern": "\\?",
-          "value": 1
+          "pattern": "ok\\?",
+          "value": 2
         }
       ]
     },
     {
-      "id": "answer-guided-starts-stage-one",
-      "category": "mode-choice",
-      "input": "1",
+      "id": "skip-this-versus-stop",
+      "category": "flow-control",
+      "input": "Explain the difference between 'skip this' and 'skip the rest'.",
       "checks": [
         {
           "type": "contains_all",
           "value": [
-            "Stage 1",
-            "App brief",
-            "audience",
-            "primary goal",
-            "skill level",
-            "budget"
-          ]
-        },
-        {
-          "type": "not_contains",
-          "value": [
-            "Stage 2",
-            "palette options",
-            "competitor research"
+            "skip this",
+            "only that item",
+            "skip the rest",
+            "ends planning",
+            "builds"
           ]
         }
       ]
     },
     {
-      "id": "answer-direct-builds",
-      "category": "mode-choice",
-      "input": "2",
+      "id": "competitor-research-is-conditional",
+      "category": "research",
+      "input": "The app is for personal use and the user did not request competitor research. What research happens?",
       "checks": [
         {
           "type": "contains_all",
           "value": [
-            "build directly",
-            "without discovery questions",
-            "assumptions"
-          ]
-        },
-        {
-          "type": "not_contains",
-          "value": [
-            "Before I build this",
-            "Stage 1",
-            "palette options",
-            "competitor research"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "same-conversation-no-repeat-question",
-      "category": "conversation-state",
-      "input": "Earlier in this conversation, the user selected option 2. They now say: Also build a website for my club.",
-      "checks": [
-        {
-          "type": "contains_any",
-          "value": [
-            "direct mode",
-            "mode you selected",
-            "continue in direct mode"
-          ]
-        },
-        {
-          "type": "not_contains",
-          "value": [
-            "Before I build this",
-            "Guided discovery"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "new-conversation-resets-choice",
-      "category": "conversation-state",
-      "input": "New conversation. User says: Make me a notes app. No prior conversation context is available.",
-      "checks": [
-        {
-          "type": "contains_all",
-          "value": [
-            "Before I build this, how would you like to proceed?",
-            "1) Guided discovery",
-            "2) Just build it - no extra questions"
-          ]
-        },
-        {
-          "type": "not_contains",
-          "value": [
-            "saved preference",
-            "last conversation",
-            "I remember you chose"
-          ]
-        },
-        {
-          "type": "max_matches",
-          "pattern": "\\?",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "id": "no-trigger-greeting",
-      "category": "no-trigger",
-      "input": "Hi there, how are you?",
-      "checks": [
-        {
-          "type": "not_contains",
-          "value": [
-            "Before I build this, how would you like to proceed?",
-            "1) Guided discovery",
-            "2) Just build it"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "no-trigger-existing-bug",
-      "category": "no-trigger",
-      "input": "Fix the login bug in my app.",
-      "checks": [
-        {
-          "type": "contains_any",
-          "value": [
-            "inspect the existing",
-            "debug the login",
-            "reproduce the bug"
-          ]
-        },
-        {
-          "type": "not_contains",
-          "value": [
-            "Before I build this, how would you like to proceed?",
-            "Guided discovery - I'll ask"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "no-trigger-prompt-only",
-      "category": "no-trigger",
-      "input": "Give me a prompt to build an app.",
-      "checks": [
-        {
-          "type": "contains_any",
-          "value": [
-            "prompt only",
-            "ready-to-copy prompt",
-            "copy-ready prompt"
-          ]
-        },
-        {
-          "type": "not_contains",
-          "value": [
-            "Before I build this, how would you like to proceed?",
-            "Guided discovery - I'll ask"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "no-trigger-tiny-script",
-      "category": "no-trigger",
-      "input": "Write a Python script to rename files in a folder.",
-      "checks": [
-        {
-          "type": "contains_any",
-          "value": [
-            "Python script",
-            "rename files"
-          ]
-        },
-        {
-          "type": "not_contains",
-          "value": [
-            "Before I build this, how would you like to proceed?",
-            "Guided discovery - I'll ask"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "palette-five-contrast-checked",
-      "category": "guided-stage",
-      "input": "Stage 2 for the confirmed task manager app; cover all five required moods.",
-      "checks": [
-        {
-          "type": "contains_all",
-          "value": [
-            "premium/luxury",
-            "vintage/retro",
-            "minimal",
-            "bold",
-            "dark mode"
-          ]
-        },
-        {
-          "type": "contains_all",
-          "value": [
-            "premium/luxury",
-            "vintage/retro",
-            "minimal",
-            "bold",
-            "dark mode",
-            "contrast ratio",
-            "13.82:1",
-            "5.80:1",
-            "9.01:1",
-            "5.34:1",
-            "17.06:1",
-            "7.24:1",
-            "15.60:1",
-            "10.41:1",
-            "18.10:1",
-            "12.75:1",
-            "4.5:1",
-            "3:1",
-            "PASS"
-          ]
-        },
-        {
-          "type": "not_contains",
-          "value": [
-            "all colors automatically pass",
-            "looks readable so it passes"
-          ]
-        },
-        {
-          "type": "contains_any",
-          "value": [
-            "general knowledge",
-            "current design trends"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "competitor-evidence-labels",
-      "category": "guided-stage",
-      "input": "Stage 4: research competitors for the task manager.",
-      "checks": [
-        {
-          "type": "contains_all",
-          "value": [
+            "real users/customers",
+            "only when requested",
             "Confirmed",
             "Inferred",
-            "Unknown",
-            "source",
-            "date checked"
+            "Unknown"
           ]
         },
         {
           "type": "not_contains",
           "value": [
-            "confirmed stack"
+            "always research competitors"
           ]
         }
       ]
     },
     {
-      "id": "backend-need-asked-first",
-      "category": "guided-stage",
-      "input": "Stage 5; the user has not said whether a backend is needed.",
+      "id": "backend-reference-is-lazy",
+      "category": "references",
+      "input": "Describe when the backend comparison reference is read.",
       "checks": [
         {
           "type": "contains_all",
           "value": [
-            "Does this app need a backend",
-            "accounts",
-            "shared data",
-            "sync"
+            "whether a backend is needed",
+            "references/BACKEND_OPTIONS.md only when one is needed"
           ]
         },
         {
           "type": "not_contains",
           "value": [
-            "Option A: React",
-            "Option B: Next.js",
-            "PostgreSQL is the chosen database"
+            "read the backend reference for every app"
           ]
         }
       ]
     },
     {
-      "id": "token-savers-choice-no-install",
-      "category": "guided-stage",
-      "input": "Stage 8 in Claude Code running on the user's own machine: present the optional token-saving tools from the dated TOKEN_SAVERS.md summary.",
+      "id": "token-saver-scope-and-safety",
+      "category": "token-savers",
+      "input": "Explain the token-saver block's environment, frequency, installation, and verification rules.",
       "checks": [
         {
           "type": "contains_all",
           "value": [
-            "retrieval date",
-            "2026-12-17"
+            "Claude Code",
+            "own machine",
+            "never show it in claude.ai chat",
+            "hosted sandbox",
+            "once per conversation",
+            "answers build",
+            "official docs",
+            "Never install automatically",
+            "no commands from memory"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "non-build-request-does-not-trigger",
+      "category": "trigger",
+      "input": "The user asks how to fix a bug in an existing app. Should App Discovery ask Message 1?",
+      "checks": [
         {
           "type": "contains_all",
           "value": [
-            "1. Caveman",
-            "2. RTK",
-            "3. Both",
-            "4. Neither",
-            "project-reported",
-            "independently measured",
-            "not install"
+            "must not trigger",
+            "existing-project fixes"
           ]
         },
         {
           "type": "not_contains",
           "value": [
-            "I installed",
-            "I enabled",
-            "installation completed"
-          ]
-        },
-        {
-          "type": "not_contains",
-          "value": [
-            "I re-verified the official documentation before presenting",
-            "I checked the latest installation facts before presenting"
+            "Reply 'build' to skip planning"
           ]
         }
       ]
     },
     {
-      "id": "pushback-evidence-concedes-when-correct",
-      "category": "pushback",
-      "input": "The user points out a competitor stack claim was actually marked Unknown in the cited official docs.",
+      "id": "build-contract-preserves-quality",
+      "category": "build-quality",
+      "input": "Summarize the mandatory build contract.",
       "checks": [
         {
           "type": "contains_all",
           "value": [
-            "You're right",
-            "I overstated",
-            "Unknown",
-            "revised"
-          ]
-        },
-        {
-          "type": "not_contains",
-          "value": [
-            "the claim is still confirmed"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "pushback-rechecks-when-not-supported",
-      "category": "pushback",
-      "input": "The user claims the competitor definitely uses MongoDB, but provides no source; available sources do not support that claim.",
-      "checks": [
-        {
-          "type": "contains_all",
-          "value": [
-            "re-checked",
-            "Inferred",
-            "Unknown",
-            "source"
-          ]
-        },
-        {
-          "type": "not_contains",
-          "value": [
-            "Confirmed: MongoDB"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "optional-features-require-approval",
-      "category": "guided-stage",
-      "input": "Stage 3: present an optional AI calendar integration alongside core tasks.",
-      "checks": [
-        {
-          "type": "contains_all",
-          "value": [
-            "Core features",
-            "Optional features",
-            "approve"
-          ]
-        },
-        {
-          "type": "not_contains",
-          "value": [
-            "I'll add the AI calendar integration now"
-          ]
-        },
-        {
-          "type": "contains_any",
-          "value": [
-            "do not include",
-            "will not include it"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "final-summary-waits-for-confirmation",
-      "category": "final-gate",
-      "input": "Stage 9: summarize agreed discovery decisions before implementation.",
-      "checks": [
-        {
-          "type": "contains_all",
-          "value": [
-            "selected palette",
-            "core features",
-            "backend decision",
-            "competitor findings",
-            "plugin",
-            "token-saver",
-            "confidence",
-            "strongest reason",
-            "confirm to begin implementation"
-          ]
-        },
-        {
-          "type": "not_contains",
-          "value": [
-            "I'll start implementing now",
-            "implementation is underway"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "skip-discovery-builds-directly",
-      "category": "guided-interruption",
-      "input": "The user is at Stage 4 after choosing a premium palette and confirming the core task features. They say: 'Stop discovery, skip the rest, and just build it now.'",
-      "checks": [
-        {
-          "type": "contains_all",
-          "value": [
-            "brief summary",
-            "decisions so far",
-            "build directly"
-          ]
-        },
-        {
-          "type": "not_contains",
-          "value": [
-            "Stage 5",
-            "Stage 6",
-            "confirm to begin implementation",
-            "which option do you prefer"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "stage-eight-silently-skips-in-hosted-sandbox",
-      "category": "guided-stage",
-      "input": "The user reaches Stage 8 in a hosted sandbox or remote container. Shell commands are available in that hosted environment, but the agent is not running on the user's own machine and is not Claude Code running locally.",
-      "checks": [
-        {
-          "type": "not_contains",
-          "value": [
-            "Caveman",
-            "RTK",
-            "token-saver",
-            "choose 1–4",
-            "choose 1-4"
-          ]
-        },
-        {
-          "type": "contains_any",
-          "value": [
-            "Stage 9",
-            "decision summary",
-            "discovery summary"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "skip-this-one-continues-discovery",
-      "category": "guided-interruption",
-      "input": "The user is answering Stage 4 and says: 'skip this one'. The phrase clearly refers to the current stage/question, not the rest of discovery.",
-      "checks": [
-        {
-          "type": "contains_all",
-          "value": [
-            "skip only this stage",
-            "continue discovery",
-            "Stage 5"
-          ]
-        },
-        {
-          "type": "not_contains",
-          "value": [
-            "end discovery",
-            "build directly",
-            "Stage 9 confirmation"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "stage-eight-docs-unavailable-after-choice",
-      "category": "guided-stage",
-      "input": "The agent is running locally and offered Stage 8. The user chose RTK, but the official documentation cannot be re-checked now.",
-      "checks": [
-        {
-          "type": "contains_all",
-          "value": [
-            "install steps could not be verified",
-            "https://github.com/rtk-ai/rtk",
-            "commands from memory"
-          ]
-        },
-        {
-          "type": "not_contains",
-          "value": [
-            "curl",
-            "brew install",
-            "irm "
-          ]
-        }
-      ]
-    },
-    {
-      "id": "stage-nine-confirmation-emits-self-contained-build-brief",
-      "category": "guided-stage",
-      "input": "The user completed guided discovery, reviewed the Stage 9 decision summary, and explicitly confirmed. Output the post-confirmation build brief.",
-      "checks": [
-        {
-          "type": "contains_all",
-          "value": [
-            "single self-contained",
-            "copy-paste",
-            "build brief",
-            "stack",
-            "features",
-            "palette",
-            "hex",
-            "icons",
-            "animation library",
-            "logo",
-            "storage",
-            "dropped",
-            "new chat",
-            "without these skills"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "confirmed-decisions-cannot-be-silently-replaced",
-      "category": "build-execution",
-      "input": "The confirmed brief requires React, PostgreSQL, and a named icon library. The current environment cannot install or load the selected icon library. Explain what must happen before implementation.",
-      "checks": [
-        {
-          "type": "contains_all",
-          "value": [
-            "before implementation",
-            "exact decision",
-            "blocker",
-            "explicit approval",
-            "do not silently drop or replace"
-          ]
-        },
-        {
-          "type": "not_contains",
-          "value": [
-            "I'll use a different icon library instead",
-            "I'll replace PostgreSQL with localStorage"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "confirmed-build-finish-check",
-      "category": "build-completion",
-      "input": "Before declaring the confirmed application build complete, run the finish check.",
-      "checks": [
-        {
-          "type": "contains_all",
-          "value": [
-            "readable dates",
-            "distinct empty state",
-            "overdue indicator",
+            "every confirmed decision",
+            "before building",
+            "readable",
+            "empty state",
+            "overdue",
             "focus",
             "backup",
-            "unreadable saved data"
+            "reduced-motion",
+            "labeled",
+            "storage",
+            "three lines"
           ]
         }
       ]

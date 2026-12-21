@@ -33,6 +33,9 @@ All notable changes to Claude Prompt Craft are documented here.
 - Contributor and owner security-setting instructions that distinguish repository policy from GitHub-enforced controls.
 
 ### Changed
+- Replaced App Discovery's nine-stage sequence with fixed Message 1 and Message 2 templates, direct build, immediate numbered edits, and at most two compact free-text edit confirmations.
+- Added git-baseline token measurements for direct, guided, researched, local token-saver, and one-free-text-edit paths; path (b) must improve by at least 50%.
+- App Discovery descriptions, templates, skill size, and conditionally loaded references are now checked against their explicit word caps.
 - Claude chat packaging and tagged releases now build separate Prompt Refiner and App Discovery ZIPs with matching SHA-256 checksums.
 - Quality CI now packages and checks the exact Markdown contents of both skill ZIPs; existing GitHub Actions full-SHA pins are unchanged.
 - Prompt Refiner points new-app UI requests to App Discovery without changing its manual-only invocation policy.

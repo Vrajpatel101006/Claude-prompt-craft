@@ -43,8 +43,8 @@ Once you invoke the skill, it refines your request and then does the task in the
 | [Failure cases](docs/FAILURE_CASES.md) | Examples where over-refinement makes things worse. |
 | [Video inspirations](docs/VIDEO_NOTES.md) | Independent high-level lessons from the source talk. |
 | [Prompt Refiner skill](.claude/skills/prompt-refiner/SKILL.md) | Manual-only prompt refinement skill. |
-| [App Discovery skill](.claude/skills/app-discovery/SKILL.md) | New-app trigger, direct-build choice, and nine-stage guided discovery. |
-| [App Discovery references](.claude/skills/app-discovery/references/) | Palette contrast, competitor research, backend architecture, and token-saver facts. |
+| [App Discovery skill](.claude/skills/app-discovery/SKILL.md) | Compact two-message new-app discovery, direct build, conditional research, and build-quality checks. |
+| [App Discovery references](.claude/skills/app-discovery/references/) | Palette contrast, competitor research, and backend architecture resources. |
 | [Skill framework](.claude/skills/prompt-refiner/references/PROMPT_FRAMEWORK.md) | Detailed task patterns and quality guardrails. |
 | [Invocation settings](docs/MAKE_PROMPT_REFINER_DEFAULT.md) | How opt-in behavior differs across Claude surfaces. |
 | [Claude chat smoke tests](tests/CLAUDE_CHAT_SMOKE_TESTS.md) | Manual activation and compatibility checks. |
@@ -183,20 +183,21 @@ If you enabled the skill in your Claude account, Claude Code v2.1.273 or later c
 
 ## App Discovery
 
-App Discovery is intended for requests to create a **new** website, web app, mobile app, or application, such as `make me an app`, `build a website`, or `create an application`. It does not trigger for changes or fixes to an existing project, questions or explanations, code reviews, prompt-only requests, or tiny scripts and single files.
+App Discovery is for creating a **new** website, web app, mobile app, or application. It does not trigger for existing-project fixes, prompt-only requests, questions or explanations, code reviews, or tiny scripts. It asks once per conversation; a new conversation resets the choice.
 
-On the first qualifying request in a conversation, it asks whether to use **Guided discovery** or **Just build it**. Guided discovery proceeds through nine stages, one at a time: app brief, visual palette and checked contrast, core versus optional features, sourced competitor research, backend decision and architecture, creative details, plugin/skill suggestions, optional token-saving tools, and a final decision summary. It waits for explicit confirmation before implementation. Choosing **Just build it** skips discovery. The choice applies only within that conversation; a new conversation starts fresh.
+The normal guided path uses two fixed-template messages: a compact brief, then one proposal covering three palettes, core and optional features, backend decision, creative defaults, and conditional competitor research. Reply **ok** to build, or edit by number to build immediately. An ambiguous free-text edit gets a confirmation list of at most eight lines; no more than two such lists are shown. **Build** skips planning.
 
-The skill does not install plugins, enable integrations, or install token-saving tools. It only suggests options and, when requested, supplies manual instructions. Its competitor technology claims distinguish Confirmed, Inferred, and Unknown evidence.
-
+On a user's own machine in Claude Code or another local agent, Message 1 may append the optional token-saver block. It is never shown in claude.ai chat or a hosted sandbox, and nothing is installed automatically. References load only when their subject is needed. The build contract preserves confirmed decisions and requires honest verification.
 ## Evaluations and CI
 
 Validate both skills' frontmatter and eval definitions, local Markdown links, and both Claude chat ZIPs without calling a model:
 
 ```bash
 python scripts/run_prompt_evals.py --validate-only
+python scripts/run_prompt_evals.py --self-test
 python scripts/validate_repo.py
 python scripts/package_skill.py
+python scripts/measure_tokens.py --baseline <main-baseline-sha>
 ```
 
 Run the actual prompt cases through an installed and authenticated Claude Code CLI:

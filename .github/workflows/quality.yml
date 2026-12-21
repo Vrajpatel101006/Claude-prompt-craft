@@ -38,6 +38,14 @@ jobs:
       - name: Compile Python scripts
         run: python -m compileall -q scripts
 
+      - name: Measure App Discovery tokens against the pre-branch baseline
+        env:
+          BASELINE_SHA: bc78b4758c553aef4314cfe68633cf75733d2267
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASELINE_SHA"
+          python scripts/measure_tokens.py --baseline "$BASELINE_SHA"
+
+
       - name: Validate skill frontmatter and structured eval cases
         run: python scripts/run_prompt_evals.py --validate-only
 
