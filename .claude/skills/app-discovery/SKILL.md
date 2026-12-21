@@ -1,7 +1,7 @@
 ---
 name: app-discovery
-description: Trigger for new website, web app, mobile app, or application builds once per conversation (resets each conversation). Do not trigger for existing-project fixes, prompt-only requests, questions/explanations, code reviews, or tiny scripts/single files.
-compatibility: Works in Claude chat, Claude Code, and supported agents; use only available tools.
+description: For new website, web app, mobile app, or application builds; once per conversation, reset each conversation. Excludes existing-project fixes, prompt-only requests, questions/explanations, code reviews, and tiny scripts/single files.
+compatibility: Claude chat, Claude Code, or supported agents with available tools.
 user-invocable: true
 ---
 
@@ -11,7 +11,7 @@ Reuse known details; never re-ask.
 
 ## Message 1 — fixed template only
 
-Use once unless user says build or has a complete brief. Fill known slots; ask missing only. Output template only; max 120 words (150 with saver).
+Use unless user says build or supplies a complete brief. Fill known slots; ask only missing fields. Output only this template; max 120 words (150 with saver).
 
 <!-- MESSAGE_1_TEMPLATE_START -->
 Reply 'build' to skip planning, or answer these quickly.
@@ -22,7 +22,7 @@ Reply 'build' to skip planning, or answer these quickly.
 5) Use: {real users/customers or personal; known or ask}
 <!-- MESSAGE_1_TEMPLATE_END -->
 
-Append verbatim only in Claude Code or a local agent on the user's own machine; never in claude.ai chat or hosted sandbox. Once per conversation; drop it if the user answers "build"; combine the choice with the brief.
+Append exact block only in Claude Code/local agent on the user's own machine; never show it in claude.ai chat or a hosted sandbox. Ask once; drop it if the user answers "build"; combine the answer with the brief.
 
 <!-- TOKEN_SAVER_BLOCK_START -->
 Token savers (optional): 1) None 2) Caveman 3) RTK 4) Both - reply 'info' for details. Caveman: shorter replies (output only; can make menus terse). RTK: trims shell command output (needs a hook install; Bash only).
@@ -32,7 +32,7 @@ Token savers (optional): 1) None 2) Caveman 3) RTK 4) Both - reply 'info' for de
 
 ## Message 2 — one proposal; fixed template only
 
-Fill once; no extra text; max 250 words. Offer three palettes (name/mood/use, 3–4 hex codes); mark one recommended. Read references/PALETTE_AND_CONTRAST.md only when proposing; silently check chosen contrast and report PASS/FAIL. "more" reveals remaining moods: premium/luxury, vintage/retro, minimal, bold, dark mode. Core: one line; optional: up to five numbered extras with one-line reasons. Decide backend need first; read references/BACKEND_OPTIONS.md only if needed; recommend one option plus alternative, two lines each. Include animation, icons, imagery, logo. Research only for real customers or on request; read references/COMPETITOR_RESEARCH.md only then; table max five lines labelled Confirmed/Inferred/Unknown. Suggest a plugin in one line only if a search tool finds a match. Read each reference once per conversation; never re-read SKILL.md or a reference already read.
+Fill once; no extra text; max 250 words. Offer three tailored palettes with name, mood, use, and 3–4 hex codes; mark one recommended. Read the palette ref only when proposing; silently check chosen contrast and report PASS/FAIL. "more" reveals other moods. Core: one line; optional: up to five numbered extras with reasons. Decide backend need first; read backend ref only if needed; recommend one option plus alternative, two lines each. Include motion, icons, imagery, logo. Research only for real customers or on request; read competitor ref only then; table max five lines labelled Confirmed/Inferred/Unknown. Plugin suggestion: one line only if search finds a match. Read references once; never reread the skill or a reference already read.
 
 <!-- MESSAGE_2_TEMPLATE_START -->
 **Look** — 1) [Recommended] {palette name}: {mood}; best for {use}; BG {#HEX}, surface {#HEX}, text {#HEX}, accent {#HEX}; contrast {PASS/FAIL}. 2) {palette name}: {mood}; best for {use}; {four hex codes}. 3) {palette name}: {mood}; best for {use}; {four hex codes}. Reply "more" for other moods.
@@ -46,20 +46,20 @@ Reply "ok" to build, or edit by number.
 
 ## Replies and limits
 
-- "build" skips; "ok" accepts Message 2 and builds.
-- Numbered edits apply directly; start build reply "Building with: ..."; no confirmation.
-- Free-text/ambiguous edits: at most eight lines ending "ok?". Show one revised list after another edit; never show more than two edit-confirmation lists. After the second, apply clear edits only; stop rather than guess. "ok" builds.
+- "build" skips; "ok" accepts and builds.
+- Numbered edits apply directly; start the build reply "Building with: ..."; do not confirm.
+- Free-text/ambiguous edits: list at most eight lines ending "ok?". Show one revised list after another edit; never show more than two edit-confirmation lists. After the second, apply clear edits only; stop rather than guess. "ok" builds.
 - "skip this" skips only that item; "skip the rest", "stop", or "just build it" ends planning and builds without a summary.
 - Normal "ok" and numbered-edit paths use at most two assistant messages; free-text edits may use three; "info" is excluded. No restating, extra questions, or filler; compact lines, one-line reasons, web only when needed.
 - On pushback, re-check evidence, correct errors, state uncertainty; do not dig in or concede inaccurately.
 
 ## Build contract
 
-- Honor confirmed decisions; never silently omit or replace them.
+- Honor every confirmed decision; no silent omission or replacement.
 - Explain blockers before building; get approval before changing confirmed decisions.
-- Use readable localized dates; each view needs a distinct empty state and next action.
-- Show overdue status for incomplete past-deadline records; preserve keyboard focus after actions.
+- Use readable localized dates; distinct empty states and next actions per view.
+- Flag overdue incomplete records; preserve keyboard focus after actions.
 - Never overwrite unreadable data without preserving the original and verifying a backup.
-- Respect reduced motion; label inputs visibly and programmatically.
+- Respect reduced motion; give inputs visible, programmatic labels.
 - State honestly whether storage is local, remote, synced, or backed up.
 - Final report: at most three lines; distinguish implemented from verified.
