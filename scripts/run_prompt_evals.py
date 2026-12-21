@@ -245,7 +245,7 @@ def validate_app_discovery_frontmatter() -> list[str]:
         raise ValueError("The token-saver block must appear exactly once, in Message 1.")
     if re.search(r"(?im)^## Stage\s+\d+", source):
         raise ValueError("App Discovery must not retain a staged multi-turn flow.")
-    if message_two.count("{palette name}") < 2 or 'Reply "more"' not in message_two:
+    if message_two.count("{name}") != 3 or 'Reply "more"' not in message_two:
         raise ValueError("Message 2 must present three palettes and offer the remaining moods via 'more'.")
     if "{up to five}" not in message_two:
         raise ValueError("Message 2 must limit optional extras to five.")
