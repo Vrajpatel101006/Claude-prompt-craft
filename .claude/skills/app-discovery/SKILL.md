@@ -7,7 +7,7 @@ user-invocable: true
 
 # App Discovery
 
-New-app requests only; reset each conversation. Reuse known details.
+Reuse known details.
 
 ## Message 1 — fixed template only
 
@@ -30,7 +30,7 @@ Token savers (optional): 1) None 2) Caveman 3) RTK 4) Both - reply 'info' for de
 
 "info" is excluded. Read references/TOKEN_SAVERS.md only for info or choices 2–4; label project-reported vs independently measured. For 2–4, re-check the selected official docs before manual steps; if unavailable, link official repo and give no commands from memory. Never install automatically; choice 1 needs no research.
 
-## Message 2 — one proposal; fixed template only
+## Message 2 — one proposal
 
 Fill once; no extra text; max 250 words. Offer three palettes (name/mood/use, 3–4 hex); mark one recommended. Read palette ref only when proposing; silently check chosen contrast and report PASS/FAIL. "more" shows remaining moods: premium/luxury, vintage/retro, minimal, bold, dark mode. Core: one line; up to five numbered optional extras with one-line reasons. Decide backend need first; read backend ref only if needed; recommend one option and one alternative, two lines each. Include animation, icons, imagery, logo. Research only for real customers or on request; read competitor ref only then; table max five lines labelled Confirmed/Inferred/Unknown. Plugin: one line only if a search tool finds a match. Read each reference once; never re-read SKILL.md or a reference already read.
 
