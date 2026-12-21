@@ -35,6 +35,7 @@ REQUIRED = [
     "tests/IMPLEMENTATION_SCENARIOS.md",
     "tests/CLAUDE_CHAT_SMOKE_TESTS.md",
     "scripts/run_prompt_evals.py",
+    "scripts/measure_tokens.py",
     "scripts/package_skill.py",
     "install-skill.ps1",
     "install-skill.sh",
