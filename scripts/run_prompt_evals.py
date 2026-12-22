@@ -286,7 +286,7 @@ def validate_app_discovery_frontmatter() -> list[str]:
         "transactions",
         "concurrency controls",
         "role-based navigation",
-        "loading/empty/error states",
+        "loading, empty, and error states",
         "realistic demo data",
         "first launch",
         "focused tests",
