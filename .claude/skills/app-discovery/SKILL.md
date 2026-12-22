@@ -26,7 +26,7 @@ Append verbatim only to Message 1 in local Claude Code/agent on the user's own m
 Token savers (optional): 1) None 2) Caveman 3) RTK 4) Both - reply 'info' for details. Caveman: shorter replies (output only; can make menus terse). RTK: trims shell command output (needs a hook install; Bash only).
 <!-- TOKEN_SAVER_BLOCK_END -->
 
-"info" is excluded. Read references/TOKEN_SAVERS.md only for info or choices 2–4; label project-reported vs independently measured. For optional saver tools only, re-check the selected official docs before manual setup; if unavailable, link the official repo and give no commands from memory. Never install these tools automatically; choice 1 needs no research.
+"info" is excluded. Read references/TOKEN_SAVERS.md only for info or choices 2–4; label project-reported vs independently measured. For optional saver tools only, re-check the selected official docs before manual setup; if unavailable, link the official repo and give no commands from memory. Never install automatically; choice 1 needs no research.
 
 ## Message 2 — one proposal
 
