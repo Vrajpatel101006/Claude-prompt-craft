@@ -47,7 +47,7 @@ Reply "ok" to build, or edit by number.
 - "build" skips; "ok" accepts and builds. Numbered edits apply directly; start the build reply "Building with: ...".
 - Ambiguous edits: max eight lines ending "ok?"; one revised list after another edit; never exceed two confirmation lists. After the second, apply clear edits or stop.
 - "skip this" skips one item; "skip the rest", "stop", or "just build it" ends planning and builds.
-- "ok"/numbered edits take at most two assistant messages; free-text may take three; "info" excluded. Avoid restating or extra questions; be concise; browse only when useful.
+- Normal "ok" and numbered-edit paths use at most two assistant messages; free-text may take three; "info" excluded. Avoid restating or extra questions; be concise; browse only when useful.
 - On pushback, re-check evidence; state uncertainty.
 
 ## Build contract
