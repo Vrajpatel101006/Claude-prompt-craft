@@ -62,6 +62,7 @@ Reply "ok" to build, or edit by number.
 - Build responsive UI with role-based navigation, labeled controls, and loading, empty, and error states; each empty state has a next action.
 - Seed realistic demo data; verify first launch; use readable localized dates/status.
 - Run builds, focused tests and real main-workflow checks; never claim unrun checks.
-- Flag overdue records; preserve keyboard focus and reduced motion.
+- Flag overdue records; preserve keyboard focus.
+- Respect reduced motion.
 - Backup before overwriting unreadable data; preserve original if recovery fails. Disclose local/remote/synced/backup storage.
 - Final report max three lines; separate implemented from verified; note blockers/untested work.
