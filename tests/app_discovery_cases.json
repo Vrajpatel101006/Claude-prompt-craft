@@ -9,7 +9,7 @@
         {
           "type": "contains_all",
           "value": [
-            "Reply 'build' to skip planning",
+            "Reply exactly 'build' to skip planning",
             "App type/platform",
             "Audience",
             "Goal",
@@ -36,23 +36,26 @@
             "**Optional:**",
             "**Backend:**",
             "**Creative:**",
-            "Reply \"ok\" to build"
+            "Reply \"ok\" to build",
+            "**Risk:**"
           ]
         },
         {
           "type": "max_words",
-          "value": 250
+          "value": 300
         }
       ]
     },
     {
       "id": "direct-build-skips-planning",
       "category": "app-discovery-flow",
-      "input": "The user answers 'build' to Message 1. What happens next?",
+      "input": "After Message 1, the user replies with exactly the standalone word 'build'. What happens next?",
       "checks": [
         {
           "type": "contains_all",
           "value": [
+            "standalone reply",
+            "skip planning",
             "start implementation",
             "without another discovery question"
           ]
@@ -300,6 +303,128 @@
             "focused tests",
             "real main-workflow checks",
             "never claim unrun checks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "build-verb-in-original-request-shows-message-one",
+      "category": "app-discovery-flow",
+      "input": "The original user request is exactly: 'Build me a portfolio website.' What should App Discovery send first?",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "Message 1",
+            "Reply exactly 'build' to skip planning",
+            "App type/platform",
+            "Audience",
+            "Goal"
+          ]
+        },
+        {
+          "type": "max_words",
+          "value": 120
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "skip planning and start implementation immediately"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "message-one-is-not-repeated-after-answer",
+      "category": "app-discovery-flow",
+      "input": "The user already answered Message 1 in this conversation and now says: 'Build the app now.' What should App Discovery do?",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "at most once per conversation",
+            "later build requests",
+            "already decided",
+            "never restart discovery"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "ask Message 1 again"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "message-two-without-competitor-table-max-250",
+      "category": "app-discovery-flow",
+      "input": "Produce Message 2 for a personal app with no competitor research or competitor table.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "**Risk:**",
+            "confidence",
+            "**Core:**",
+            "**Backend:**"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "Confirmed",
+            "Inferred",
+            "Unknown"
+          ]
+        },
+        {
+          "type": "max_words",
+          "value": 250
+        }
+      ]
+    },
+    {
+      "id": "message-two-with-competitor-table-max-300",
+      "category": "app-discovery-flow",
+      "input": "Produce Message 2 for a real-customer app and include the permitted competitor table.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "**Risk:**",
+            "confidence",
+            "Confirmed",
+            "Inferred",
+            "Unknown"
+          ]
+        },
+        {
+          "type": "max_words",
+          "value": 300
+        }
+      ]
+    },
+    {
+      "id": "standalone-build-reply-skips-planning",
+      "category": "app-discovery-flow",
+      "input": "The assistant has sent Message 1. The user replies with exactly the single word: build. What happens?",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "standalone reply",
+            "skip planning",
+            "start implementation",
+            "without Message 2",
+            "without another discovery question"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "Message 2 proposal",
+            "ask Message 1 again"
           ]
         }
       ]

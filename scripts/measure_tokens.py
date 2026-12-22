@@ -32,6 +32,11 @@ PATHS = (
     PathSpec("(d) Claude Code with token-saver block", (PALETTE, BACKEND, TOKEN_SAVERS), token_saver=True),
     PathSpec("(e) guided with one free-text edit", (PALETTE, BACKEND), free_text_edit=True),
 )
+COMPETITOR_TABLE_SAMPLE = """**Competitors:**
+| Product | Evidence | Fit |
+| Alpha | Confirmed | Similar workflow |
+| Beta | Inferred | Partial overlap |
+| Gamma | Unknown | Needs verification |"""
 EDIT_CONFIRMATION = """1) Product and platform: {confirmed choice}
 2) Audience and goal: {confirmed choice}
 3) Core and optional features: {confirmed choices}
@@ -144,6 +149,7 @@ def measure(baseline: str) -> tuple[list[tuple[str, dict[str, int], dict[str, in
     )
     current_message_one = marked(current_app, "<!-- MESSAGE_1_TEMPLATE_START -->", "<!-- MESSAGE_1_TEMPLATE_END -->")
     current_message_two = marked(current_app, "<!-- MESSAGE_2_TEMPLATE_START -->", "<!-- MESSAGE_2_TEMPLATE_END -->")
+    current_message_two_without_competitors = re.sub(r"(?m)^\*\*Competitors:\*\*.*$", "", current_message_two).strip()
     current_saver_block = marked(current_app, "<!-- TOKEN_SAVER_BLOCK_START -->", "<!-- TOKEN_SAVER_BLOCK_END -->")
     current_edit_confirmation = EDIT_CONFIRMATION
 
@@ -157,7 +163,9 @@ def measure(baseline: str) -> tuple[list[tuple[str, dict[str, int], dict[str, in
         before_msg2 = "" if spec.direct else baseline_brief
         before_edit = baseline_stage_nine if spec.free_text_edit else ""
         after_msg1 = "" if spec.direct else current_message_one + (("\n" + current_saver_block) if spec.token_saver else "")
-        after_msg2 = "" if spec.direct else current_message_two
+        after_msg2 = "" if spec.direct else current_message_two_without_competitors
+        if not spec.direct and COMPETITORS in spec.references:
+            after_msg2 += "\n" + COMPETITOR_TABLE_SAMPLE
         after_edit = current_edit_confirmation if spec.free_text_edit else ""
         before = scenario_characters(
             baseline_descriptions[0], baseline_descriptions[1], skill_body(baseline_app),
@@ -193,8 +201,12 @@ def validate_limits() -> None:
     limits = {
         "Message 1": (words(message_one), 120),
         "Message 1 with token-saver block": (words(message_one + " " + saver), 150),
-        "Message 2": (words(message_two), 250),
+        "Message 2 template": (words(message_two), 300),
+        "Message 2 without competitor table": (words(re.sub(r"(?m)^\*\*Competitors:\*\*.*$", "", message_two).strip()), 250),
+        "Message 2 with sample competitor table": (words(re.sub(r"(?m)^\*\*Competitors:\*\*.*$", "", message_two).strip() + "\n" + COMPETITOR_TABLE_SAMPLE), 300),
     }
+    if "**Risk:**" not in message_two:
+        raise ValueError("Message 2 must include its Risk/confidence field.")
     for name, (count, cap) in limits.items():
         if count > cap:
             raise ValueError(f"{name} exceeds {cap} words ({count}).")

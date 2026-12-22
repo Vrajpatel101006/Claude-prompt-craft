@@ -9,10 +9,10 @@ user-invocable: true
 
 ## Message 1 — fixed template only
 
-Unless build or a complete brief is given, infer known slots; ask only missing fields. Emit only this template; max 120 words (150 with saver).
+Only an exact standalone reply `build` to Message 1 skips planning; “Build me a portfolio website” does not. Otherwise infer known slots; ask only missing fields; skip complete briefs. Emit only this template; max 120 words (150 with saver).
 
 <!-- MESSAGE_1_TEMPLATE_START -->
-Reply 'build' to skip planning, or answer these quickly.
+Reply exactly 'build' to skip planning, or answer these quickly.
 1) App type/platform: {infer/ask; Recommended: web if flexible}
 2) Audience: {infer/ask}
 3) Goal: {infer/ask}
@@ -30,7 +30,7 @@ Token savers (optional): 1) None 2) Caveman 3) RTK 4) Both - reply 'info' for de
 
 ## Message 2 — one proposal
 
-Max 250 words. Give three palettes (mood/use and 3–4 hex), recommend one; consult references/PALETTE_AND_CONTRAST.md and check contrast. State core features and up to five justified extras. Choose a backend; consult references/BACKEND_OPTIONS.md only if needed. Research competitors only for real customers or on request; consult references/COMPETITOR_RESEARCH.md and summarize in a five-line Confirmed/Inferred/Unknown table. 
+Max 250 words; 300 with competitor table. Provide three palettes via references/PALETTE_AND_CONTRAST.md; check contrast. State core and up to five extras. Choose backend; read references/BACKEND_OPTIONS.md only if needed. Read references/COMPETITOR_RESEARCH.md only for real users or on request; label Confirmed/Inferred/Unknown. 
 
 <!-- MESSAGE_2_TEMPLATE_START -->
 **Look** — 1) [Recommended] {name}: {mood}; best for {use}; BG {#HEX}, surface {#HEX}, text {#HEX}, accent {#HEX}; contrast {PASS/FAIL}. 2) {name}: {mood}; best for {use}; {four hex codes}. 3) {name}: {mood}; best for {use}; {four hex codes}. Reply "more" for other moods.
@@ -38,29 +38,31 @@ Max 250 words. Give three palettes (mood/use and 3–4 hex), recommend one; cons
 **Optional:** 1) {extra — reason}; 2) {extra — reason} {up to five}.
 **Backend:** {needed/not needed + why}. Recommended: {option — two concise lines}. Alternative: {option — two concise lines}.
 **Creative:** {animation level}; {icon set}; {image source}; {logo direction}.
+**Risk:** {biggest assumption or reason this could be wrong; confidence}.
 **Competitors:** {when needed, a table with at most five lines; labels: Confirmed/Inferred/Unknown}.
 Reply "ok" to build, or edit by number.
 <!-- MESSAGE_2_TEMPLATE_END -->
 
 ## Replies and limits
 
-- "build" skips; "ok" accepts and builds. Numbered edits apply directly; start the build reply "Building with: ...".
-- Ambiguous edits: max eight lines ending "ok?"; one revised list after another edit; never show more than two edit-confirmation lists. After the second, apply clear edits or stop.
-- "skip this" skips one item; "skip the rest", "stop", or "just build it" ends planning and builds.
-- Normal "ok" and numbered-edit paths use at most two assistant messages; free-text may take three; "info" excluded. Avoid restating or extra questions; be concise; browse only when useful.
-- On pushback, re-check evidence; state uncertainty.
+- Ask Message 1 at most once per conversation. Only exact standalone "build" reply to it skips; the original-request verb does not. After the user answers, later build requests are decided; never restart discovery.
+- "ok" builds; numbered edits build immediately, starting "Building with: ...".
+- Ambiguous edits: max eight lines ending "ok?"; show one revised list. Never show more than two. After the second, apply clear edits and stop asking; leave unclear choices unresolved.
+- "skip this" skips one item; "skip the rest"/"stop"/"just build it" ends planning and builds.
+- "ok"/numbered paths: max two assistant messages; free-text: three; "info" excluded. No restatements/questions; concise; browse only when useful.
+- Pushback: re-check evidence and state uncertainty.
 
 ## Build contract
 
 - Quality is non-negotiable: save planning tokens, not implementation or needed verification.
-- Honor every confirmed decision; explain blockers before building; get approval before substitutes.
-- Check runtime/package-manager access first. Install required project dependencies when permitted; do not assume installs are disabled. If blocked, explain and adapt.
-- Fit architecture to complexity; modularize multi-role/data-heavy apps; avoid overbuilding.
+- Honor confirmed decisions; explain blockers; get approval before substitutes.
+- Fit architecture to complexity; modularize multi-role/data-heavy apps; avoid monoliths/overbuilding.
 - Finish core workflows before extras; every primary action works.
-- Use appropriate persistence, server-side validation/authorization, and database constraints/transactions/concurrency controls where applicable.
-- Build responsive UI with role-based navigation, labeled controls, loading, empty, and error states; distinct per-view empty-state next actions.
-- Seed realistic demo data; verify first launch; use readable localized dates and accurate status.
-- Run builds, focused tests, and real main-workflow checks, including relevant edge/concurrency cases; never claim unrun checks.
-- Flag overdue incomplete records; preserve keyboard focus; respect reduced-motion.
-- Never overwrite unreadable data without preserving original and verifying backup; state local/remote/synced/backup storage accurately.
-- Final report: max three lines; distinguish implemented from verified; note blockers/untested work.
+- Use appropriate persistence, server-side validation/authorization, database constraints, transactions and concurrency controls.
+- Build responsive UI with role-based navigation, labeled controls, and loading, empty, and error states; each empty state has a next action.
+- Seed realistic demo data; verify first launch; use readable localized dates/status.
+- Run builds, focused tests and real main-workflow checks; never claim unrun checks.
+- Flag overdue records; preserve keyboard focus.
+- Respect reduced motion.
+- Backup before overwriting unreadable data; preserve original if recovery fails. Disclose local/remote/synced/backup storage.
+- Final report max three lines; separate implemented from verified; note blockers/untested work.

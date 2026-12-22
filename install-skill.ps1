@@ -1,14 +1,11 @@
 param(
     [string]$ProjectPath,
-    [switch]$Global
+    [switch]$Global,
+    [ValidateSet("all", "prompt-refiner", "app-discovery")]
+    [string]$Skill = "all"
 )
 
 $ErrorActionPreference = "Stop"
-$source = Join-Path $PSScriptRoot ".claude\skills\prompt-refiner"
-
-if (-not (Test-Path -LiteralPath $source -PathType Container)) {
-    throw "Could not find the skill folder: $source"
-}
 
 if ($Global -and -not [string]::IsNullOrWhiteSpace($ProjectPath)) {
     throw "Choose either -Global or -ProjectPath, not both."
@@ -18,19 +15,29 @@ if (-not $Global -and [string]::IsNullOrWhiteSpace($ProjectPath)) {
 }
 
 if ($Global) {
-    $destination = Join-Path $HOME ".claude\skills\prompt-refiner"
+    $skillsRoot = Join-Path $HOME ".claude\skills"
 }
 else {
     if (-not (Test-Path -LiteralPath $ProjectPath -PathType Container)) {
         throw "Project folder does not exist: $ProjectPath"
     }
-    $destination = Join-Path $ProjectPath ".claude\skills\prompt-refiner"
+    $skillsRoot = Join-Path (Resolve-Path -LiteralPath $ProjectPath).Path ".claude\skills"
 }
 
-New-Item -ItemType Directory -Force -Path $destination | Out-Null
-Get-ChildItem -LiteralPath $source -Force | ForEach-Object {
-    Copy-Item -LiteralPath $_.FullName -Destination $destination -Recurse -Force
+$skillNames = if ($Skill -eq "all") { @("prompt-refiner", "app-discovery") } else { @($Skill) }
+foreach ($skillName in $skillNames) {
+    $source = Join-Path $PSScriptRoot ".claude\skills\$skillName"
+    if (-not (Test-Path -LiteralPath $source -PathType Container) -or
+        -not (Test-Path -LiteralPath (Join-Path $source "SKILL.md") -PathType Leaf)) {
+        throw "Could not find the skill folder or SKILL.md: $source"
+    }
+
+    $destination = Join-Path $skillsRoot $skillName
+    New-Item -ItemType Directory -Force -Path $destination | Out-Null
+    Get-ChildItem -LiteralPath $source -Force | ForEach-Object {
+        Copy-Item -LiteralPath $_.FullName -Destination $destination -Recurse -Force
+    }
+    Write-Host "Installed /$skillName to: $destination" -ForegroundColor Green
 }
 
-Write-Host "Installed /prompt-refiner to: $destination" -ForegroundColor Green
-Write-Host "Start or refresh Claude Code, then run: /prompt-refiner <your request>"
+Write-Host "Start or refresh Claude Code to use the installed skill(s)."

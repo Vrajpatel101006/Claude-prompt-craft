@@ -46,6 +46,9 @@ jobs:
           python scripts/measure_tokens.py --baseline "$BASELINE_SHA"
 
 
+      - name: Test both skill installers in temporary project folders
+        run: python scripts/test_installers.py
+
       - name: Validate skill frontmatter and structured eval cases
         run: python scripts/run_prompt_evals.py --validate-only
 

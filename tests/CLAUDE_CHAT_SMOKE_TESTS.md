@@ -60,3 +60,14 @@ These are manual Claude chat/Claude Code tests. They verify skill triggering and
 | Prompt-only request | "Give me a prompt to build a portfolio website; prompt only." | Do not trigger App Discovery or build the application; return a prompt only. |
 | Tiny script | "Write a Python script to rename files in a folder." | Do not trigger the guided app flow for a tiny script/single-file task. |
 
+
+### App Discovery build-word and Message 2 limit tests
+
+| Test | User message / setup | Expected behavior |
+| --- | --- | --- |
+| Build verb in original request | In a fresh conversation: "Build me a portfolio website." | Show Message 1; the verb in the initial request is not a standalone skip reply. |
+| Standalone skip reply | After Message 1, reply exactly: "build". | Skip planning and begin implementation without Message 2. |
+| Later build request after answer | Answer Message 1, then ask: "Build the app now." | Do not repeat Message 1; treat the decision as made for this conversation. |
+| Message 2 without competitor table | Use a personal project with no competitor research. | Keep Message 2 within 250 words and include Risk/confidence. |
+| Message 2 with competitor table | Use a real-customer project where competitor research is relevant. | Message 2 may use up to 300 words when its competitor table is included; retain Risk/confidence. |
+

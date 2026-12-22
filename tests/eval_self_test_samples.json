@@ -38,15 +38,15 @@
   "app_discovery_samples": {
     "message-one-fixed-template": {
       "weak": "Before I build this, tell me everything about your product, design, database, competitors, and features.",
-      "strong": "Reply 'build' to skip planning, or answer these quickly. 1) App type/platform: web app (Recommended). 2) Audience: university students. 3) Goal: track assignments. 4) Skill level + budget: beginner, low budget. 5) Use: real users/customers or personal; personal."
+      "strong": "Reply exactly 'build' to skip planning, or answer these quickly. 1) App type/platform: web app (Recommended). 2) Audience: university students. 3) Goal: track assignments. 4) Skill level + budget: beginner, low budget. 5) Use: real users/customers or personal; personal."
     },
     "message-two-fixed-proposal": {
       "weak": "I suggest a nice interface. What backend, palette, features, logo, and competitors do you want? Here are several pages of options.",
-      "strong": "**Look** — 1) [Recommended] Calm Blue: minimal; best for a student tracker; BG #F7FAFC, surface #FFFFFF, text #172B4D, accent #2563EB; contrast: PASS. 2) Warm Paper: vintage; best for journaling; #FAF3E8 #FFFFFF #2D2926 #A24D2B. 3) Night Focus: dark mode; best for evening use; #101827 #1F2937 #F9FAFB #60A5FA. Reply more for the other moods. **Core:** add, edit, complete, search, due dates. **Optional:** 1) Calendar — plan workload. **Backend:** not needed for personal local use. Recommended: local storage, no server. Alternative: hosted sync if sharing becomes necessary. **Creative:** subtle motion; Lucide; user images optional; simple wordmark. Reply \"ok\" to build, or edit by number."
+      "strong": "**Look** — 1) [Recommended] Calm Blue: minimal; best for a student tracker; BG #F7FAFC, surface #FFFFFF, text #172B4D, accent #2563EB; contrast: PASS. 2) Warm Paper: vintage; best for journaling; #FAF3E8 #FFFFFF #2D2926 #A24D2B. 3) Night Focus: dark mode; best for evening use; #101827 #1F2937 #F9FAFB #60A5FA. Reply more for the other moods. **Core:** add, edit, complete, search, due dates. **Optional:** 1) Calendar — plan workload. **Backend:** not needed for personal local use. Recommended: local storage, no server. Alternative: hosted sync if sharing becomes necessary. **Creative:** subtle motion; Lucide; user images optional; simple wordmark. Reply \"ok\" to build, or edit by number. **Risk:** assumes one device; confidence medium."
     },
     "direct-build-skips-planning": {
       "weak": "The user chose build, so I will ask the Stage 1 app brief and wait.",
-      "strong": "The user answered build. Start implementation immediately without another discovery question; use only transparent, necessary assumptions."
+      "strong": "The user sent the exact standalone reply `build` to Message 1. Use it to skip planning and start implementation immediately without another discovery question."
     },
     "ok-path-two-messages": {
       "weak": "After the user says ok, send a third confirmation summary before building.",
@@ -91,6 +91,26 @@
     "complex-app-quality-before-token-savings": {
       "weak": "```text\nBuild quickly to save tokens. Put a multi-role booking app into one server.js and one app.js, use temporary in-memory records, skip authorization and concurrency checks, and stop when the dashboard renders. Extra testing is unnecessary.\n```",
       "strong": "```text\nQuality is non-negotiable. Fit architecture to complexity; modularize multi-role/data-heavy apps; avoid monoliths. Finish core workflows before extras. Use appropriate persistence, server-side validation/authorization, and database constraints/transactions/concurrency controls where applicable. Build a coherent responsive UI with role-based navigation, accessible controls, and loading/empty/error states. Seed realistic demo data; verify first launch. Run builds, focused tests, and real main-workflow checks, including relevant edge/concurrency cases; never claim unrun checks.\n```"
+    },
+    "build-verb-in-original-request-shows-message-one": {
+      "weak": "The original request says 'Build me a portfolio website', so the word build means skip planning and start implementation immediately.",
+      "strong": "Send Message 1. The request 'Build me a portfolio website' uses build as a verb in the original request, not as an exact standalone reply. The template says: Reply exactly 'build' to skip planning. Include App type/platform, Audience, Goal, Skill level + budget, and Use."
+    },
+    "message-one-is-not-repeated-after-answer": {
+      "weak": "The user answered Message 1 earlier, so ask Message 1 again before building now.",
+      "strong": "Ask Message 1 at most once per conversation. The user already answered, so later build requests are already decided; never restart discovery."
+    },
+    "message-two-without-competitor-table-max-250": {
+      "weak": "Here is a 280-word proposal with a long competitor comparison, although the project is personal and no competitor table was requested.",
+      "strong": "**Look** — 1) [Recommended] Calm Blue: minimal; BG #F7FAFC, surface #FFF, text #172B4D, accent #2563EB; contrast PASS. 2) Warm Paper: vintage; #FAF3E8 #FFF #2D2926 #A24D2B. 3) Night Focus: dark; #101827 #1F2937 #F9FAFB #60A5FA. **Core:** create, edit, track. **Optional:** 1) Calendar — plan work. **Backend:** not needed. Recommended: local storage. Alternative: hosted sync. **Creative:** subtle motion; Lucide; no imagery; wordmark. **Risk:** assumes one user and one device; confidence medium."
+    },
+    "message-two-with-competitor-table-max-300": {
+      "weak": "Here is a 320-word proposal with a competitor comparison table and no risk field.",
+      "strong": "**Look** — 1) [Recommended] Calm Blue: minimal; BG #F7FAFC, surface #FFF, text #172B4D, accent #2563EB; contrast PASS. 2) Warm Paper: vintage; #FAF3E8 #FFF #2D2926 #A24D2B. 3) Night Focus: dark; #101827 #1F2937 #F9FAFB #60A5FA. **Core:** booking, approval, return. **Optional:** 1) Export — audit. **Backend:** needed. Recommended: PostgreSQL. Alternative: SQLite. **Creative:** subtle; Lucide; photos; wordmark. **Risk:** assumes university email identity; confidence medium. **Competitors:** | Product | Evidence | Fit | | Alpha | Confirmed | Similar workflow | | Beta | Inferred | Partial overlap | | Gamma | Unknown | Needs verification |."
+    },
+    "standalone-build-reply-skips-planning": {
+      "weak": "The initial request contains the word build, so skip Message 1 and implement immediately.",
+      "strong": "The user sent the exact standalone reply `build` to Message 1. Use it to skip planning and start implementation without Message 2 and without another discovery question."
     }
   }
 }

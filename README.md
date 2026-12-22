@@ -142,28 +142,32 @@ Clone the repository, open it as your project, or install the skill into your us
 ### Windows — global
 
 ```powershell
-.\install-skill.ps1 -Global
+.\install-skill.ps1 -Global  # both skills
+.\install-skill.ps1 -Global -Skill app-discovery
 ```
 
 ### Windows — one project
 
 ```powershell
-.\install-skill.ps1 -ProjectPath "C:\path\to\your-project"
+.\install-skill.ps1 -ProjectPath "C:\path\to\your-project"  # both skills
+.\install-skill.ps1 -ProjectPath "C:\path\to\your-project" -Skill prompt-refiner
 ```
 
 ### macOS / Linux — global
 
 ```bash
-bash install-skill.sh --global
+bash install-skill.sh --global  # both skills
+bash install-skill.sh --global --skill app-discovery
 ```
 
 ### macOS / Linux — one project
 
 ```bash
-bash install-skill.sh --project /path/to/your-project
+bash install-skill.sh --project /path/to/your-project  # both skills
+bash install-skill.sh --project /path/to/your-project --skill prompt-refiner
 ```
 
-The installers copy only the skill folder. They can be rerun safely and print the installation path.
+Both installers install both skills by default. Add `--skill app-discovery` or `--skill prompt-refiner` (PowerShell: `-Skill`) to install only one. They can be rerun safely and print each installation path.
 
 **Claude Code invocation is manual-only by default.** The Claude Code copy sets `disable-model-invocation: true`, so Claude will not select the skill on its own. Invoke it when needed:
 
@@ -185,7 +189,7 @@ If you enabled the skill in your Claude account, Claude Code v2.1.273 or later c
 
 App Discovery is for creating a **new** website, web app, mobile app, or application. It does not trigger for existing-project fixes, prompt-only requests, questions or explanations, code reviews, or tiny scripts. It asks once per conversation; a new conversation resets the choice.
 
-The normal guided path uses two fixed-template messages: a compact brief, then one proposal covering three palettes, core and optional features, backend decision, creative defaults, and conditional competitor research. Reply **ok** to build, or edit by number to build immediately. An ambiguous free-text edit gets a confirmation list of at most eight lines; no more than two such lists are shown. **Build** skips planning.
+The normal guided path uses two fixed-template messages: a compact brief, then one proposal covering palettes, core/optional features, backend, creative defaults, risk/confidence, and conditional competitor research. Message 2 is capped at 250 words, or 300 when its competitor table is included. Only an exact standalone reply **build** to Message 1 skips planning; “Build me a portfolio website” does not. Message 1 is asked at most once per conversation. Reply **ok** to build, or edit by number. Ambiguous free-text edits get at most two confirmation lists of eight lines.
 
 On a user's own machine in Claude Code or another local agent, Message 1 may append the optional token-saver block. It is never shown in claude.ai chat or a hosted sandbox, and nothing is installed automatically. References load only when their subject is needed. The build contract preserves confirmed decisions and requires honest verification.
 ## Evaluations and CI
@@ -195,6 +199,7 @@ Validate both skills' frontmatter and eval definitions, local Markdown links, an
 ```bash
 python scripts/run_prompt_evals.py --validate-only
 python scripts/run_prompt_evals.py --self-test
+python scripts/test_installers.py
 python scripts/validate_repo.py
 python scripts/package_skill.py
 python scripts/measure_tokens.py --baseline <main-baseline-sha>

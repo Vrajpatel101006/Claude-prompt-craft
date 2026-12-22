@@ -4,6 +4,13 @@ All notable changes to Claude Prompt Craft are documented here.
 
 ## [Unreleased]
 
+### Changed
+- Clarified that only an exact standalone `build` reply to Message 1 skips planning; initial-request wording does not. Message 1 is asked at most once per conversation.
+- Added the Message 2 Risk/confidence field and conditional 250/300-word limit.
+- Updated Bash and PowerShell installers to install both skills by default, with per-skill selection.
+- Added build-contract mutation tests and temporary-project tests for both installers.
+
+
 ### Added
 - App Discovery mandatory Build Quality Contract: preserve implementation quality while saving tokens; require complexity-fit architecture, working core workflows, appropriate persistence/security, demo verification, responsive role-aware UI, focused workflow tests, and honest reporting.
 - App Discovery Stage 9 post-confirmation build brief: one self-contained copy-paste specification covering every confirmed decision and dropped item, reusable in a new chat with or without the skills.
