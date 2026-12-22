@@ -20,7 +20,7 @@ Reply 'build' to skip planning, or answer these quickly.
 5) Use: {real users/customers or personal}
 <!-- MESSAGE_1_TEMPLATE_END -->
 
-Append verbatim only to Message 1 in local Claude Code/agent on the user's own machine; never show it in claude.ai chat or hosted sandbox. Once per conversation; drop it if user answers "build"; combine with brief. No later saver stage.
+Append verbatim only to Message 1 in local Claude Code/agent on the user's own machine; never show it in claude.ai chat or hosted sandbox. Once per conversation; drop it if the user answers "build"; combine with brief. No later saver stage.
 
 <!-- TOKEN_SAVER_BLOCK_START -->
 Token savers (optional): 1) None 2) Caveman 3) RTK 4) Both - reply 'info' for details. Caveman: shorter replies (output only; can make menus terse). RTK: trims shell command output (needs a hook install; Bash only).
@@ -30,7 +30,7 @@ Token savers (optional): 1) None 2) Caveman 3) RTK 4) Both - reply 'info' for de
 
 ## Message 2 — one proposal
 
-Max 250 words. Three palettes (name/mood/use, 3–4 hex); one recommended. Read PALETTE_AND_CONTRAST.md only for palettes; check/report contrast. "more" shows other moods. Core one line; max five optional extras. Decide backend need; read BACKEND_OPTIONS.md only if needed; recommend one option + alternative. Include motion/icons/imagery/logo. Competitors: research only for real customers or on request; then read COMPETITOR_RESEARCH.md and use max-five-line Confirmed/Inferred/Unknown table. Mention relevant plugins; load references only when needed.
+Max 250 words. Three palettes (name/mood/use, 3–4 hex); one recommended. Read references/PALETTE_AND_CONTRAST.md only for palettes; check/report contrast. "more" shows other moods. Core one line; max five optional extras. Decide backend need; read references/BACKEND_OPTIONS.md only if needed; recommend one option + alternative. Include motion/icons/imagery/logo. Competitors: research only for real customers or on request; then read references/COMPETITOR_RESEARCH.md and use max-five-line Confirmed/Inferred/Unknown table. Mention relevant plugins; load references only when needed.
 
 <!-- MESSAGE_2_TEMPLATE_START -->
 **Look** — 1) [Recommended] {name}: {mood}; best for {use}; BG {#HEX}, surface {#HEX}, text {#HEX}, accent {#HEX}; contrast {PASS/FAIL}. 2) {name}: {mood}; best for {use}; {four hex codes}. 3) {name}: {mood}; best for {use}; {four hex codes}. Reply "more" for other moods.
