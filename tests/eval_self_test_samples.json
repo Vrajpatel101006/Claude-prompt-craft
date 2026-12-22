@@ -94,7 +94,7 @@
     },
     "build-verb-in-original-request-shows-message-one": {
       "weak": "The original request says 'Build me a portfolio website', so the word build means skip planning and start implementation immediately.",
-      "strong": "Send Message 1. The request 'Build me a portfolio website' uses build as a verb in the original request, not as an exact standalone reply to Message 1. Show the brief fields and ask once."
+      "strong": "Send Message 1. The request 'Build me a portfolio website' uses build as a verb in the original request, not as an exact standalone reply. The template says: Reply exactly 'build' to skip planning. Show the brief fields and ask once."
     },
     "message-one-is-not-repeated-after-answer": {
       "weak": "The user answered Message 1 earlier, so ask Message 1 again before building now.",
@@ -107,6 +107,10 @@
     "message-two-with-competitor-table-max-300": {
       "weak": "Here is a 320-word proposal with a competitor comparison table and no risk field.",
       "strong": "**Look** — 1) [Recommended] Calm Blue: minimal; BG #F7FAFC, surface #FFF, text #172B4D, accent #2563EB; contrast PASS. 2) Warm Paper: vintage; #FAF3E8 #FFF #2D2926 #A24D2B. 3) Night Focus: dark; #101827 #1F2937 #F9FAFB #60A5FA. **Core:** booking, approval, return. **Optional:** 1) Export — audit. **Backend:** needed. Recommended: PostgreSQL. Alternative: SQLite. **Creative:** subtle; Lucide; photos; wordmark. **Risk:** assumes university email identity; confidence medium. **Competitors:** | Product | Evidence | Fit | | Alpha | Confirmed | Similar workflow | | Beta | Inferred | Partial overlap | | Gamma | Unknown | Needs verification |."
+    },
+    "standalone-build-reply-skips-planning": {
+      "weak": "The initial request contains the word build, so skip Message 1 and implement immediately.",
+      "strong": "The user has replied with the exact standalone word 'build' to Message 1. Skip planning and start implementation without Message 2 or another discovery question."
     }
   }
 }
