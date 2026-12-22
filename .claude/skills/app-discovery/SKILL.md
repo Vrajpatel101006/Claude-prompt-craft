@@ -26,11 +26,11 @@ Append verbatim only to Message 1 in local Claude Code/agent on the user's own m
 Token savers (optional): 1) None 2) Caveman 3) RTK 4) Both - reply 'info' for details. Caveman: shorter replies (output only; can make menus terse). RTK: trims shell command output (needs a hook install; Bash only).
 <!-- TOKEN_SAVER_BLOCK_END -->
 
-"info" is excluded. Read references/TOKEN_SAVERS.md only for info or choices 2–4; label project-reported vs independently measured. For optional saver tools only, verify official docs before manual setup; if unavailable, link the official repo and give no commands from memory. Never install these tools automatically; choice 1 needs no research.
+"info" is excluded. Read references/TOKEN_SAVERS.md only for info or choices 2–4; label project-reported vs independently measured. For optional saver tools only, re-check the selected official docs before manual setup; if unavailable, link the official repo and give no commands from memory. Never install these tools automatically; choice 1 needs no research.
 
 ## Message 2 — one proposal
 
-Max 250 words. Give three palettes (mood/use and 3–4 hex), recommend one; consult references/PALETTE_AND_CONTRAST.md and check contrast. State core features and up to five justified extras. Choose a backend; consult references/BACKEND_OPTIONS.md only if needed. Specify motion, icons, imagery, logo. Research competitors only for real customers or on request; consult references/COMPETITOR_RESEARCH.md and summarize in a five-line Confirmed/Inferred/Unknown table. Mention relevant plugins.
+Max 250 words. Give three palettes (mood/use and 3–4 hex), recommend one; consult references/PALETTE_AND_CONTRAST.md and check contrast. State core features and up to five justified extras. Choose a backend; consult references/BACKEND_OPTIONS.md only if needed. Specify motion, icons, imagery, logo. Research competitors only for real customers or on request; consult references/COMPETITOR_RESEARCH.md and summarize in a five-line Confirmed/Inferred/Unknown table. 
 
 <!-- MESSAGE_2_TEMPLATE_START -->
 **Look** — 1) [Recommended] {name}: {mood}; best for {use}; BG {#HEX}, surface {#HEX}, text {#HEX}, accent {#HEX}; contrast {PASS/FAIL}. 2) {name}: {mood}; best for {use}; {four hex codes}. 3) {name}: {mood}; best for {use}; {four hex codes}. Reply "more" for other moods.
