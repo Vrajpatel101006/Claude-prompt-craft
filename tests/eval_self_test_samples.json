@@ -94,7 +94,7 @@
     },
     "build-verb-in-original-request-shows-message-one": {
       "weak": "The original request says 'Build me a portfolio website', so the word build means skip planning and start implementation immediately.",
-      "strong": "Send Message 1. The request 'Build me a portfolio website' uses build as a verb in the original request, not as an exact standalone reply. The template says: Reply exactly 'build' to skip planning. Show the brief fields and ask once."
+      "strong": "Send Message 1. The request 'Build me a portfolio website' uses build as a verb in the original request, not as an exact standalone reply. The template says: Reply exactly 'build' to skip planning. Include App type/platform, Audience, Goal, Skill level + budget, and Use."
     },
     "message-one-is-not-repeated-after-answer": {
       "weak": "The user answered Message 1 earlier, so ask Message 1 again before building now.",
