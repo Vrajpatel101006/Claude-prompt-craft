@@ -30,7 +30,7 @@ Token savers (optional): 1) None 2) Caveman 3) RTK 4) Both - reply 'info' for de
 
 ## Message 2 — one proposal
 
-Max 250 words; 300 with competitor table. Give three palettes; recommend one and check contrast. State core and up to five extras. Choose a backend; read its reference if needed. Research only for real users or on request; label Confirmed/Inferred/Unknown. 
+Max 250 words; 300 with competitor table. Provide three palettes via references/PALETTE_AND_CONTRAST.md; check contrast. State core and up to five extras. Choose backend; read references/BACKEND_OPTIONS.md only if needed. Read references/COMPETITOR_RESEARCH.md only for real users or on request; label Confirmed/Inferred/Unknown. 
 
 <!-- MESSAGE_2_TEMPLATE_START -->
 **Look** — 1) [Recommended] {name}: {mood}; best for {use}; BG {#HEX}, surface {#HEX}, text {#HEX}, accent {#HEX}; contrast {PASS/FAIL}. 2) {name}: {mood}; best for {use}; {four hex codes}. 3) {name}: {mood}; best for {use}; {four hex codes}. Reply "more" for other moods.
