@@ -30,7 +30,7 @@ Token savers (optional): 1) None 2) Caveman 3) RTK 4) Both - reply 'info' for de
 
 ## Message 2 — one proposal
 
-Fill once; no extra text; max 250 words. Offer three palettes (name/mood/use, 3–4 hex); mark one recommended. Read references/PALETTE_AND_CONTRAST.md only for palettes; silently check chosen contrast and report PASS/FAIL. "more" shows remaining moods: premium/luxury, vintage/retro, minimal, bold, dark mode. Core: one line; up to five numbered optional extras with one-line reasons. Decide backend need first; read references/BACKEND_OPTIONS.md if needed; recommend one option and one alternative, two lines each. Include animation, icons, imagery, logo. Research only for real customers or on request; read references/COMPETITOR_RESEARCH.md only then; table max five lines labelled Confirmed/Inferred/Unknown. Plugin: one line only for a relevant search result. Read references once; never reread.
+Max 250 words; no extra text. Three palettes (name/mood/use, 3–4 hex); mark one recommended. Read PALETTE_AND_CONTRAST.md only for palettes; check/report contrast PASS/FAIL. "more" shows other moods. Core one line; max five numbered extras with reasons. Decide backend need first; read BACKEND_OPTIONS.md if needed; recommend one option and one alternative (two lines each). Include animation, icons, imagery, logo. Research only for real customers or on request; then read COMPETITOR_RESEARCH.md and use a max-five-line Confirmed/Inferred/Unknown table. Mention relevant plugins; read references.
 
 <!-- MESSAGE_2_TEMPLATE_START -->
 **Look** — 1) [Recommended] {name}: {mood}; best for {use}; BG {#HEX}, surface {#HEX}, text {#HEX}, accent {#HEX}; contrast {PASS/FAIL}. 2) {name}: {mood}; best for {use}; {four hex codes}. 3) {name}: {mood}; best for {use}; {four hex codes}. Reply "more" for other moods.
@@ -45,19 +45,21 @@ Reply "ok" to build, or edit by number.
 ## Replies and limits
 
 - "build" skips; "ok" accepts Message 2 and builds.
-- Numbered edits apply directly; start build reply "Building with: ..."; no confirmation.
-- Free-text/ambiguous edits: at most eight lines ending "ok?". Show one revised list after another edit; never show more than two edit-confirmation lists. After the second, apply clear edits only; stop rather than guess. "ok" builds.
-- "skip this" skips only that item; "skip the rest", "stop", or "just build it" ends planning and builds without a summary.
-- Normal "ok" and numbered-edit paths use at most two assistant messages; free-text may use three; "info" is excluded. No restating, extra questions, or filler; compact lines, one-line reasons, web only when needed.
-- On pushback, re-check evidence, correct errors, state uncertainty; don't dig in or concede inaccurately.
+- Numbered edits apply directly; build reply starts "Building with: ..."; no confirmation.
+- Ambiguous/free-text: max eight lines ending "ok?". Show one revised list after another edit; never show more than two edit-confirmation lists. After the second, apply clear edits only or stop; "ok" builds.
+- "skip this" skips only that item; "skip the rest", "stop", or "just build it" ends planning and builds without summary.
+- Normal "ok" and numbered-edit paths use at most two assistant messages; free-text may use three; "info" excluded. No restatement or extra questions; concise reasons; web only when needed.
+- On pushback, re-check evidence, correct errors, and state uncertainty.
 
 ## Build contract
 
-- Honor every confirmed decision; no silent omission or replacement.
-- Explain blockers before building; get approval before changes.
-- Use readable localized dates; distinct per-view empty states and next actions.
-- Flag overdue incomplete records; preserve keyboard focus after actions.
-- Never overwrite unreadable data without preserving the original and verifying a backup.
-- Respect reduced motion; provide visible, programmatic labels for every input.
-- State local/remote/synced/backup storage accurately.
-- Final report: at most three lines; distinguish implemented from verified.
+- Quality is non-negotiable: save planning tokens, not implementation or needed verification.
+- Honor confirmed decisions; surface blockers; get approval before substitutes.
+- Fit architecture to complexity; modularize multi-role/data-heavy apps; avoid monoliths/overbuilding.
+- Finish core workflows before extras; every primary action works.
+- Use appropriate persistence, server-side validation/authorization, and database constraints/transactions/concurrency controls where applicable.
+- Build a coherent responsive UI with role-based navigation, accessible controls, and loading/empty/error states.
+- Seed realistic demo data; verify first launch; use localized dates and accurate status.
+- Run builds, focused tests, and real main-workflow checks, including relevant edge/concurrency cases; never claim unrun checks.
+- Keep empty-state next actions, overdue indicators, keyboard focus, reduced motion, input labels, truthful storage, and backup-before-repair for unreadable data.
+- Final report: max three lines; distinguish implemented from verified; note blockers/untested work.

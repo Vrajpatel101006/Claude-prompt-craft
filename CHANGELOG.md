@@ -5,6 +5,7 @@ All notable changes to Claude Prompt Craft are documented here.
 ## [Unreleased]
 
 ### Added
+- App Discovery mandatory Build Quality Contract: preserve implementation quality while saving tokens; require complexity-fit architecture, working core workflows, appropriate persistence/security, demo verification, responsive role-aware UI, focused workflow tests, and honest reporting.
 - App Discovery Stage 9 post-confirmation build brief: one self-contained copy-paste specification covering every confirmed decision and dropped item, reusable in a new chat with or without the skills.
 - App Discovery build fidelity gate and finish check: block on unavailable confirmed decisions rather than silently substituting, and verify readable dates, per-view empty states, overdue indicators, focus retention, and backup-before-overwrite data protection.
 - Prompt Refiner task-specific application-building, UI-building, and GitHub safety references that load only when relevant; validators and Claude chat ZIP manifests updated for the references.

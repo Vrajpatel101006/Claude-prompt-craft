@@ -274,6 +274,28 @@ def validate_app_discovery_frontmatter() -> list[str]:
     contract_items = re.findall(r"(?m)^- ", contract.group(1))
     if len(contract_items) > 12:
         raise ValueError(f"Build contract exceeds 12 one-line items ({len(contract_items)}).")
+    contract_text = contract.group(1).lower()
+    required_build_guidance = (
+        "quality is non-negotiable",
+        "fit architecture to complexity",
+        "finish core workflows before extras",
+        "appropriate persistence",
+        "server-side validation",
+        "authorization",
+        "database constraints",
+        "transactions",
+        "concurrency controls",
+        "role-based navigation",
+        "loading/empty/error states",
+        "realistic demo data",
+        "first launch",
+        "focused tests",
+        "real main-workflow checks",
+        "never claim unrun checks",
+    )
+    missing_guidance = [phrase for phrase in required_build_guidance if phrase not in contract_text]
+    if missing_guidance:
+        raise ValueError("App Discovery Build Quality Contract is missing: " + ", ".join(missing_guidance))
 
     reference_caps = {
         "PALETTE_AND_CONTRAST.md": (ROOT / ".claude/skills/app-discovery/references/PALETTE_AND_CONTRAST.md", 400),
@@ -298,6 +320,7 @@ def validate_only() -> int:
     print("PASS: Claude Code invocation is manual-only; skill frontmatter does not pre-authorize tools; prompt-only and refine-and-run modes are documented.")
     print("PASS: standard compatibility metadata is present for Claude chat packaging.")
     print("PASS: App Discovery has fixed Message 1 and Message 2 templates within word limits; normal build paths use two assistant messages.")
+    print("PASS: App Discovery Build Quality Contract requires complexity-fit architecture, working workflows, data integrity, demo verification, and honest testing.")
     print("PASS: numbered edits build without confirmation; free-text confirmations are capped at two lists of eight lines or fewer.")
     print("PASS: token savers are local-agent-only, optional, manually installed, and require current official-doc verification.")
     print("PASS: App Discovery and Prompt Refiner descriptions, skill size, and conditional reference word caps are valid.")
