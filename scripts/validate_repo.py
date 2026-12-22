@@ -37,6 +37,7 @@ REQUIRED = [
     "scripts/run_prompt_evals.py",
     "scripts/measure_tokens.py",
     "scripts/package_skill.py",
+    "scripts/test_installers.py",
     "install-skill.ps1",
     "install-skill.sh",
     "CHANGELOG.md",
