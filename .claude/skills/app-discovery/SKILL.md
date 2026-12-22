@@ -26,11 +26,11 @@ Append verbatim only to Message 1 in local Claude Code/agent on the user's own m
 Token savers (optional): 1) None 2) Caveman 3) RTK 4) Both - reply 'info' for details. Caveman: shorter replies (output only; can make menus terse). RTK: trims shell command output (needs a hook install; Bash only).
 <!-- TOKEN_SAVER_BLOCK_END -->
 
-"info" is excluded. Read references/TOKEN_SAVERS.md only for info or choices 2–4; label project-reported vs independently measured. For 2–4, re-check the selected official docs before manual steps; if unavailable, link official repo and give no commands from memory. Never install automatically; choice 1 needs no research.
+"info" is excluded. Read references/TOKEN_SAVERS.md only for info or choices 2–4; label project-reported vs independently measured. For optional saver tools only, verify official docs before manual setup; if unavailable, link the official repo and give no commands from memory. Never install these tools automatically; choice 1 needs no research.
 
 ## Message 2 — one proposal
 
-Max 250 words. Three palettes (name/mood/use, 3–4 hex); one recommended. Read references/PALETTE_AND_CONTRAST.md only for palettes; check/report contrast. "more" shows other moods. Core one line; max five optional extras. Decide backend need; read references/BACKEND_OPTIONS.md only if needed; recommend one option + alternative. Include motion/icons/imagery/logo. Competitors: research only for real customers or on request; then read references/COMPETITOR_RESEARCH.md and use max-five-line Confirmed/Inferred/Unknown table. Mention relevant plugins; load references only when needed.
+Max 250 words. Give three palettes (mood/use and 3–4 hex), recommend one; consult references/PALETTE_AND_CONTRAST.md and check contrast. State core features and up to five justified extras. Choose a backend; consult references/BACKEND_OPTIONS.md only if needed. Specify motion, icons, imagery, logo. Research competitors only for real customers or on request; consult references/COMPETITOR_RESEARCH.md and summarize in a five-line Confirmed/Inferred/Unknown table. Mention relevant plugins.
 
 <!-- MESSAGE_2_TEMPLATE_START -->
 **Look** — 1) [Recommended] {name}: {mood}; best for {use}; BG {#HEX}, surface {#HEX}, text {#HEX}, accent {#HEX}; contrast {PASS/FAIL}. 2) {name}: {mood}; best for {use}; {four hex codes}. 3) {name}: {mood}; best for {use}; {four hex codes}. Reply "more" for other moods.
@@ -44,18 +44,18 @@ Reply "ok" to build, or edit by number.
 
 ## Replies and limits
 
-- "build" skips; "ok" accepts Message 2 and builds.
-- Numbered edits apply directly; build reply starts "Building with: ..."; no confirmation.
-- Ambiguous/free-text: max eight lines ending "ok?". Show one revised list after another edit; never show more than two edit-confirmation lists. After the second, apply clear edits only or stop; "ok" builds.
-- "skip this" skips only that item; "skip the rest", "stop", or "just build it" ends planning and builds without summary.
-- Normal "ok" and numbered-edit paths use at most two assistant messages; free-text may use three; "info" excluded. No restatement or extra questions; concise reasons; web only when needed.
-- On pushback, re-check evidence, correct errors, and state uncertainty.
+- "build" skips; "ok" accepts and builds. Numbered edits apply directly; start the build reply "Building with: ...".
+- Ambiguous edits: max eight lines ending "ok?"; one revised list after another edit; never exceed two confirmation lists. After the second, apply clear edits or stop.
+- "skip this" skips one item; "skip the rest", "stop", or "just build it" ends planning and builds.
+- "ok"/numbered edits take at most two assistant messages; free-text may take three; "info" excluded. Avoid restating or extra questions; be concise; browse only when useful.
+- On pushback, re-check evidence; state uncertainty.
 
 ## Build contract
 
 - Quality is non-negotiable: save planning tokens, not implementation or needed verification.
 - Honor every confirmed decision; explain blockers before building; get approval before substitutes.
-- Fit architecture to complexity; modularize multi-role/data-heavy apps; avoid monoliths/overbuilding.
+- Check runtime/package-manager access first. Install required project dependencies when permitted; do not assume installs are disabled. If blocked, explain and adapt.
+- Fit architecture to complexity; modularize multi-role/data-heavy apps; avoid overbuilding.
 - Finish core workflows before extras; every primary action works.
 - Use appropriate persistence, server-side validation/authorization, and database constraints/transactions/concurrency controls where applicable.
 - Build responsive UI with role-based navigation, labeled controls, loading, empty, and error states; distinct per-view empty-state next actions.
