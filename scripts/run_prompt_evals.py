@@ -234,7 +234,6 @@ def test_app_discovery_contract_mutations(source: str) -> list[str]:
 def validate_app_discovery_frontmatter() -> list[str]:
     source = APP_SKILL_FILE.read_text(encoding="utf-8")
     validate_app_discovery_contract_phrases(source)
-    validate_app_discovery_contract_phrases(source)
     if not source.startswith("---\n"):
         raise ValueError("App Discovery SKILL.md must start with YAML frontmatter.")
     parts = source.split("---", 2)
