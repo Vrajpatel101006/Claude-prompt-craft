@@ -30,7 +30,7 @@ Token savers (optional): 1) None 2) Caveman 3) RTK 4) Both - reply 'info' for de
 
 ## Message 2 — one proposal
 
-Max 250 words; 300 only with a competitor table. Give three palettes, recommend one and check contrast. State core and up to five extras. Choose a backend; read its reference only if needed. Research competitors only for real users or on request; label findings Confirmed/Inferred/Unknown. 
+Max 250 words; 300 with competitor table. Give three palettes; recommend one and check contrast. State core and up to five extras. Choose a backend; read its reference if needed. Research only for real users or on request; label Confirmed/Inferred/Unknown. 
 
 <!-- MESSAGE_2_TEMPLATE_START -->
 **Look** — 1) [Recommended] {name}: {mood}; best for {use}; BG {#HEX}, surface {#HEX}, text {#HEX}, accent {#HEX}; contrast {PASS/FAIL}. 2) {name}: {mood}; best for {use}; {four hex codes}. 3) {name}: {mood}; best for {use}; {four hex codes}. Reply "more" for other moods.
@@ -55,13 +55,13 @@ Reply "ok" to build, or edit by number.
 ## Build contract
 
 - Quality is non-negotiable: save planning tokens, not implementation or needed verification.
-- Honor confirmed decisions; explain blockers and get approval before substitutes.
-- Match architecture to complexity; modularize multi-role/data-heavy apps; avoid monoliths/overbuilding.
+- Honor confirmed decisions; explain blockers; get approval before substitutes.
+- Fit architecture to complexity; modularize multi-role/data-heavy apps; avoid monoliths/overbuilding.
 - Finish core workflows before extras; every primary action works.
-- Use persistence, server-side validation/authorization, database constraints, transactions, and concurrency controls where appropriate.
-- Build responsive role-based UI with labels, loading/empty/error states, and a next action per empty state.
+- Use appropriate persistence, server-side validation/authorization, database constraints, transactions and concurrency controls.
+- Build responsive UI with role-based navigation, labeled controls, and loading, empty, and error states; each empty state has a next action.
 - Seed realistic demo data; verify first launch; use readable localized dates/status.
-- Run builds, focused tests and real main/edge workflows; never claim unrun checks.
+- Run builds, focused tests and real main-workflow checks; never claim unrun checks.
 - Flag overdue records; preserve keyboard focus and reduced motion.
-- Backup before overwriting unreadable data; preserve the original if recovery fails. Disclose local/remote/synced/backup storage accurately.
-- Final report max three lines; distinguish implemented/verified; note blockers/untested work.
+- Backup before overwriting unreadable data; preserve original if recovery fails. Disclose local/remote/synced/backup storage.
+- Final report max three lines; separate implemented from verified; note blockers/untested work.
