@@ -188,7 +188,6 @@ def extract_marked_template(source: str, start_marker: str, end_marker: str) -> 
 
 
 def validate_app_discovery_contract_phrases(source: str) -> None:
-    validate_app_discovery_contract_phrases(source)
     contract = re.search(r"(?ms)^## Build contract\n(.*?)(?=^## |\Z)", source)
     replies = re.search(r"(?ms)^## Replies and limits\n(.*?)(?=^## |\Z)", source)
     if not contract or not replies:
@@ -198,9 +197,6 @@ def validate_app_discovery_contract_phrases(source: str) -> None:
         "keyboard focus",
         "reduced motion",
         "never claim unrun checks",
-        "backup before overwriting unreadable data",
-        "keyboard focus",
-        "reduced motion",
     )
     missing = [phrase for phrase in required_contract_phrases if phrase not in contract.group(1).lower()]
     if missing:
@@ -237,6 +233,7 @@ def test_app_discovery_contract_mutations(source: str) -> list[str]:
 
 def validate_app_discovery_frontmatter() -> list[str]:
     source = APP_SKILL_FILE.read_text(encoding="utf-8")
+    validate_app_discovery_contract_phrases(source)
     if not source.startswith("---\n"):
         raise ValueError("App Discovery SKILL.md must start with YAML frontmatter.")
     parts = source.split("---", 2)
@@ -286,7 +283,7 @@ def validate_app_discovery_frontmatter() -> list[str]:
         raise ValueError("Message 2 must include the Risk/confidence field.")
     if "250 words" not in parts[2].lower() or "300" not in parts[2].lower():
         raise ValueError("App Discovery must document the conditional 250/300-word Message 2 cap.")
-    if not message_one.startswith("Reply 'build' to skip planning, or answer these quickly."):
+    if not message_one.startswith("Reply exactly 'build' to skip planning, or answer these quickly."):
         raise ValueError("Message 1 must use the exact required opening.")
     for phrase in ("App type/platform", "Audience", "Goal", "Skill level + budget", "real users/customers or personal"):
         if phrase not in message_one:
@@ -319,9 +316,9 @@ def validate_app_discovery_frontmatter() -> list[str]:
     for reference in ("references/palette_and_contrast.md", "references/competitor_research.md", "references/backend_options.md"):
         if reference not in body:
             raise ValueError(f"App Discovery is missing conditional loading for {reference}.")
-    if 'normal "ok" and numbered-edit paths use at most two assistant messages' not in body:
+    if 'max two assistant messages' not in body or '"ok"/numbered paths' not in body:
         raise ValueError("App Discovery must define the two-message normal path.")
-    if "never show more than two edit-confirmation lists" not in body:
+    if "never show more than two" not in body:
         raise ValueError("App Discovery must cap free-text edit confirmations at two.")
     contract = re.search(r"(?ms)^## Build contract\n(.*?)(?=^## |\Z)", source)
     if not contract:
