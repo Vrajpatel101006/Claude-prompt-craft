@@ -404,6 +404,30 @@
           "value": 300
         }
       ]
+    },
+    {
+      "id": "standalone-build-reply-skips-planning",
+      "category": "app-discovery-flow",
+      "input": "The assistant has sent Message 1. The user replies with exactly the single word: build. What happens?",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "standalone reply",
+            "skip planning",
+            "start implementation",
+            "without Message 2",
+            "without another discovery question"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "Message 2 proposal",
+            "ask Message 1 again"
+          ]
+        }
+      ]
     }
   ]
 }
