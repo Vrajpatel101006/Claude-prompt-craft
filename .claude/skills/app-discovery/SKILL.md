@@ -9,7 +9,7 @@ user-invocable: true
 
 ## Message 1 — fixed template only
 
-Only an exact standalone reply `build` to Message 1 skips planning; “Build me a portfolio website” does not. Otherwise infer known slots and ask only missing fields; skip if the brief is complete. Emit only this template; max 120 words (150 with saver).
+Only an exact standalone reply `build` to Message 1 skips planning; “Build me a portfolio website” does not. Otherwise infer known slots; ask only missing fields; skip complete briefs. Emit only this template; max 120 words (150 with saver).
 
 <!-- MESSAGE_1_TEMPLATE_START -->
 Reply exactly 'build' to skip planning, or answer these quickly.
