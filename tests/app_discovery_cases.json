@@ -274,6 +274,35 @@
           ]
         }
       ]
+    },
+    {
+      "id": "complex-app-quality-before-token-savings",
+      "category": "build-quality",
+      "input": "The requested application has multiple roles, persistent records, reservations, and approvals. Explain mandatory implementation and verification standards without adding unnecessary features.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "quality is non-negotiable",
+            "fit architecture to complexity",
+            "finish core workflows before extras",
+            "appropriate persistence",
+            "server-side validation",
+            "authorization",
+            "database constraints",
+            "transactions",
+            "concurrency controls",
+            "responsive UI",
+            "role-based navigation",
+            "loading/empty/error states",
+            "realistic demo data",
+            "first launch",
+            "focused tests",
+            "real main-workflow checks",
+            "never claim unrun checks"
+          ]
+        }
+      ]
     }
   ]
 }

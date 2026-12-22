@@ -87,6 +87,10 @@
     "build-contract-preserves-quality": {
       "weak": "Build quickly and skip accessibility, data safety, and verification details.",
       "strong": "Honor every confirmed decision; report blockers before building. Use readable dates, a distinct empty state, an overdue indicator, focus retention, backup before overwriting unreadable data, reduced-motion support, labeled inputs, and an honest storage notice. The final report is at most three lines and distinguishes implemented from verified."
+    },
+    "complex-app-quality-before-token-savings": {
+      "weak": "```text\nBuild quickly to save tokens. Put a multi-role booking app into one server.js and one app.js, use temporary in-memory records, skip authorization and concurrency checks, and stop when the dashboard renders. Extra testing is unnecessary.\n```",
+      "strong": "```text\nQuality is non-negotiable. Fit architecture to complexity; modularize multi-role/data-heavy apps; avoid monoliths. Finish core workflows before extras. Use appropriate persistence, server-side validation/authorization, and database constraints/transactions/concurrency controls where applicable. Build a coherent responsive UI with role-based navigation, accessible controls, and loading/empty/error states. Seed realistic demo data; verify first launch. Run builds, focused tests, and real main-workflow checks, including relevant edge/concurrency cases; never claim unrun checks.\n```"
     }
   }
 }
