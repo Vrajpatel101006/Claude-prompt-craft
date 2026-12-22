@@ -26,11 +26,19 @@ Append verbatim only to Message 1 in local Claude Code/agent on the user's own m
 Token savers (optional): 1) None 2) Caveman 3) RTK 4) Both - reply 'info' for details. Caveman: shorter replies (output only; can make menus terse). RTK: trims shell command output (needs a hook install; Bash only).
 <!-- TOKEN_SAVER_BLOCK_END -->
 
+ fix/app-discovery-package-install-policy
 "info" is excluded. Read references/TOKEN_SAVERS.md only for info or choices 2–4; label project-reported vs independently measured. For optional saver tools only, verify official docs before manual setup; if unavailable, link the official repo and give no commands from memory. Never install these tools automatically; choice 1 needs no research.
 
 ## Message 2 — one proposal
 
 Max 250 words. Give three palettes (mood/use and 3–4 hex), recommend one; consult references/PALETTE_AND_CONTRAST.md and check contrast. State core features and up to five justified extras. Choose a backend; consult references/BACKEND_OPTIONS.md only if needed. Specify motion, icons, imagery, logo. Research competitors only for real customers or on request; consult references/COMPETITOR_RESEARCH.md and summarize in a five-line Confirmed/Inferred/Unknown table. Mention relevant plugins.
+
+"info" is excluded. Read references/TOKEN_SAVERS.md only for info or choices 2–4; label project-reported vs independently measured. For optional saver tools only, re-check the selected official docs before manual setup; if unavailable, link the official repo and give no commands from memory. Never install automatically; choice 1 needs no research.
+
+## Message 2 — one proposal
+
+Max 250 words. Give three palettes (mood/use and 3–4 hex), recommend one; consult references/PALETTE_AND_CONTRAST.md and check contrast. State core features and up to five justified extras. Choose a backend; consult references/BACKEND_OPTIONS.md only if needed. Research competitors only for real customers or on request; consult references/COMPETITOR_RESEARCH.md and summarize in a five-line Confirmed/Inferred/Unknown table. 
+ main
 
 <!-- MESSAGE_2_TEMPLATE_START -->
 **Look** — 1) [Recommended] {name}: {mood}; best for {use}; BG {#HEX}, surface {#HEX}, text {#HEX}, accent {#HEX}; contrast {PASS/FAIL}. 2) {name}: {mood}; best for {use}; {four hex codes}. 3) {name}: {mood}; best for {use}; {four hex codes}. Reply "more" for other moods.
@@ -45,9 +53,15 @@ Reply "ok" to build, or edit by number.
 ## Replies and limits
 
 - "build" skips; "ok" accepts and builds. Numbered edits apply directly; start the build reply "Building with: ...".
+ fix/app-discovery-package-install-policy
 - Ambiguous edits: max eight lines ending "ok?"; one revised list after another edit; never exceed two confirmation lists. After the second, apply clear edits or stop.
 - "skip this" skips one item; "skip the rest", "stop", or "just build it" ends planning and builds.
 - "ok"/numbered edits take at most two assistant messages; free-text may take three; "info" excluded. Avoid restating or extra questions; be concise; browse only when useful.
+
+- Ambiguous edits: max eight lines ending "ok?"; one revised list after another edit; never show more than two edit-confirmation lists. After the second, apply clear edits or stop.
+- "skip this" skips one item; "skip the rest", "stop", or "just build it" ends planning and builds.
+- Normal "ok" and numbered-edit paths use at most two assistant messages; free-text may take three; "info" excluded. Avoid restating or extra questions; be concise; browse only when useful.
+main
 - On pushback, re-check evidence; state uncertainty.
 
 ## Build contract
