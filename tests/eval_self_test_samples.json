@@ -46,7 +46,7 @@
     },
     "direct-build-skips-planning": {
       "weak": "The user chose build, so I will ask the Stage 1 app brief and wait.",
-      "strong": "The user sent the exact standalone reply `build` to Message 1. This standalone reply skips planning; start implementation immediately, without Message 2 and without another discovery question."
+      "strong": "The user sent the exact standalone reply `build` to Message 1. This skips planning; start implementation immediately without another discovery question."
     },
     "ok-path-two-messages": {
       "weak": "After the user says ok, send a third confirmation summary before building.",
@@ -110,7 +110,7 @@
     },
     "standalone-build-reply-skips-planning": {
       "weak": "The initial request contains the word build, so skip Message 1 and implement immediately.",
-      "strong": "The user replied with the exact standalone word `build` to Message 1. This standalone reply skips planning; start implementation without Message 2 and without another discovery question."
+      "strong": "The user sent the exact standalone reply `build` to Message 1. This skips planning; start implementation without Message 2 and without another discovery question."
     }
   }
 }
