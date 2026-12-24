@@ -38,6 +38,9 @@ jobs:
       - name: Compile Python scripts
         run: python -m compileall -q scripts
 
+      - name: Validate Claude directory plugin bundles
+        run: python scripts/validate_directory_plugins.py
+
       - name: Measure App Discovery tokens against the pre-branch baseline
         env:
           BASELINE_SHA: bc78b4758c553aef4314cfe68633cf75733d2267
