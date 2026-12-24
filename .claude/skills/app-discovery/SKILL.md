@@ -62,7 +62,7 @@ Token savers (optional): 1) None 2) Caveman 3) RTK 4) Both - reply 'info' for de
 
 ## Build contract
 
-- Efficiency: scaffold once, batch calls, and review targeted diffs/searches; avoid rereading unchanged files.
+- Quality is non-negotiable: scaffold once, batch calls, and review targeted diffs/searches; avoid rereading unchanged files.
 - Verification: never skip implementation or required checks; fix failures and rerun affected checks.
 - Honor confirmed decisions; explain blockers; get approval before substitutes.
 - Fit architecture to complexity; modularize multi-role/data-heavy apps; avoid monoliths/overbuilding.
