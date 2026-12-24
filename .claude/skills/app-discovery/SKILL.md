@@ -23,7 +23,7 @@ Reply exactly 'build' to skip planning, or answer these quickly.
 
 ## Message 2 — one proposal
 
-Max 400 words; 500 with competitor table or in quality mode. Read references/PALETTE_AND_CONTRAST.md for three palettes; check contrast. Read references/DESIGN_BAR.md once; derive Design system, Screens, Responsive + motion and testable Acceptance from it. Read references/BACKEND_OPTIONS.md only if a backend is needed. Read references/COMPETITOR_RESEARCH.md only for real users or on request; label Confirmed/Inferred/Unknown. 
+Max 400 words; 500 with competitor table or in quality mode. Read references/PALETTE_AND_CONTRAST.md for three palettes; check contrast. Read references/DESIGN_BAR.md once; derive Design system, Screens, Responsive + motion and testable Acceptance from it. Read references/BACKEND_OPTIONS.md only if a backend is needed. Read references/COMPETITOR_RESEARCH.md only for real users or on request; label Confirmed/Inferred/Unknown.
 
 <!-- MESSAGE_2_TEMPLATE_START -->
 **Look** — 1) [Recommended] {name}: {mood}; best for {use}; BG {#HEX}, surface {#HEX}, text {#HEX}, accent {#HEX}; contrast {PASS/FAIL}. 2) {name}: {mood}; best for {use}; {four hex codes}. 3) {name}: {mood}; best for {use}; {four hex codes}. Reply "more" for other moods.
@@ -62,7 +62,8 @@ Token savers (optional): 1) None 2) Caveman 3) RTK 4) Both - reply 'info' for de
 
 ## Build contract
 
-- Quality is non-negotiable: scaffold once, batch calls, review diffs and targeted searches; avoid rereading unchanged files. Never skip implementation or required verification; fix failures and rerun affected checks.
+- Efficiency: scaffold once, batch calls, and review targeted diffs/searches; avoid rereading unchanged files.
+- Verification: never skip implementation or required checks; fix failures and rerun affected checks.
 - Honor confirmed decisions; explain blockers; get approval before substitutes.
 - Fit architecture to complexity; modularize multi-role/data-heavy apps; avoid monoliths/overbuilding.
 - Finish core workflows before extras; every primary action works.
