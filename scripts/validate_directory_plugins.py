@@ -92,6 +92,14 @@ def validate_plugin(key: str, config: dict) -> list[str]:
         fail(key + ": README must embed the plugin icon.")
     if word_count(readme) < 40:
         fail(key + ": README must contain at least 40 words.")
+    if key == "app-discovery":
+        for phrase in ("Caveman", "RTK", "never installs or enables them automatically"):
+            if phrase not in readme:
+                fail("app-discovery: README must disclose optional third-party tools and their opt-in behavior.")
+    if key == "prompt-refiner":
+        for phrase in ("explicit requests", "ordinary email request"):
+            if phrase not in readme:
+                fail("prompt-refiner: README must explain explicit-only intent and its no-trigger eval.")
 
     skill_root = plugin_root / "skills" / config["skill"]
     if not (skill_root / "SKILL.md").is_file():
@@ -121,8 +129,9 @@ def validate_plugin(key: str, config: dict) -> list[str]:
             fail(key + ": eval case has no graders: " + case_name + ".")
 
     return [
-        "PASS: " + key + " manifest, README, icon, skill and "
-        + str(len(expected_names)) + " references."
+        "PASS: " + key + " manifest, README, icon, skill, "
+        + str(len(expected_names)) + " references and "
+        + str(len(config["eval_cases"])) + " eval cases."
     ]
 
 
