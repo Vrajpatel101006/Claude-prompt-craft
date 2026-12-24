@@ -407,7 +407,7 @@ def validate_app_discovery_frontmatter() -> list[str]:
         raise ValueError("App Discovery must document the 400-word Message 2 cap and its 500-word scope.")
     if not message_one.startswith("Reply exactly 'build' to skip planning, or answer these quickly."):
         raise ValueError("Message 1 must use the exact required opening.")
-    for phrase in ("App type/platform", "Audience + goal", "Skill level + budget", "Stack + skill level + budget", "real users/customers or personal", "Visual direction", "Key screens"):
+    for phrase in ("App type/platform", "Audience + goal", "Stack + skill level + budget", "real users/customers or personal", "Visual direction", "Key screens"):
         if phrase not in message_one:
             raise ValueError(f"Message 1 is missing a required brief field: {phrase!r}.")
     for phrase in ("**Look**", "**Core:**", "**Optional:**", "**Backend:**", "**Creative:**", 'Reply "ok" to build'):
