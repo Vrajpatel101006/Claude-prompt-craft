@@ -16,12 +16,14 @@ PLUGINS = {
         "source": ROOT / ".claude" / "skills" / "app-discovery",
         "skill": "app-discovery",
         "name": "prompt-craft-app-discovery",
+        "eval_cases": ("task-manager-quality-first", "existing-project-build-error-no-trigger"),
     },
     "prompt-refiner": {
         "path": ROOT / "plugins" / "prompt-refiner",
         "source": ROOT / ".claude" / "skills" / "prompt-refiner",
         "skill": "prompt-refiner",
         "name": "prompt-craft-prompt-refiner",
+        "eval_cases": ("explicit-refinement", "ordinary-task-no-trigger"),
     },
 }
 
@@ -63,6 +65,8 @@ def validate_plugin(key: str, config: dict) -> list[str]:
             fail(key + ": plugin.json is missing " + repr(field) + ".")
     if manifest.get("name") != config["name"]:
         fail(key + ": unexpected plugin name.")
+    if not re.fullmatch(r"\\d+\\.\\d+\\.\\d+", str(manifest.get("version", ""))):
+        fail(key + ": plugin version must use semantic x.y.z format.")
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", manifest["name"]):
         fail(key + ": plugin name must be lowercase kebab-case.")
     if "claude" in manifest["name"] or "anthropic" in manifest["name"]:
@@ -107,6 +111,15 @@ def validate_plugin(key: str, config: dict) -> list[str]:
         if (source_refs / name).read_text(encoding="utf-8") != (packaged_refs / name).read_text(encoding="utf-8"):
             fail(key + ": packaged reference differs from source: " + name)
 
+    eval_root = plugin_root / "evals"
+    for case_name in config["eval_cases"]:
+        case_root = eval_root / case_name
+        if not (case_root / "prompt.md").is_file():
+            fail(key + ": missing eval prompt for " + case_name + ".")
+        grader_files = list((case_root / "graders").glob("*.md"))
+        if not grader_files:
+            fail(key + ": eval case has no graders: " + case_name + ".")
+
     return [
         "PASS: " + key + " manifest, README, icon, skill and "
         + str(len(expected_names)) + " references."
@@ -118,6 +131,7 @@ def main() -> int:
         if not LOGO.is_file():
             fail("Missing shared brand logo.")
         names = set()
+        versions = set()
         results = []
         for key, config in PLUGINS.items():
             results.extend(validate_plugin(key, config))
@@ -127,6 +141,9 @@ def main() -> int:
             if manifest["name"] in names:
                 fail("Plugin names must be unique.")
             names.add(manifest["name"])
+            versions.add(manifest["version"])
+        if len(versions) != 1:
+            fail("Both plugin bundles must share the same release version.")
         root_logo = LOGO.read_text(encoding="utf-8")
         for config in PLUGINS.values():
             copy = config["path"] / "assets" / "claude-prompt-craft-logo.svg"
@@ -134,6 +151,8 @@ def main() -> int:
                 fail("Both plugin bundles must ship identical copies of the shared logo.")
         for result in results:
             print(result)
+        print("PASS: both plugin eval suites include their required prompts and graders.")
+        print("PASS: both plugin manifests share release version " + next(iter(versions)) + ".")
         print("PASS: two separately named plugin bundles share one brand identity.")
         return 0
     except (OSError, json.JSONDecodeError, ValueError) as exc:
