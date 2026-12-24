@@ -2,7 +2,7 @@
   "name": "prompt-craft-app-discovery",
   "displayName": "App Discovery by Claude Prompt Craft",
   "version": "0.6.5",
-  "description": "Turn a new website or app idea into a requirements-first build brief with design direction, key screens, responsive behavior, and testable acceptance criteria. Move from idea to a high-quality first build without unnecessary planning.",
+  "description": "Guide a new website or app request through requirements-first discovery, design direction, key screens, responsive behavior, and testable acceptance criteria, then help Claude implement the agreed scope.",
   "author": {
     "name": "Vraj Patel",
     "url": "https://github.com/Vrajpatel101006"
