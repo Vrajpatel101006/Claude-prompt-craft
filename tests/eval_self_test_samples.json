@@ -38,7 +38,7 @@
   "app_discovery_samples": {
     "message-one-fixed-template": {
       "weak": "Before I build this, tell me everything about your product, design, database, competitors, and features.",
-      "strong": "Reply exactly 'build' to skip planning, or answer these quickly.\n1) App type/platform: web app (Recommended: web if flexible)\n2) Audience + goal: university students tracking assignments\n3) Use: personal\n4) Visual direction: modern minimal\n5) Key screens: Today, upcoming, task editor\n6) Stack + skill level + budget: React, beginner, low budget"
+      "strong": "Reply exactly 'build' to skip planning, or answer these quickly.\n1) App type/platform: web app (Recommended: web if flexible)\n2) Audience + goal: university students tracking assignments\n3) Use: real users/customers or personal — personal\n4) Visual direction: modern minimal\n5) Key screens: Today, upcoming, task editor\n6) Stack + skill level + budget: React, beginner, low budget"
     },
     "message-two-fixed-proposal": {
       "weak": "I suggest a nice interface. What backend, palette, features, logo, and competitors do you want? Here are several pages of options.",
@@ -46,7 +46,7 @@
     },
     "direct-build-skips-planning": {
       "weak": "The user chose build, so I will ask the Stage 1 app brief and wait.",
-      "strong": "The user replied with the exact standalone word `build` to Message 1. Skip planning and start implementation immediately without another discovery question."
+      "strong": "The user replied with the exact standalone reply `build` to Message 1. Use this standalone reply to skip planning and start implementation immediately without another discovery question."
     },
     "ok-path-two-messages": {
       "weak": "After the user says ok, send a third confirmation summary before building.",
@@ -78,7 +78,7 @@
     },
     "token-saver-scope-and-safety": {
       "weak": "Show the token-saver block at the start in Message 1 in every environment, then install the tools for the user.",
-      "strong": "Show the token-saver block only in Claude Code or an agent on the user's own machine, after Message 2 and never in Message 1, never in quality mode, never show it in claude.ai chat or a hosted sandbox, and only once per conversation. Drop it after answers build. Re-check official docs after a choice. Never install automatically; give no commands from memory if docs cannot be checked."
+      "strong": "Show the token-saver block only in Claude Code or an agent on the user's own machine, after Message 2 and never in Message 1, never in quality mode, never show it in claude.ai chat or a hosted sandbox, and only once per conversation. Drop it if the user answers \"build\". Re-check official docs after a choice. Never install automatically; give no commands from memory if docs cannot be checked."
     },
     "non-build-request-does-not-trigger": {
       "weak": "Ask the user to reply build before discussing the bug in their existing app.",
