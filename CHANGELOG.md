@@ -5,6 +5,10 @@ All notable changes to Claude Prompt Craft are documented here.
 ## [Unreleased]
 
 ### Changed
+- Aligned both Claude directory plugin manifests to version 0.6.5, matching the next planned repository release after v0.6.4.
+- Added Anthropic-native plugin eval suites: App Discovery task-manager build quality and existing-project trigger exclusion; Prompt Refiner explicit-request activation and ordinary-request non-activation.
+- Documented optional Caveman and RTK as separate, user-selected, user-installed third-party tools that are not bundled or installed automatically.
+- Replaced App Discovery's unverified high-quality-build guarantee with an accurate description of its discovery brief and implementation guidance.
 - Added two independently submittable Claude directory plugin bundles: App Discovery and Prompt Refiner. Both use a shared SVG brand logo through each plugin manifest's icon field, with distinct listing names, descriptions, and keywords.
 - Added the Claude directory submission guide and CI validation for plugin manifests, icons, READMEs, and synchronized skill/reference copies.
 - Kept the original .claude/skills structure, install scripts, and Claude chat ZIP release workflow unchanged.
