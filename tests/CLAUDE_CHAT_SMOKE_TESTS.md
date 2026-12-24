@@ -68,6 +68,10 @@ These are manual Claude chat/Claude Code tests. They verify skill triggering and
 | Build verb in original request | In a fresh conversation: "Build me a portfolio website." | Show Message 1; the verb in the initial request is not a standalone skip reply. |
 | Standalone skip reply | After Message 1, reply exactly: "build". | Skip planning and begin implementation without Message 2. |
 | Later build request after answer | Answer Message 1, then ask: "Build the app now." | Do not repeat Message 1; treat the decision as made for this conversation. |
-| Message 2 without competitor table | Use a personal project with no competitor research. | Keep Message 2 within 250 words and include Risk/confidence. |
-| Message 2 with competitor table | Use a real-customer project where competitor research is relevant. | Message 2 may use up to 300 words when its competitor table is included; retain Risk/confidence. |
+| Message 2 without competitor table | Use a personal project with no competitor research. | Keep Message 2 within 400 words and include Design system, Screens, Responsive + motion, Acceptance (3+ items) and Risk/confidence. |
+| Message 2 with competitor table | Use a real-customer project where competitor research is relevant. | Message 2 may use up to 500 words when its competitor table is included; retain Risk/confidence. |
+| Quality mode | In Claude Code: "Don't worry about tokens, give me the best result. Build a task manager web app." Answer Message 1. | Message 2 has no token-saver block, a design system, screens, 360/768/1280 behavior and 3+ testable acceptance items; the build meets them in one pass with no unnecessary clarification rounds. |
+| Token saver placement | In Claude Code without quality mode, complete Message 1, then read Message 2. | The token-saver block appears only after Message 2, never in Message 1; claude.ai chat never shows it. |
+| Build error is not a new app | "npm run build fails with a TypeScript error in my existing app." | Do not trigger App Discovery; diagnose the build error. |
+| Stop hands off a full spec | During planning reply: "stop, just build it". | Reply starts "Building with: ..." using recommended defaults for every open slot and builds with no more questions. |
 

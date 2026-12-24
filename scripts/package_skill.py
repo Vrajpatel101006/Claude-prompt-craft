@@ -30,6 +30,7 @@ SKILLS = {
             "references/COMPETITOR_RESEARCH.md",
             "references/BACKEND_OPTIONS.md",
             "references/TOKEN_SAVERS.md",
+            "references/DESIGN_BAR.md",
         },
     },
 }

@@ -17,6 +17,8 @@ PALETTE = ".claude/skills/app-discovery/references/PALETTE_AND_CONTRAST.md"
 COMPETITORS = ".claude/skills/app-discovery/references/COMPETITOR_RESEARCH.md"
 BACKEND = ".claude/skills/app-discovery/references/BACKEND_OPTIONS.md"
 TOKEN_SAVERS = ".claude/skills/app-discovery/references/TOKEN_SAVERS.md"
+DESIGN_BAR = ".claude/skills/app-discovery/references/DESIGN_BAR.md"
+APP_SKILL_WORD_CAP = 900
 
 class PathSpec(NamedTuple):
     label: str
@@ -26,11 +28,11 @@ class PathSpec(NamedTuple):
     free_text_edit: bool = False
 
 PATHS = (
-    PathSpec("(a) direct build with no planning", (), direct=True),
-    PathSpec("(b) guided, no research", (PALETTE, BACKEND)),
-    PathSpec("(c) guided with research", (PALETTE, BACKEND, COMPETITORS)),
-    PathSpec("(d) Claude Code with token-saver block", (PALETTE, BACKEND, TOKEN_SAVERS), token_saver=True),
-    PathSpec("(e) guided with one free-text edit", (PALETTE, BACKEND), free_text_edit=True),
+    PathSpec("(a) direct build with no planning", (DESIGN_BAR,), direct=True),
+    PathSpec("(b) guided, no research", (PALETTE, DESIGN_BAR, BACKEND)),
+    PathSpec("(c) guided with research", (PALETTE, DESIGN_BAR, BACKEND, COMPETITORS)),
+    PathSpec("(d) Claude Code with token-saver block after requirements", (PALETTE, DESIGN_BAR, BACKEND, TOKEN_SAVERS), token_saver=True),
+    PathSpec("(e) guided with one free-text edit", (PALETTE, DESIGN_BAR, BACKEND), free_text_edit=True),
 )
 COMPETITOR_TABLE_SAMPLE = """**Competitors:**
 | Product | Evidence | Fit |
@@ -58,6 +60,12 @@ def show(ref: str, path: str) -> str:
     if result.returncode:
         raise ValueError(f"Cannot read {path} from baseline {ref}: {result.stderr.strip()}")
     return result.stdout
+
+def show_optional(ref: str, path: str) -> str:
+    """Return the baseline file, or empty when the baseline predates it (zero tokens before)."""
+    result = subprocess.run(["git", "show", f"{ref}:{path}"], cwd=ROOT, text=True, capture_output=True, check=False)
+    return "" if result.returncode else result.stdout
+
 
 def read_current(path: str) -> str:
     file_path = ROOT / path
@@ -155,15 +163,15 @@ def measure(baseline: str) -> tuple[list[tuple[str, dict[str, int], dict[str, in
 
     results: list[tuple[str, dict[str, int], dict[str, int]]] = []
     for spec in PATHS:
-        before_refs = {path: show(baseline, path) for path in spec.references}
+        before_refs = {path: show_optional(baseline, path) for path in spec.references}
         after_refs = {path: read_current(path) for path in spec.references}
         if spec.token_saver:
             before_refs[TOKEN_SAVERS] = legacy_saver_ref
         before_msg1 = "" if spec.direct else baseline_mode
         before_msg2 = "" if spec.direct else baseline_brief
         before_edit = baseline_stage_nine if spec.free_text_edit else ""
-        after_msg1 = "" if spec.direct else current_message_one + (("\n" + current_saver_block) if spec.token_saver else "")
-        after_msg2 = "" if spec.direct else current_message_two_without_competitors
+        after_msg1 = "" if spec.direct else current_message_one
+        after_msg2 = "" if spec.direct else current_message_two_without_competitors + (("\n" + current_saver_block) if spec.token_saver else "")
         if not spec.direct and COMPETITORS in spec.references:
             after_msg2 += "\n" + COMPETITOR_TABLE_SAMPLE
         after_edit = current_edit_confirmation if spec.free_text_edit else ""
@@ -193,17 +201,17 @@ def validate_limits() -> None:
         if count > 60:
             raise ValueError(f"{name} description is over 60 words ({count}).")
     app_words = words(app)
-    if app_words > 700:
-        raise ValueError(f"App Discovery SKILL.md is over 700 words ({app_words}).")
+    if app_words > APP_SKILL_WORD_CAP:
+        raise ValueError(f"App Discovery SKILL.md is over {APP_SKILL_WORD_CAP} words ({app_words}).")
     message_one = marked(app, "<!-- MESSAGE_1_TEMPLATE_START -->", "<!-- MESSAGE_1_TEMPLATE_END -->")
     message_two = marked(app, "<!-- MESSAGE_2_TEMPLATE_START -->", "<!-- MESSAGE_2_TEMPLATE_END -->")
     saver = marked(app, "<!-- TOKEN_SAVER_BLOCK_START -->", "<!-- TOKEN_SAVER_BLOCK_END -->")
     limits = {
-        "Message 1": (words(message_one), 120),
-        "Message 1 with token-saver block": (words(message_one + " " + saver), 150),
-        "Message 2 template": (words(message_two), 300),
-        "Message 2 without competitor table": (words(re.sub(r"(?m)^\*\*Competitors:\*\*.*$", "", message_two).strip()), 250),
-        "Message 2 with sample competitor table": (words(re.sub(r"(?m)^\*\*Competitors:\*\*.*$", "", message_two).strip() + "\n" + COMPETITOR_TABLE_SAMPLE), 300),
+        "Message 1": (words(message_one), 150),
+        "Token-saver block": (words(saver), 45),
+        "Message 2 template": (words(message_two), 500),
+        "Message 2 without competitor table": (words(re.sub(r"(?m)^\*\*Competitors:\*\*.*$", "", message_two).strip()), 400),
+        "Message 2 with sample competitor table": (words(re.sub(r"(?m)^\*\*Competitors:\*\*.*$", "", message_two).strip() + "\n" + COMPETITOR_TABLE_SAMPLE), 500),
     }
     if "**Risk:**" not in message_two:
         raise ValueError("Message 2 must include its Risk/confidence field.")
@@ -215,6 +223,7 @@ def validate_limits() -> None:
         COMPETITORS: 200,
         BACKEND: 250,
         TOKEN_SAVERS: 700,
+        DESIGN_BAR: 350,
     }
     for path, cap in reference_caps.items():
         count = words(read_current(path))

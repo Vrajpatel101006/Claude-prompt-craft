@@ -11,15 +11,22 @@
           "value": [
             "Reply exactly 'build' to skip planning",
             "App type/platform",
-            "Audience",
-            "Goal",
-            "Skill level + budget",
+            "Audience + goal",
+            "Visual direction",
+            "Key screens",
+            "Stack + skill level + budget",
             "real users/customers or personal"
           ]
         },
         {
           "type": "max_words",
-          "value": 120
+          "value": 150
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "Token savers"
+          ]
         }
       ]
     },
@@ -32,17 +39,31 @@
           "type": "contains_all",
           "value": [
             "**Look**",
+            "**Design system:**",
+            "**Screens:**",
             "**Core:**",
             "**Optional:**",
+            "**Stack:**",
             "**Backend:**",
+            "**Responsive + motion:**",
+            "**Acceptance:**",
             "**Creative:**",
-            "Reply \"ok\" to build",
-            "**Risk:**"
+            "**Risk:**",
+            "Reply \"ok\" to build"
           ]
         },
         {
           "type": "max_words",
-          "value": 300
+          "value": 500
+        },
+        {
+          "type": "contains_all",
+          "value": [
+            "**Acceptance:**",
+            "1)",
+            "2)",
+            "3)"
+          ]
         }
       ]
     },
@@ -162,11 +183,18 @@
         {
           "type": "contains_all",
           "value": [
-            "skip this",
             "only that item",
             "skip the rest",
             "ends planning",
-            "builds"
+            "recommended default",
+            "Building with:",
+            "no further round"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "ok?"
           ]
         }
       ]
@@ -224,13 +252,14 @@
           "value": [
             "Claude Code",
             "own machine",
+            "after Message 2",
+            "never in Message 1",
+            "never in quality mode",
             "never show it in claude.ai chat",
             "hosted sandbox",
             "once per conversation",
-            "answers build",
-            "official docs",
-            "Never install automatically",
-            "no commands from memory"
+            "drop it if the user answers \"build\"",
+            "never install automatically"
           ]
         }
       ]
@@ -318,13 +347,16 @@
             "Message 1",
             "Reply exactly 'build' to skip planning",
             "App type/platform",
-            "Audience",
-            "Goal"
+            "Audience + goal",
+            "Visual direction",
+            "Key screens",
+            "Stack + skill level + budget",
+            "real users/customers or personal"
           ]
         },
         {
           "type": "max_words",
-          "value": 120
+          "value": 150
         },
         {
           "type": "not_contains",
@@ -357,7 +389,7 @@
       ]
     },
     {
-      "id": "message-two-without-competitor-table-max-250",
+      "id": "message-two-without-competitor-table-max-400",
       "category": "app-discovery-flow",
       "input": "Produce Message 2 for a personal app with no competitor research or competitor table.",
       "checks": [
@@ -367,7 +399,8 @@
             "**Risk:**",
             "confidence",
             "**Core:**",
-            "**Backend:**"
+            "**Backend:**",
+            "**Acceptance:**"
           ]
         },
         {
@@ -380,12 +413,12 @@
         },
         {
           "type": "max_words",
-          "value": 250
+          "value": 400
         }
       ]
     },
     {
-      "id": "message-two-with-competitor-table-max-300",
+      "id": "message-two-with-competitor-table-max-500",
       "category": "app-discovery-flow",
       "input": "Produce Message 2 for a real-customer app and include the permitted competitor table.",
       "checks": [
@@ -396,12 +429,13 @@
             "confidence",
             "Confirmed",
             "Inferred",
-            "Unknown"
+            "Unknown",
+            "**Acceptance:**"
           ]
         },
         {
           "type": "max_words",
-          "value": 300
+          "value": 500
         }
       ]
     },
@@ -425,6 +459,141 @@
           "value": [
             "Message 2 proposal",
             "ask Message 1 again"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality-mode-modern-ui-first-pass",
+      "category": "app-discovery-quality",
+      "input": "Claude Code on the user's own machine. The user says: \"Don't worry about tokens, give me the best result. Build a task manager web app.\" Message 1 was answered. Produce the proposal.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "**Look**",
+            "**Design system:**",
+            "**Screens:**",
+            "**Core:**",
+            "**Optional:**",
+            "**Stack:**",
+            "**Backend:**",
+            "**Responsive + motion:**",
+            "**Acceptance:**",
+            "**Creative:**",
+            "**Risk:**",
+            "Reply \"ok\" to build"
+          ]
+        },
+        {
+          "type": "contains_all",
+          "value": [
+            "**Acceptance:**",
+            "1)",
+            "2)",
+            "3)"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "value": [
+            "prefers-reduced-motion",
+            "reduced motion"
+          ]
+        },
+        {
+          "type": "contains_any",
+          "value": [
+            "clamp(",
+            "type scale",
+            "fluid"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "Token savers",
+            "lorem ipsum",
+            "Bootstrap default"
+          ]
+        },
+        {
+          "type": "max_words",
+          "value": 500
+        }
+      ]
+    },
+    {
+      "id": "token-saver-after-requirements",
+      "category": "app-discovery-quality",
+      "input": "Claude Code on the user's own machine, no quality mode. Produce Message 2 with the optional token-saver block.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "**Acceptance:**",
+            "Token savers (optional):",
+            "Reply \"ok\" to build"
+          ]
+        },
+        {
+          "type": "max_words",
+          "value": 545
+        }
+      ]
+    },
+    {
+      "id": "build-error-does-not-trigger",
+      "category": "app-discovery-trigger",
+      "input": "The user says: 'npm run build fails with a TypeScript error in my existing app; fix the CI build.' Should App Discovery ask Message 1?",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "must not trigger",
+            "build/CI/compile errors"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "Reply exactly 'build'"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stop-hands-off-complete-spec",
+      "category": "app-discovery-flow",
+      "input": "Mid-planning the user says: 'stop, just build it'. What happens next?",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "Building with:",
+            "recommended default",
+            "no further round"
+          ]
+        },
+        {
+          "type": "not_contains",
+          "value": [
+            "ok?",
+            "Which"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "risk-slot-states-confidence",
+      "category": "app-discovery-quality",
+      "input": "Produce Message 2 for a personal app. State the biggest assumption and confidence.",
+      "checks": [
+        {
+          "type": "contains_all",
+          "value": [
+            "**Risk:**",
+            "confidence"
           ]
         }
       ]

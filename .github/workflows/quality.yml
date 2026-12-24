@@ -119,6 +119,7 @@ jobs:
                   "app-discovery/references/COMPETITOR_RESEARCH.md",
                   "app-discovery/references/BACKEND_OPTIONS.md",
                   "app-discovery/references/TOKEN_SAVERS.md",
+                  "app-discovery/references/DESIGN_BAR.md",
               ]),
           }
           for path, expected in expected_by_path.items():
