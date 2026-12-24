@@ -5,6 +5,9 @@ All notable changes to Claude Prompt Craft are documented here.
 ## [Unreleased]
 
 ### Changed
+- Added two independently submittable Claude directory plugin bundles: App Discovery and Prompt Refiner. Both use a shared SVG brand logo through each plugin manifest's icon field, with distinct listing names, descriptions, and keywords.
+- Added the Claude directory submission guide and CI validation for plugin manifests, icons, READMEs, and synchronized skill/reference copies.
+- Kept the original .claude/skills structure, install scripts, and Claude chat ZIP release workflow unchanged.
 - App Discovery now gathers requirements first: Message 1 asks audience and goal, visual direction, key screens and stack; Message 2 proposes a design system, screens, responsive and motion behavior, and testable acceptance criteria. The token-saver question moved after Message 2 and is never shown in quality mode.
 - Added quality mode ("don't worry about tokens", "best result"): no token-saver question, a fuller proposal, and a first-pass build against every acceptance item.
 - Added references/DESIGN_BAR.md, a modern-UI bar read once before UI work; the build contract requires it, plus efficient build habits and targeted verification.
