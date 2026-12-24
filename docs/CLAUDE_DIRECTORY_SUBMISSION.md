@@ -2,6 +2,10 @@
 
 Claude Prompt Craft provides two separate plugin bundles in this repository. Each folder is intended to be submitted as its own listing, using the same brand icon and its own name, description, keywords, and README.
 
+## Confirm directory submission access
+
+Current Anthropic guidance says Free plans cannot submit. Pro, Max, and Ultra users can submit from their own account; Team and Enterprise submissions require an Owner (Enterprise Owners can delegate Directory permission). The portal will show whether the connected account has access.
+
 ## Plugin folders
 
 | Listing | Plugin folder | Permanent plugin name |
@@ -42,7 +46,7 @@ claude plugin eval ./plugins/app-discovery --trust-plugin --allow-tools Write Ed
 claude plugin eval ./plugins/prompt-refiner --trust-plugin --max-cost-usd 10
 ```
 
-These suites compare each plugin against a no-plugin baseline. Inspect the reports, especially App Discovery's task-manager build quality and Prompt Refiner's no-trigger case, before submitting. Claude Code v2.1.269 or later is required for `claude plugin eval`.
+These suites compare each plugin against a no-plugin baseline. Inspect the reports, especially App Discovery's task-manager build quality and Prompt Refiner's no-trigger case, before submitting. Claude Code v2.1.269 or later is required for `claude plugin eval`. On Windows, run shell-granting App Discovery evals under WSL2; native Windows does not provide the sandbox backend required for Bash grants. On Linux, install the sandbox prerequisites documented by Claude Code.
 
 The local validator checks manifests, icon paths, README content, skill/reference synchronization, and required eval cases. The directory portal performs additional validation and a security scan; local success does not guarantee directory approval.
 ## Existing distribution remains unchanged
