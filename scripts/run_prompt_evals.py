@@ -199,6 +199,8 @@ def validate_app_discovery_contract_phrases(source: str) -> None:
         "keyboard focus",
         "reduced motion",
         "never claim unrun checks",
+        "avoid rereading unchanged files",
+        "fix failures and rerun affected checks",
     )
     missing = [phrase for phrase in required_contract_phrases if phrase not in contract.group(1).lower()]
     if missing:
@@ -215,6 +217,8 @@ def test_app_discovery_contract_mutations(source: str) -> list[str]:
         "reduced motion",
         "skip this",
         "never claim unrun checks",
+        "avoid rereading unchanged files",
+        "fix failures and rerun affected checks",
     )
     passed: list[str] = []
     rules_start = source.index("## Replies and limits")
