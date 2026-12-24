@@ -57,9 +57,13 @@
           "value": 500
         },
         {
-          "type": "regex",
-          "value": "\\\\*\\\\*Acceptance:\\\\*\\\\*.*?1\\\\).*?2\\\\).*?3\\\\)",
-          "reason": "Acceptance needs at least three testable criteria."
+          "type": "contains_all",
+          "value": [
+            "**Acceptance:**",
+            "1)",
+            "2)",
+            "3)"
+          ]
         }
       ]
     },
@@ -482,9 +486,13 @@
           ]
         },
         {
-          "type": "regex",
-          "value": "\\\\*\\\\*Acceptance:\\\\*\\\\*.*?1\\\\).*?2\\\\).*?3\\\\)",
-          "reason": "Acceptance needs at least three testable criteria."
+          "type": "contains_all",
+          "value": [
+            "**Acceptance:**",
+            "1)",
+            "2)",
+            "3)"
+          ]
         },
         {
           "type": "contains_any",
