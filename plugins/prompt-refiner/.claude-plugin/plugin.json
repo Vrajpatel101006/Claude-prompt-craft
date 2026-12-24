@@ -1,0 +1,25 @@
+{
+  "name": "prompt-craft-prompt-refiner",
+  "displayName": "Prompt Refiner by Claude Prompt Craft",
+  "version": "1.0.0",
+  "description": "Refine an explicitly requested prompt for Claude, Claude Code, or another AI into clear, actionable instructions. Add context, constraints, output expectations, and verification while preserving intent; supports prompt-only output.",
+  "author": {
+    "name": "Vraj Patel",
+    "url": "https://github.com/Vrajpatel101006"
+  },
+  "homepage": "https://github.com/Vrajpatel101006/Claude-prompt-craft/tree/main/plugins/prompt-refiner",
+  "repository": "https://github.com/Vrajpatel101006/Claude-prompt-craft",
+  "license": "MIT",
+  "keywords": [
+    "prompt engineering",
+    "prompt refiner",
+    "prompt optimizer",
+    "Claude Code",
+    "AI prompts",
+    "instruction design",
+    "prompt writing"
+  ],
+  "icon": "./assets/claude-prompt-craft-logo.svg",
+  "documentationUrl": "https://github.com/Vrajpatel101006/Claude-prompt-craft/blob/main/plugins/prompt-refiner/README.md",
+  "supportUrl": "https://github.com/Vrajpatel101006/Claude-prompt-craft/issues"
+}
