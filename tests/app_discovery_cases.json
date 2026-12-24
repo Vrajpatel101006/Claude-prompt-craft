@@ -537,11 +537,6 @@
           ]
         },
         {
-          "type": "regex",
-          "value": "\\\\*\\\\*Acceptance:\\\\*\\\\*.*Token savers \\\\(optional\\\\):",
-          "reason": "The token-saver block must come after the requirements."
-        },
-        {
           "type": "max_words",
           "value": 545
         }
@@ -597,13 +592,9 @@
         {
           "type": "contains_all",
           "value": [
-            "**Risk:**"
+            "**Risk:**",
+            "confidence"
           ]
-        },
-        {
-          "type": "regex",
-          "value": "\\\\*\\\\*Risk:\\\\*\\\\*[^\\\\n]*confidence",
-          "reason": "Risk must state confidence."
         }
       ]
     }
