@@ -49,6 +49,7 @@ claude plugin eval ./plugins/prompt-refiner --trust-plugin --max-cost-usd 10
 These suites compare each plugin against a no-plugin baseline. Inspect the reports, especially App Discovery's task-manager build quality and Prompt Refiner's no-trigger case, before submitting. Claude Code v2.1.269 or later is required for `claude plugin eval`. On Windows, run shell-granting App Discovery evals under WSL2; native Windows does not provide the sandbox backend required for Bash grants. On Linux, install the sandbox prerequisites documented by Claude Code.
 
 The local validator checks manifests, icon paths, README content, skill/reference synchronization, and required eval cases. The directory portal performs additional validation and a security scan; local success does not guarantee directory approval.
+
 ## Existing distribution remains unchanged
 
 The original .claude/skills folders, install scripts, and separate Claude chat ZIP release workflow remain the source for existing installation methods. The new plugins folders are independent directory-ready bundles and preserve original skill content apart from Claude Code-only frontmatter switches removed from the cross-surface Agent Skill package.
