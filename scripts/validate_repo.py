@@ -24,6 +24,7 @@ REQUIRED = [
     ".claude/skills/app-discovery/references/COMPETITOR_RESEARCH.md",
     ".claude/skills/app-discovery/references/BACKEND_OPTIONS.md",
     ".claude/skills/app-discovery/references/TOKEN_SAVERS.md",
+    ".claude/skills/app-discovery/references/DESIGN_BAR.md",
     "docs/PROMPT_ENGINEERING_GUIDE.md",
     "docs/VIDEO_NOTES.md",
     "docs/MODEL_SPECIFIC_GUIDANCE.md",
