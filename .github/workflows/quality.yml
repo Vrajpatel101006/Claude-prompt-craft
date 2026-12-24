@@ -38,6 +38,9 @@ jobs:
       - name: Compile Python scripts
         run: python -m compileall -q scripts
 
+      - name: Validate Claude directory plugin bundles
+        run: python scripts/validate_directory_plugins.py
+
       - name: Measure App Discovery tokens against the pre-branch baseline
         env:
           BASELINE_SHA: bc78b4758c553aef4314cfe68633cf75733d2267
@@ -135,7 +138,7 @@ jobs:
       - name: Check Markdown links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          args: --no-progress --max-concurrency 4 --max-retries 5 --retry-wait-time 2 './**/*.md'
+          args: --no-progress --max-concurrency 4 --max-retries 5 --retry-wait-time 2 --exclude 'https://claude\.ai/directory/manage' './**/*.md'
           fail: true
 
   live-evals:

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Claude Prompt Craft</title>
+  <desc id="desc">A navy C-shaped mark with a warm ivory inset, an orange prompt chevron, a golden sparkle, and an orange orbital sweep.</desc>
+  <defs>
+    <linearGradient id="navy" x1="110" y1="85" x2="408" y2="445" gradientUnits="userSpaceOnUse"><stop stop-color="#142C5C"/><stop offset="0.58" stop-color="#061634"/><stop offset="1" stop-color="#0E2756"/></linearGradient>
+    <linearGradient id="warm" x1="160" y1="110" x2="360" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF2D9"/><stop offset="1" stop-color="#F6E5C8"/></linearGradient>
+    <linearGradient id="orange" x1="205" y1="195" x2="338" y2="330" gradientUnits="userSpaceOnUse"><stop stop-color="#FF9A12"/><stop offset="0.55" stop-color="#FF650C"/><stop offset="1" stop-color="#F02E23"/></linearGradient>
+    <linearGradient id="orbit" x1="70" y1="390" x2="446" y2="220" gradientUnits="userSpaceOnUse"><stop stop-color="#F0442B"/><stop offset="0.48" stop-color="#FF7A0A"/><stop offset="1" stop-color="#FFC21A"/></linearGradient>
+    <linearGradient id="spark" x1="392" y1="76" x2="456" y2="150" gradientUnits="userSpaceOnUse"><stop stop-color="#FFD02B"/><stop offset="1" stop-color="#FF6B0A"/></linearGradient>
+  </defs>
+  <path d="M366 91 A177 177 0 1 0 366 421" fill="none" stroke="url(#navy)" stroke-width="82" stroke-linecap="round"/>
+  <path d="M366 91 A177 177 0 1 0 366 421" fill="none" stroke="url(#warm)" stroke-width="34" stroke-linecap="round"/>
+  <path d="M222 196 L318 256 L222 316" fill="none" stroke="url(#orange)" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M70 376 C162 438 338 395 438 220" fill="none" stroke="url(#orbit)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M405 48 L420 91 L464 106 L420 121 L405 165 L390 121 L346 106 L390 91 Z" fill="url(#spark)"/>
+</svg>

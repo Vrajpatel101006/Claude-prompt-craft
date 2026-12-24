@@ -1,0 +1,25 @@
+{
+  "name": "prompt-craft-app-discovery",
+  "displayName": "App Discovery by Claude Prompt Craft",
+  "version": "0.6.5",
+  "description": "Guide a new website or app request through requirements-first discovery, design direction, key screens, responsive behavior, and testable acceptance criteria, then help Claude implement the agreed scope.",
+  "author": {
+    "name": "Vraj Patel",
+    "url": "https://github.com/Vrajpatel101006"
+  },
+  "homepage": "https://github.com/Vrajpatel101006/Claude-prompt-craft/tree/main/plugins/app-discovery",
+  "repository": "https://github.com/Vrajpatel101006/Claude-prompt-craft",
+  "license": "MIT",
+  "keywords": [
+    "app planning",
+    "app discovery",
+    "website builder",
+    "web app",
+    "product brief",
+    "UI design",
+    "acceptance criteria"
+  ],
+  "icon": "./assets/claude-prompt-craft-logo.svg",
+  "documentationUrl": "https://github.com/Vrajpatel101006/Claude-prompt-craft/blob/main/plugins/app-discovery/README.md",
+  "supportUrl": "https://github.com/Vrajpatel101006/Claude-prompt-craft/issues"
+}

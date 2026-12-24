@@ -5,3 +5,6 @@ Thumbs.db
 /dist/
 __pycache__/
 *.py[cod]
+
+# Generated Claude plugin eval reports
+plugins/*/evals/results/
