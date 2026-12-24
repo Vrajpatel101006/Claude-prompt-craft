@@ -19,8 +19,19 @@ Invoke Prompt Refiner when you explicitly ask Claude to refine, improve, optimiz
 
 Install this plugin, then ask Claude to refine a prompt. You can request a prompt-only result or ask Claude to refine the prompt and then carry out the task. The skill includes focused references for application building, UI work, prompt structure, and GitHub agent safety.
 
-## Compatibility
+## Invocation and evaluation
 
+Prompt Refiner is intended for explicit requests to improve or rewrite a prompt, not ordinary writing or implementation requests. Its cross-surface plugin copy uses standard Agent Skills frontmatter, so this intent is expressed in its narrow description rather than relying on Claude Code-only `disable-model-invocation` metadata. The included Anthropic-native eval suite tests both an explicit refinement request and an ordinary email request that must not invoke the skill.
+
+From the repository root, run:
+
+```bash
+claude plugin eval ./plugins/prompt-refiner --trust-plugin --max-cost-usd 10
+```
+
+Inspect the with-plugin and no-plugin results before publishing. Eval runs use real model calls and may incur usage or API costs.
+
+## Compatibility
 The plugin packages the Prompt Refiner skill and its supporting references for Claude surfaces that support plugins. It does not bundle an MCP server or require credentials.
 
 ## Source and support
