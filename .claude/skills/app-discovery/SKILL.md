@@ -68,7 +68,7 @@ Token savers (optional): 1) None 2) Caveman 3) RTK 4) Both - reply 'info' for de
 - Finish core workflows before extras; every primary action works.
 - Use appropriate persistence, server-side validation/authorization, database constraints, transactions and concurrency controls.
 - Enforce references/DESIGN_BAR.md and all confirmed Acceptance items on the first pass; modern, clean, responsive UI; no boilerplate or lorem ipsum.
-- UI must have role-based navigation, labeled controls, loading/empty/error states, and a next action for every empty state.
+- Build role-based navigation, labeled controls, and loading, empty, and error states; each empty state has a next action.
 - Seed realistic demo data; verify first launch; use readable localized dates/status.
 - Run builds, focused tests and real main-workflow checks; never claim unrun checks.
 - Flag overdue records; preserve keyboard focus and reduced motion.
