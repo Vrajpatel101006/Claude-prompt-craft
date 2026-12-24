@@ -1,7 +1,7 @@
 {
   "name": "prompt-craft-prompt-refiner",
   "displayName": "Prompt Refiner by Claude Prompt Craft",
-  "version": "1.0.0",
+  "version": "0.6.5",
   "description": "Refine an explicitly requested prompt for Claude, Claude Code, or another AI into clear, actionable instructions. Add context, constraints, output expectations, and verification while preserving intent; supports prompt-only output.",
   "author": {
     "name": "Vraj Patel",
