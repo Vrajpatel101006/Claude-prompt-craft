@@ -3,8 +3,10 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -55,7 +57,8 @@ def run_powershell(project: Path, executable: str, selected: str | None = None) 
 
 def main() -> int:
     powershell = shutil.which("pwsh") or shutil.which("powershell")
-    if not powershell:
+    require_powershell = "--require-powershell" in sys.argv or os.environ.get("CI") == "true"
+    if not powershell and require_powershell:
         raise RuntimeError("PowerShell is required to test install-skill.ps1; install pwsh and rerun.")
 
     with tempfile.TemporaryDirectory(prefix="claude-bash-all-") as folder:
@@ -64,6 +67,10 @@ def main() -> int:
         run_bash(Path(folder), "app-discovery")
     with tempfile.TemporaryDirectory(prefix="claude-bash-prompt-") as folder:
         run_bash(Path(folder), "prompt-refiner")
+    if not powershell:
+        print("SKIP: PowerShell not found; install-skill.ps1 was not tested here (CI requires it).")
+        print("PASS: Bash installer defaults to both skills and honors each individual skill selection.")
+        return 0
     with tempfile.TemporaryDirectory(prefix="claude-pwsh-all-") as folder:
         run_powershell(Path(folder), powershell)
     with tempfile.TemporaryDirectory(prefix="claude-pwsh-app-") as folder:
