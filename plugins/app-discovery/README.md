@@ -21,7 +21,7 @@ Install this plugin, then describe the new app you want to build in normal langu
 
 ## Optional third-party token-saving tools
 
-App Discovery can explain two optional tools if you explicitly choose them during discovery:
+App Discovery can explain two optional tools only in a local Claude Code or local-agent session, and only if you explicitly choose them during discovery. It never prompts for these tools in Claude chat or a hosted sandbox:
 
 - **Caveman** changes explanatory prose style to use shorter output. It is a separate third-party project: https://github.com/JuliusBrussee/caveman
 - **RTK** rewrites supported shell commands to reduce terminal output. It requires a user-installed shell hook and applies to eligible Bash commands: https://github.com/rtk-ai/rtk
