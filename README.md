@@ -1,10 +1,21 @@
 # Claude Prompt Craft
 
+![Claude Prompt Craft logo](assets/brand/claude-prompt-craft-logo.svg)
+
 **A practical prompt-engineering guide for Claude chat and Claude Code, with Prompt Refiner and App Discovery skills.**
 
 [![Quality checks](https://github.com/Vrajpatel101006/Claude-prompt-craft/actions/workflows/quality.yml/badge.svg)](https://github.com/Vrajpatel101006/Claude-prompt-craft/actions/workflows/quality.yml)
 
 Claude Prompt Craft includes two focused skills. Prompt Refiner improves prompts when explicitly invoked. App Discovery guides new website, web app, mobile app, and application requests through a one-time choice between guided discovery and a direct build. Both skills work in Claude chat and Claude Code; the repository builds separate chat-compatible ZIPs for each.
+
+## Find Claude Prompt Craft in Claude's directory
+
+Claude Prompt Craft is packaged as two separately searchable plugin listings. Both use the shared brand logo, with distinct names, descriptions, and discovery keywords:
+
+- **App Discovery by Claude Prompt Craft** — turn a new app idea into a requirements-first brief and quality-focused build. [Plugin bundle](plugins/app-discovery/) · [Listing README](plugins/app-discovery/README.md)
+- **Prompt Refiner by Claude Prompt Craft** — turn an explicitly requested prompt into clear, actionable instructions. [Plugin bundle](plugins/prompt-refiner/) · [Listing README](plugins/prompt-refiner/README.md)
+
+Each plugin folder is designed for its own submission at the [Claude directory developer portal](https://claude.ai/directory/manage). See the [submission guide](docs/CLAUDE_DIRECTORY_SUBMISSION.md). Directory approval and publication are controlled by Anthropic; these repository files prepare the bundles but do not submit or publish them.
 
 ## See the difference
 
