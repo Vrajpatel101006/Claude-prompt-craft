@@ -65,7 +65,7 @@ def validate_plugin(key: str, config: dict) -> list[str]:
             fail(key + ": plugin.json is missing " + repr(field) + ".")
     if manifest.get("name") != config["name"]:
         fail(key + ": unexpected plugin name.")
-    if not re.fullmatch(r"\\d+\\.\\d+\\.\\d+", str(manifest.get("version", ""))):
+    if not re.fullmatch(r"\d+\.\d+\.\d+", str(manifest.get("version", ""))):
         fail(key + ": plugin version must use semantic x.y.z format.")
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", manifest["name"]):
         fail(key + ": plugin name must be lowercase kebab-case.")
