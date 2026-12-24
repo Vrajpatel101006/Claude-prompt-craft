@@ -28,8 +28,17 @@ App Discovery can explain two optional tools if you explicitly choose them durin
 
 Neither tool is bundled with this plugin. App Discovery never installs or enables them automatically. Setup instructions are provided only after you choose an option, and you remain responsible for reviewing the upstream project and running any installation commands yourself. Neither tool is required to use App Discovery.
 
-## Compatibility
+## Evaluation before release
 
+The plugin includes Anthropic-native eval cases for a task-manager build and for avoiding App Discovery on an existing-project build error. From the repository root, run:
+
+```bash
+claude plugin eval ./plugins/app-discovery --trust-plugin --allow-tools Write Edit "Bash(npm install *)" "Bash(npm run build *)" "Bash(npm test *)" "WebFetch(domain:registry.npmjs.org)" --max-cost-usd 30
+```
+
+The suite compares runs with the plugin against a no-plugin baseline. It makes real model calls and can incur usage or API costs; inspect the report before publishing.
+
+## Compatibility
 The plugin packages the App Discovery skill and its supporting references for Claude surfaces that support plugins. It does not bundle an MCP server or require credentials.
 
 ## Source and support
