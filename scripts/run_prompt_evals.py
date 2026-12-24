@@ -17,6 +17,8 @@ CASES_FILE = ROOT / "tests" / "prompt_refiner_cases.json"
 SAMPLES_FILE = ROOT / "tests" / "eval_self_test_samples.json"
 SKILL_FILE = ROOT / ".claude" / "skills" / "prompt-refiner" / "SKILL.md"
 APP_CASES_FILE = ROOT / "tests" / "app_discovery_cases.json"
+APP_SKILL_WORD_CAP = 900
+APP_DESIGN_BAR_FILE = ROOT / ".claude" / "skills" / "app-discovery" / "references" / "DESIGN_BAR.md"
 APP_SKILL_FILE = ROOT / ".claude" / "skills" / "app-discovery" / "SKILL.md"
 APPLICATION_BUILDING_REFERENCE_FILE = ROOT / ".claude" / "skills" / "prompt-refiner" / "references" / "APPLICATION_BUILDING.md"
 UI_BUILDING_REFERENCE_FILE = ROOT / ".claude" / "skills" / "prompt-refiner" / "references" / "UI_BUILDING.md"
@@ -215,8 +217,10 @@ def test_app_discovery_contract_mutations(source: str) -> list[str]:
         "never claim unrun checks",
     )
     passed: list[str] = []
+    rules_start = source.index("## Replies and limits")
+    rule_lines = source[rules_start:].splitlines()
     for phrase in targets:
-        line = next((row for row in source.splitlines() if phrase in row.lower()), None)
+        line = next((row for row in rule_lines if phrase in row.lower()), None)
         if line is None:
             raise ValueError(f"Mutation target not found: {phrase!r}")
         mutated = source.replace(line + "\n", "", 1)
@@ -231,9 +235,129 @@ def test_app_discovery_contract_mutations(source: str) -> list[str]:
     return passed
 
 
+DESIGN_SPEC_SLOTS = ("**Design system:**", "**Screens:**", "**Stack:**", "**Responsive + motion:**", "**Acceptance:**", "**Risk:**")
+DESIGN_SPEC_BODY_PHRASES = (
+    "quality mode",
+    "don't worry about tokens",
+    "skip the saver block",
+    "allow 500 words",
+    "references/design_bar.md",
+    "token savers come after requirements",
+    "never show it in claude.ai chat",
+    "or in quality mode",
+    "fill every open slot with its recommended default",
+    "no further round",
+    "unclear choices take the recommended default",
+)
+DESIGN_BAR_PHRASES = (
+    "css variables",
+    "clamp()",
+    "4.5:1",
+    "prefers-color-scheme",
+    "360, 768 and 1280",
+    "44px",
+    "focus-visible",
+    "empty state",
+    "prefers-reduced-motion",
+    "no lorem ipsum",
+    "avoid dated or boilerplate looks",
+    "acceptance criteria",
+)
+
+
+def validate_app_discovery_design_spec(source: str) -> None:
+    """Fail when design/UX requirements gathering or the quality-first flow is weak or incomplete."""
+    message_one = extract_marked_template(source, "<!-- MESSAGE_1_TEMPLATE_START -->", "<!-- MESSAGE_1_TEMPLATE_END -->")
+    message_two = extract_marked_template(source, "<!-- MESSAGE_2_TEMPLATE_START -->", "<!-- MESSAGE_2_TEMPLATE_END -->")
+    for field in ("App type/platform", "Audience + goal", "real users/customers or personal", "Visual direction", "Key screens", "Stack + skill level + budget"):
+        if field not in message_one:
+            raise ValueError(f"Message 1 must gather requirements first: missing {field!r}.")
+    if "Token savers" in message_one:
+        raise ValueError("The token-saver question must not appear in Message 1; requirements come first.")
+    for slot in DESIGN_SPEC_SLOTS:
+        if slot not in message_two:
+            raise ValueError(f"Message 2 is missing the required design/UX spec slot {slot!r}.")
+    if "1) {testable criterion} 2) {testable criterion} 3) {testable criterion}" not in message_two or "{up to five}" not in message_two:
+        raise ValueError("Message 2 Acceptance must require at least three testable criteria.")
+    if "360/768/1280" not in message_two:
+        raise ValueError("Message 2 Responsive + motion must name the 360/768/1280 breakpoints.")
+    body = source.lower()
+    for phrase in DESIGN_SPEC_BODY_PHRASES:
+        if phrase not in body:
+            raise ValueError(f"App Discovery quality-first flow is missing: {phrase!r}.")
+    saver_index = source.find("<!-- TOKEN_SAVER_BLOCK_START -->")
+    message_two_end = source.find("<!-- MESSAGE_2_TEMPLATE_END -->")
+    if saver_index < 0 or saver_index < message_two_end:
+        raise ValueError("The token-saver block must come after Message 2, never before requirements are gathered.")
+    saver = extract_marked_template(source, "<!-- TOKEN_SAVER_BLOCK_START -->", "<!-- TOKEN_SAVER_BLOCK_END -->")
+    if len(saver.split()) > 45:
+        raise ValueError(f"The token-saver block exceeds 45 words ({len(saver.split())}).")
+
+
+def validate_design_bar_text(text: str) -> None:
+    lowered = text.lower()
+    missing = [phrase for phrase in DESIGN_BAR_PHRASES if phrase not in lowered]
+    if missing:
+        raise ValueError("DESIGN_BAR.md is missing: " + ", ".join(missing))
+    count = len(text.split())
+    if count > 350:
+        raise ValueError(f"DESIGN_BAR.md exceeds its 350-word cap ({count}).")
+
+
+def test_app_discovery_design_mutations(source: str, design_bar: str) -> list[str]:
+    """Remove each required design/UX element in turn and prove the validators reject it."""
+    passed: list[str] = []
+    line_targets = (
+        "**Design system:**", "**Screens:**", "**Stack:**", "**Responsive + motion:**", "**Acceptance:**", "**Risk:**",
+        "Visual direction", "Key screens", "Quality mode:", "Token savers come after requirements",
+        "fill every open slot with its recommended default", "unclear choices take the recommended default",
+    )
+    for target in line_targets:
+        line = next((row for row in source.splitlines() if target in row), None)
+        if line is None:
+            raise ValueError(f"Mutation target not found: {target!r}")
+        mutated = source.replace(line + "\n", "", 1)
+        try:
+            validate_app_discovery_design_spec(mutated)
+        except ValueError:
+            passed.append(target)
+        else:
+            raise ValueError(f"Validator accepted removal of the line containing: {target!r}")
+    mutated = source.replace("references/DESIGN_BAR.md", "")
+    try:
+        validate_app_discovery_design_spec(mutated)
+    except ValueError:
+        passed.append("references/DESIGN_BAR.md")
+    else:
+        raise ValueError("Validator accepted removal of every references/DESIGN_BAR.md pointer.")
+    block = extract_marked_template(source, "<!-- TOKEN_SAVER_BLOCK_START -->", "<!-- TOKEN_SAVER_BLOCK_END -->")
+    early = source.replace("<!-- TOKEN_SAVER_BLOCK_START -->\n" + block + "\n<!-- TOKEN_SAVER_BLOCK_END -->\n", "")
+    early = early.replace("<!-- MESSAGE_1_TEMPLATE_START -->", "<!-- TOKEN_SAVER_BLOCK_START -->\n" + block + "\n<!-- TOKEN_SAVER_BLOCK_END -->\n<!-- MESSAGE_1_TEMPLATE_START -->", 1)
+    try:
+        validate_app_discovery_design_spec(early)
+    except ValueError:
+        passed.append("token-saver moved before requirements")
+    else:
+        raise ValueError("Validator accepted the token-saver block placed before requirements.")
+    for phrase in DESIGN_BAR_PHRASES:
+        mutated_bar = re.sub(re.escape(phrase), "", design_bar, flags=re.IGNORECASE)
+        if mutated_bar == design_bar:
+            raise ValueError(f"Design bar mutation target not found: {phrase!r}")
+        try:
+            validate_design_bar_text(mutated_bar)
+        except ValueError:
+            passed.append("design bar: " + phrase)
+        else:
+            raise ValueError(f"Validator accepted DESIGN_BAR.md without: {phrase!r}")
+    return passed
+
+
+
 def validate_app_discovery_frontmatter() -> list[str]:
     source = APP_SKILL_FILE.read_text(encoding="utf-8")
     validate_app_discovery_contract_phrases(source)
+    validate_app_discovery_design_spec(source)
+    validate_design_bar_text(APP_DESIGN_BAR_FILE.read_text(encoding="utf-8"))
     if not source.startswith("---\n"):
         raise ValueError("App Discovery SKILL.md must start with YAML frontmatter.")
     parts = source.split("---", 2)
@@ -260,32 +384,30 @@ def validate_app_discovery_frontmatter() -> list[str]:
     if description_words > 60:
         raise ValueError(f"App Discovery description exceeds 60 words ({description_words}).")
     description_text = description.group(1).lower()
-    for phrase in ("new website", "web app", "mobile app", "application", "once per conversation", "existing-project fixes", "prompt-only", "tiny scripts"):
+    for phrase in ("new website", "web app", "mobile app", "application", "once per conversation", "existing-project fixes", "build/ci/compile errors", "prompt-only", "tiny scripts"):
         if phrase not in description_text:
             raise ValueError(f"App Discovery description is missing trigger/exclusion wording: {phrase!r}")
     skill_words = len(source.split())
-    if skill_words > 700:
-        raise ValueError(f"App Discovery SKILL.md exceeds 700 words ({skill_words}).")
+    if skill_words > APP_SKILL_WORD_CAP:
+        raise ValueError(f"App Discovery SKILL.md exceeds {APP_SKILL_WORD_CAP} words ({skill_words}).")
 
     message_one = extract_marked_template(source, "<!-- MESSAGE_1_TEMPLATE_START -->", "<!-- MESSAGE_1_TEMPLATE_END -->")
     message_two = extract_marked_template(source, "<!-- MESSAGE_2_TEMPLATE_START -->", "<!-- MESSAGE_2_TEMPLATE_END -->")
     token_block = extract_marked_template(source, "<!-- TOKEN_SAVER_BLOCK_START -->", "<!-- TOKEN_SAVER_BLOCK_END -->")
-    if len(message_one.split()) > 120:
-        raise ValueError(f"Message 1 exceeds 120 words ({len(message_one.split())}).")
-    if len((message_one + " " + token_block).split()) > 150:
-        raise ValueError("Message 1 plus the token-saver block exceeds 150 words.")
+    if len(message_one.split()) > 150:
+        raise ValueError(f"Message 1 exceeds 150 words ({len(message_one.split())}).")
     message_two_without_competitors = re.sub(r"(?m)^\*\*Competitors:\*\*.*$", "", message_two).strip()
-    if len(message_two.split()) > 300:
-        raise ValueError(f"Message 2 template exceeds 300 words ({len(message_two.split())}).")
-    if len(message_two_without_competitors.split()) > 250:
-        raise ValueError(f"Message 2 without a competitor table exceeds 250 words ({len(message_two_without_competitors.split())}).")
+    if len(message_two.split()) > 500:
+        raise ValueError(f"Message 2 template exceeds 500 words ({len(message_two.split())}).")
+    if len(message_two_without_competitors.split()) > 400:
+        raise ValueError(f"Message 2 without a competitor table exceeds 400 words ({len(message_two_without_competitors.split())}).")
     if "**Risk:**" not in message_two:
         raise ValueError("Message 2 must include the Risk/confidence field.")
-    if "250 words" not in parts[2].lower() or "300" not in parts[2].lower():
-        raise ValueError("App Discovery must document the conditional 250/300-word Message 2 cap.")
+    if "max 400 words" not in parts[2].lower() or "500 with competitor table or in quality mode" not in parts[2].lower():
+        raise ValueError("App Discovery must document the 400-word Message 2 cap and its 500-word scope.")
     if not message_one.startswith("Reply exactly 'build' to skip planning, or answer these quickly."):
         raise ValueError("Message 1 must use the exact required opening.")
-    for phrase in ("App type/platform", "Audience", "Goal", "Skill level + budget", "real users/customers or personal"):
+    for phrase in ("App type/platform", "Audience + goal", "Skill level + budget", "Stack + skill level + budget", "real users/customers or personal", "Visual direction", "Key screens"):
         if phrase not in message_one:
             raise ValueError(f"Message 1 is missing a required brief field: {phrase!r}.")
     for phrase in ("**Look**", "**Core:**", "**Optional:**", "**Backend:**", "**Creative:**", 'Reply "ok" to build'):
@@ -294,7 +416,7 @@ def validate_app_discovery_frontmatter() -> list[str]:
     if message_two.count("[Recommended]") != 1:
         raise ValueError("Message 2 must mark exactly one recommended palette.")
     if source.count("Token savers (optional):") != 1:
-        raise ValueError("The token-saver block must appear exactly once, in Message 1.")
+        raise ValueError("The token-saver block must appear exactly once, after Message 2.")
     if re.search(r"(?im)^## Stage\s+\d+", source):
         raise ValueError("App Discovery must not retain a staged multi-turn flow.")
     if message_two.count("{name}") != 3 or 'Reply "more"' not in message_two:
@@ -313,7 +435,7 @@ def validate_app_discovery_frontmatter() -> list[str]:
     for phrase in ("never show it in claude.ai chat", "hosted sandbox", "own machine", "once per conversation", 'drop it if the user answers "build"', "re-check the selected official docs", "no commands from memory", "never install automatically", "read references/token_savers.md only for"):
         if phrase not in body:
             raise ValueError(f"App Discovery is missing a token-saver safety rule: {phrase!r}.")
-    for reference in ("references/palette_and_contrast.md", "references/competitor_research.md", "references/backend_options.md"):
+    for reference in ("references/palette_and_contrast.md", "references/competitor_research.md", "references/backend_options.md", "references/design_bar.md"):
         if reference not in body:
             raise ValueError(f"App Discovery is missing conditional loading for {reference}.")
     if 'max two assistant messages' not in body or '"ok"/numbered paths' not in body:
@@ -344,6 +466,9 @@ def validate_app_discovery_frontmatter() -> list[str]:
         "focused tests",
         "real main-workflow checks",
         "never claim unrun checks",
+        "references/design_bar.md",
+        "acceptance item",
+        "first pass",
     )
     missing_guidance = [phrase for phrase in required_build_guidance if phrase not in contract_text]
     if missing_guidance:
@@ -354,12 +479,13 @@ def validate_app_discovery_frontmatter() -> list[str]:
         "COMPETITOR_RESEARCH.md": (ROOT / ".claude/skills/app-discovery/references/COMPETITOR_RESEARCH.md", 200),
         "BACKEND_OPTIONS.md": (ROOT / ".claude/skills/app-discovery/references/BACKEND_OPTIONS.md", 250),
         "TOKEN_SAVERS.md": (ROOT / ".claude/skills/app-discovery/references/TOKEN_SAVERS.md", 700),
+        "DESIGN_BAR.md": (APP_DESIGN_BAR_FILE, 350),
     }
     for name, (path, cap) in reference_caps.items():
         count = len(path.read_text(encoding="utf-8").split())
         if count > cap:
             raise ValueError(f"{name} exceeds its {cap}-word cap ({count}).")
-    return list(required) + ["no-disable-model-invocation", "no-allowed-tools", "description-under-60", "skill-under-700", "fixed-message-templates", "reference-word-caps"]
+    return list(required) + ["no-disable-model-invocation", "no-allowed-tools", "description-under-60", "skill-under-900", "fixed-message-templates", "reference-word-caps"]
 
 
 def validate_only() -> int:
@@ -371,6 +497,7 @@ def validate_only() -> int:
     print(f"PASS: {len(app_data['cases'])} App Discovery structured eval cases are valid.")
     print("PASS: Claude Code invocation is manual-only; skill frontmatter does not pre-authorize tools; prompt-only and refine-and-run modes are documented.")
     print("PASS: standard compatibility metadata is present for Claude chat packaging.")
+    print("PASS: App Discovery gathers audience, visual direction, screens, stack, responsive/motion and acceptance criteria before any token-saver prompt.")
     print("PASS: App Discovery has fixed Message 1 and Message 2 templates within word limits; normal build paths use two assistant messages.")
     print("PASS: App Discovery Build Quality Contract requires complexity-fit architecture, working workflows, data integrity, demo verification, and honest testing.")
     print("PASS: numbered edits build without confirmation; free-text confirmations are capped at two lists of eight lines or fewer.")
@@ -439,6 +566,14 @@ def self_test() -> int:
             print(f"PASS mutation: validator rejects removal of '{phrase}'.")
     except (OSError, ValueError) as exc:
         problems.append(f"Build-contract mutation test failed: {exc}")
+
+    try:
+        design_mutations = test_app_discovery_design_mutations(
+            APP_SKILL_FILE.read_text(encoding="utf-8"), APP_DESIGN_BAR_FILE.read_text(encoding="utf-8")
+        )
+        print(f"PASS mutation: validators reject removal of each of {len(design_mutations)} design/UX spec requirements.")
+    except (OSError, ValueError) as exc:
+        problems.append(f"Design/UX spec mutation test failed: {exc}")
 
     for problem in problems:
         print("SELF-TEST ERROR:", problem, file=sys.stderr)
